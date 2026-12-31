@@ -33,10 +33,21 @@ with sync_playwright() as p:
         page.reload()
         page.get_by_text('Notes',exact=True).click()
         assert page.input_value('#memo')=='check'
-        for tab in ['Company','NAV','Map','Watch','Sources','Portfolio','Asset','Notes']:
+        for tab in ['Company','NAV','Map','Watch','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
             page.locator('nav').get_by_text(tab,exact=True).click()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
             if tab in ('Map','NAV','Company','Watch'):page.screenshot(path=f'/tmp/{tab}{width}.png')
+            if tab=='People':
+                assert page.locator('#roster button').count()==30
+                page.locator('#roster button').first.click()
+                assert 'Alex Avery' in page.inner_text('h1')
+            if tab=='Forecast':
+                value=page.inner_text('#bridge b:first-of-type')
+                page.locator('input').nth(1).fill('5')
+                assert value!=page.inner_text('#bridge b:first-of-type')
+            if tab=='Filings':
+                page.locator('select').first.select_option('0')
+                assert '2022Q1' in page.inner_text('body')
             if tab=='NAV':
                 old=page.inner_text('#summary b')
                 page.locator('input').first.fill('8')

@@ -16,6 +16,9 @@ urls={
 'Dufferin':'https://www.dufferinmall.ca/sitemap.xml',
 'Devonshire':'https://www.devonshiremall.com/sitemap.xml',
 'Conestoga':'https://www.conestogamall.com/sitemap.xml'}
+from history import root
+for pid,host in json.loads((root/'database/directories.json').read_text()).items():
+    if 'https://www.'+host+'/sitemap.xml' not in urls.values():urls[pid]='https://www.'+host+'/sitemap.xml'
 def clean(s):
     return ' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split())[:180]
 def parse(feed,raw):
@@ -42,10 +45,12 @@ def parse(feed,raw):
     else:
         for e in ET.fromstring(raw).findall('.//{*}loc'):
             p=urlsplit(e.text)
-            if p.hostname and p.hostname.removeprefix('www.')==urlsplit(urls[feed]).hostname.removeprefix('www.') and p.scheme=='https' and p.path.startswith('/stores/'):
-                yield [e.text,'',re.sub(r'-[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$','',unquote(p.path.split('/')[-1])).replace('-',' ').title()]
+            if p.hostname and p.hostname.removeprefix('www.')==urlsplit(urls[feed]).hostname.removeprefix('www.') and p.scheme=='https' and re.fullmatch(r'/(?:en/|fr/)?(?:stores|store|boutiques|boutique|shops)/[^/]+/?',p.path):
+                yield [e.text,'',re.sub(r'-[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$','',unquote(p.path.rstrip('/').split('/')[-1])).replace('-',' ').title()]
 def update(feed,raw):
     items=sorted(list(parse(feed,raw)),key=lambda a:(a[1],a[2]),reverse=feed in ['Toronto','CCAA','Primaris','Insiders'])
+    if feed.startswith("pmz-"):
+        items=list({re.sub(r"^/(en|fr)/","/",urlsplit(row[0]).path):row for row in items}.values())
     if not items:raise ValueError('unrecognized or empty response')
     previous=db.execute('SELECT items FROM watch WHERE feed=?',(feed,)).fetchone()
     if previous and previous[0]!="[]":
@@ -61,7 +66,7 @@ def update(feed,raw):
 def main():
     for feed,url in urls.items():
         try:
-            with urlopen(Request(url,headers={'User-Agent':'Omni personal research monitor/1.0'}),timeout=75) as res:
+            with urlopen(Request(url,headers={'User-Agent':'Omni personal research monitor/1.0'}),timeout=15 if feed.startswith('pmz-') else 75) as res:
                 data=res.read(100000001)
                 if len(data)>100000000:raise ValueError('feed too large')
                 update(feed,data)

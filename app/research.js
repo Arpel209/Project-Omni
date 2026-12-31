@@ -22,7 +22,7 @@ function feedRows(){
 function monitor(){
  const [date,ok,items]=feeds[channel], [label,url,hint]=channels[channel]
  const stale=!ok||Date.now()-Date.parse(ok)>3*864e5||ok!==date
- return `<h1>Watch desk</h1><p>Daily collection targets · latest successful import shown per feed. Results are research leads.</p>
+ return `<h1>Watch desk</h1>${tenantPanel()}<p>Daily collection targets · latest successful import shown per feed. Results are research leads.</p>
  <div class="chips">${Object.keys(channels).map(k=>`<button class="${k===channel?'chosen':''}" onclick="watch('${k}')">${channels[k][0]} · ${feeds[k][2].length}</button>`).join('')}</div>
  <details><summary>Change log · last 150 events</summary>${changes.map(([d,k,kind,v])=>line(cleanHTML(k)+' · '+d+' · '+kind,kind==='Baseline'?v+' initial records':cleanHTML(JSON.parse(v)[2]))).join('')}</details>
  <section><div class="row"><h2>${label}</h2><a href="${url}" target="_blank" rel="noopener">Original source ↗</a></div>

@@ -7,7 +7,7 @@ assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
 assert not db.execute('PRAGMA foreign_key_check').fetchall()
 assert db.execute('SELECT count(*) FROM observation').fetchone()[0]>=355
 assert db.execute('SELECT count(*) FROM series').fetchone()[0]>=160
-assert db.execute('SELECT count(*) FROM watch').fetchone()[0]==7
+assert db.execute('SELECT count(*) FROM watch').fetchone()[0]>=7
 try:
     baseline=db.execute('select count(*) from change_log').fetchone()
     saved=db.execute("select items from watch where feed='Toronto'").fetchone()

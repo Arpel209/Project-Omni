@@ -39,7 +39,7 @@ function company(){
  <section><h2>Management guidance</h2><small>FY 2026 → FY 2027 · Q3 outlook, subject to change</small>${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
  <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p></section>
  <div class="grid"><section><h2>Portfolio changes</h2>${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}</section>
- <section><h2>Leadership at Q3</h2>${line('Chief executive','Alex Avery')+line('President & COO','Patrick Sullivan')+line('Chief financial officer','Rags Davloor')}<p>Non-GAAP metrics follow issuer definitions. See MD&A §§7–11 for detail.</p><button onclick="show(3)">Source register ↗</button></section></div>`
+ <section><h2>Management</h2>${personRows("M")}<button onclick="show(8)">All teams and trustees →</button><p>Non-GAAP metrics follow issuer definitions. See MD&A §§7–11 for detail.</p><button onclick="show(3)">Source register ↗</button></section></div>`
 }
 function model(v){
  if(!Number.isFinite(v)||v<=0)return 'Enter a positive price.'

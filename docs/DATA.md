@@ -15,3 +15,8 @@ series uses internal row keys linked to metrics in company.js. Source is MD&A §
 6. The Suite 219 rent schedule uses a 2020 report and the approximate area from 2021. Verify execution and amendments before calling a scheduled amount collected. Round each result independently.
 7. Compare old and new facts and any commentary before release. If a collector fails, retain the last verified date and show stale status. Consult docs/OPERATIONS.md for the monitored sources.
 
+
+## Research layer
+app/intel.js stores 11 historical quarterly values for each of the 20 company measures in the same units as series. Source tables are in database/reports.json, 2023Q4 PDF page 83 and 2024Q4 page 96. Q4 2024 onward uses the Q3 2026 table. Keep overlapping quarters for reconciliation only. Pages are one-based and keyword hits are navigation aids. Public professional summaries were reviewed in December 2026 against the management_team, leasing_team and trustees pages linked in People. Property links denote mentions in those bios.
+
+Forecast is illustrative. Start from published 2027 guidance, price only the identified 2028–30 debt buckets, and roll incremental NOI and changes in interest into FFO. Presets beyond guidance are user-editable assumptions. Unit dilution is separate from operational changes. The Q4 guidance check uses a rounded quarterly sum.

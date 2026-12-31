@@ -1,3 +1,6 @@
+# Release 0.4
+People, historical filing comparison, page index, tenant search, forecast and collection health. Next priorities are failed directory sources, new municipal feeds, verified annual outcomes and report revision detection.
+
 # Release 0.3
 SQLite history, seven feed monitors, expanded dossiers, interactive geographic layers and shadow NAV scenarios.
 

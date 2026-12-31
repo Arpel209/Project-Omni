@@ -3,6 +3,7 @@ const fs=require('node:fs')
 const vm=require('node:vm')
 const elements={}
 const ctx=vm.createContext({
+ URL,
  document:{getElementById:id=>elements[id]??={value:''}},
  window:{scrollTo(){}},localStorage:new Map()
 })
@@ -62,3 +63,13 @@ assert.equal(run('timeline["pmz-dufferin-mall"].occupancy[0][1]'),94.2)
 assert.equal(run('cleanHTML("<test>")'),'&lt;test&gt;')
 assert.ok(run('Object.keys(channels).every(k=>feeds[k])'))
 console.log('PASS history, location coverage, ownership-adjusted NAV and feed safety')
+assert.equal(run('new Set(people.map(p=>p[0])).size'),30)
+assert.ok(run('people.flatMap(assignments).every(Boolean)'))
+assert.ok(run('Object.keys(metrics).every(k=>early[k].length===11&&early[k].every(Number.isFinite))'))
+assert.ok(run('Math.abs(projection(cases.Base)[1].ffo-(1.96+(10.75+1.5+282.587*.0079)/150.285))<1e-9'))
+assert.ok(run('Object.values(cases).every(c=>projection(c).every(r=>Math.abs(r.old+r.effects.reduce((a,b)=>a+b,0)-r.ffo)<1e-9))'))
+for(let i=0;i<30;i++)run('person('+i+')')
+for(let i=8;i<12;i++){
+ run('show('+i+')')
+ assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
+}

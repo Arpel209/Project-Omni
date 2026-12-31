@@ -17,3 +17,12 @@ input[type=number]{width:115px;margin-left:6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chips button{font-size:14px}.chips .chosen{background:#123e40;color:white}.map{border-radius:14px;background:#e0edf2;overflow:hidden}.map svg{display:block}.legend{font-size:13px}.line select{max-width:110px}details{overflow-wrap:anywhere}.dark .line span{white-space:nowrap}section{overflow-wrap:anywhere}
 nav{position:sticky;top:0;z-index:2;background:#f4f5f1}
 @media(max-width:720px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}nav button{padding:9px 0;font-size:14px}.chips{gap:5px}.chips button{padding:8px 10px}.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+@media(max-width:720px){nav{grid-template-columns:repeat(4,1fr)}}
+details{padding:12px 0;border-bottom:1px solid #dae4df;overflow-wrap:anywhere}
+summary{cursor:pointer;color:#106457;font-weight:600}
+.directory button{width:100%;text-align:left}
+#view .line{overflow-wrap:anywhere}
+#view section{min-width:0}
+.intelBar{display:block;background:#158375;border-radius:3px;height:6px;margin:6px 0}
