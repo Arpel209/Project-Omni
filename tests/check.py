@@ -11,14 +11,15 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto((root/'Omni.html').as_uri())
-        assert page.input_value("#quote")==""
-        page.fill("#quote","25")
-        assert "3.72%" in page.inner_text("#model")
+        assert page.locator("#view input").count()==0
+        assert page.locator(".answer").inner_text()=="+5.6%"
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.locator('#chart select').select_option('3442')
         page.locator('.plot button').nth(6).click()
         assert '-13.68M' in page.inner_text('#readout')
         page.get_by_text('Asset',exact=True).click()
         assert page.inner_text('#value')=='$318.3M'
+        page.locator('.editModel summary').first.click()
         page.locator('input').fill('5')
         assert page.inner_text('#value')=='$382.0M'
         assert '-3.33%' in page.inner_text('body')
@@ -53,6 +54,7 @@ with sync_playwright() as p:
                 page.locator('#roster button').first.click()
                 assert 'Alex Avery' in page.inner_text('h1')
             if tab=='Forecast':
+                page.locator('.editModel summary').first.click()
                 value=page.inner_text('#bridge b:first-of-type')
                 page.locator('input').nth(1).fill('5')
                 assert value!=page.inner_text('#bridge b:first-of-type')
@@ -60,6 +62,7 @@ with sync_playwright() as p:
                 page.locator('select').first.select_option('0')
                 assert '2022Q1' in page.inner_text('body')
             if tab=='NAV':
+                page.locator('.editModel summary').first.click()
                 old=page.inner_text('#summary b')
                 page.locator('input').first.fill('8')
                 assert page.inner_text('#summary b')!=old
@@ -81,14 +84,17 @@ with sync_playwright() as p:
             page.evaluate(f'inspect({tab})')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
             if tab==1:
+                page.locator('.editModel summary').first.click()
                 before=page.inner_text('#lossView')
                 page.locator('input').first.fill('150')
                 assert before!=page.inner_text('#lossView')
             if tab==2:
+                page.locator('.editModel summary').first.click()
                 before=page.inner_text('#thesisView')
                 page.locator('input').first.fill('30')
                 assert before!=page.inner_text('#thesisView')
             if tab==3:
+                page.locator('.editModel summary').first.click()
                 before=page.inner_text('#dealView')
                 page.locator('input').last.fill('10')
                 assert before!=page.inner_text('#dealView')

@@ -1,3 +1,6 @@
+# Release 0.8
+Company visual briefing with a Q3 2026 FFO bridge, leasing trends, implied Q4 range, productivity extremes and debt maturity profile. Assumption editors are optional.
+
 # Release 0.7
 Acquisition radar, daily headline inbox, leasing comparisons, competitive radius, former anchor milestones and PDF language comparisons. Next priorities are legal title and debt verification, land boundaries, dated leasing feeds and measured out-of-sample forecast accuracy.
 

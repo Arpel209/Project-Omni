@@ -120,6 +120,48 @@ nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)
 #dossier section{margin-top:18px}
 #shortlist button{padding-right:7px}
 .quoteLink{display:inline-block;font:700 13px var(--type);padding:10px 0;border-bottom:2px solid var(--signal);color:var(--ink)}
+
+.edition{display:grid;grid-template-columns:1.12fr 1fr;gap:32px;margin:26px 0 34px}
+.edition h2{margin:9px 0 12px;font-size:clamp(24px,2.5vw,35px);line-height:1.06}
+.edition p{max-width:56ch}
+.edition .leadStory{background:#17212b;color:white;padding:25px;border:0}
+.leadStory small,.leadStory p{color:#ced6dd}
+.leadStory>small:first-child{font:700 11px var(--type);color:#ff906b;letter-spacing:.06em}
+.leadStory a{color:#ff916b;font-weight:bold;font-size:14px;display:inline-block;margin-top:10px}
+.answer{font:700 clamp(66px,8vw,102px)/1 Arial;letter-spacing:-.075em;color:#ff7145}
+.growthRow,.swing{display:grid;align-items:center;grid-template-columns:40% 1fr 64px;gap:10px;text-align:left;width:100%;padding:11px 0;border:0;border-top:1px solid #ced1cf;font:600 14px Arial}
+.growthRow{border-color:#3e4853}
+.growthRow small{font:11px var(--type);margin-top:4px}
+.growthRow>i,.swing>i{height:13px;background:#35424d;position:relative}
+.growthRow i i,.swing i i{display:block;height:100%;background:#adc4d6}
+.growthRow:last-of-type i i{background:#ff7145}
+.growthRow strong,.swing strong{font:bold 15px var(--type);text-align:right;letter-spacing:-.04em}
+.swing>i{background:#e0e1db}
+.swing i i{position:absolute;background:#17212b}
+div.swing{grid-template-columns:44px 1fr 78px}
+.reportSide svg{width:100%;max-height:215px;display:block;font:12px var(--type)}
+.keyrow,.quarters{display:flex;gap:8px;margin:14px 0}
+.keyrow button,.quarters>div{flex:1;text-align:left}
+.keyrow button{border:none;border-top:3px solid var(--ink);font-size:14px}
+.keyrow button:first-child{border-color:#db4719}
+.quarters{align-items:flex-end;padding-top:12px}
+.quarters>div{background:#202b37;color:white;padding:8px;font:bold 14px var(--type)}
+.quarters small{color:white;margin-top:4px}
+.quarters>div:last-child{background:repeating-linear-gradient(-45deg,#a13212 0 5px,#bb441f 5px 10px)}
+.jump{border:0;border-bottom:2px solid var(--signal);padding:9px 0;font-weight:700;margin-top:8px}
+#chart{scroll-margin-top:65px}
+@media(max-width:760px){
+.edition{grid-template-columns:minmax(0,1fr);gap:24px;margin:14px 0 24px}
+.edition .leadStory{padding:17px}
+.growthRow,.swing{font-size:13px;gap:6px;grid-template-columns:42% 1fr 53px}
+.growthRow strong,.swing strong{font-size:14px}
+.growthRow small{font-size:10px}
+.quarters>div{padding:8px 4px}
+}
+.edition>section+section{margin-top:0!important}
+.newsline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-align:left;border:0;border-block:1px solid var(--rule);width:100%;font-size:14px;padding:11px 0;margin-top:12px}
+.newsline small{font:700 12px var(--type);color:#973219}
+@media(max-width:760px){.newsline{gap:4px;font-size:13px}.mast:has(.quoteLink){display:flex;align-items:center;gap:6px}.mast:has(.quoteLink) h1{font-size:32px}.quoteLink{font-size:11px}}
 </style>
 <header><strong><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><path fill="#ff5934" d="M0 26 10 0h6L6 26zm10 0L20 0h6L16 26zm10 0L30 0h5L26 26z"/></svg>OMNI</strong><span>CANADIAN RETAIL　/　TSX</span><b>PMZ.UN　 CAD</b></header>
 <main><nav id=tabs></nav><div id=view></div></main>
@@ -221,16 +263,16 @@ function valuationDesk(){
  const m=navCalc()
  return `<div class="row"><h1>Shadow NAV</h1><button onclick="resetNAV()">Reset assumptions</button></div>
  <p>Q3 sensitivity model · 29 September properties. Excludes Upper Canada. Uses reported net claims and estimated rental income where disclosures are incomplete.</p>
- <div class="grid"><section class="dark" id="summary"></section><section>
+ <div class="grid"><section class="dark" id="summary"></section><section><details class="editModel"><summary>Adjust valuation assumptions</summary>
  ${[['Default cap rate','rate',4,11,.01,rate],['Undisclosed NOI pool · $M','pool',0,320,.01,residual],['Development land · $M','land',0,200,1,land]].map(([name,k,min,max,step,v])=>`<div class="row">${name}<output id="${k}val"></output></div><input aria-label="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${v}" oninput="${k==='pool'?'residual':k}=+this.value;updateNAV()">`).join('')}
- <small>Scenario only. Edits last until reload. Asset overrides replace the default.</small></section></div>
+ <small>Scenario only. Edits last until reload. Asset overrides replace the default.</small></details></section></div>
  <div class="grid"><section><h2>Income coverage</h2>${line('10 property figures at share',moneyM(reportedIncome))+line('Q3 cash NOI × 4',moneyM(base.quarter*4))}
  <small>The remaining 19 assets share a single estimated income pool. Seasonal effects, turnover and different reporting windows can distort it. No individual income allocation is shown for those assets.</small></section>
  <section><h2>Cap rate sensitivity</h2><div id="sensitivity"></div></section></div>
- <section><h2>Individual assumptions</h2><p>Set a cap rate for each disclosed asset. Values reflect ownership. St-Bruno uses forecast NOI.</p>
+ <section><details><summary>Individual assumptions</summary><p>Set a cap rate for each disclosed asset. Values reflect ownership. St-Bruno uses forecast NOI.</p>
  ${m.propertyRows.filter(p=>p.a.noi).map(({a,income})=>`<div class="line"><div>${a.name}<small>${moneyM(income)} NOI · <span id="mark-${a.id}"></span></small></div><select aria-label="${a.name} rate" onchange="if(this.value)overrides['${a.id}']=+this.value;else delete overrides['${a.id}'];updateNAV()"><option value="">Default</option>${Array.from({length:29},(_,i)=>4+i*.25).map(v=>'<option '+(overrides[a.id]===v?'selected':'')+' value="'+v+'">'+v.toFixed(2)+'%</option>').join('')}</select></div>`).join('')}
  ${m.propertyRows.filter(p=>!p.a.noi).map(({a})=>'<span hidden id="mark-'+a.id+'"></span>').join('')}
- <details><summary>Reconcile to the filing</summary>Replace $5,236.2M of property value in $3,234.074M reported NAV with income divided by cap rates plus the land assumption. This preserves other assets and liabilities exactly once. The initial 7.13% rate is Primaris’s weighted year-one cap rate, not an independent appraisal. The undisclosed pool starts at four times quarterly cash NOI less attributable trailing property figures. See <a href="${sources[0][0]}" target="_blank" rel="noopener">MD&A pp. 19–21 and 68–69 ↗</a>.</details></section>`
+ </details><details><summary>Reconcile to the filing</summary>Replace $5,236.2M of property value in $3,234.074M reported NAV with income divided by cap rates plus the land assumption. This preserves other assets and liabilities exactly once. The initial 7.13% rate is Primaris’s weighted year-one cap rate, not an independent appraisal. The undisclosed pool starts at four times quarterly cash NOI less attributable trailing property figures. See <a href="${sources[0][0]}" target="_blank" rel="noopener">MD&A pp. 19–21 and 68–69 ↗</a>.</details></section>`
 }
 </script><script>let layer='occ',region='Canada',focusId=''
 const bounds={Canada:'98 12 1140 355',West:'138 50 490 230',Ontario:'801 235 190 121',East:'948 124 275 156'}
@@ -295,27 +337,80 @@ function historyPanel(){
 }
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
 function flash(i){$('readout').innerHTML=reading(i)}
+function operatingReadout(){
+ const growth=k=>delta(series[k][7],series[k][3])
+ const occupied=series[3436],signed=series[3437]
+ const gap=i=>signed[i]-occupied[i]
+ const ffo=series[3450],ytd=ffo.slice(5).reduce((a,b)=>a+b,0)
+ return {total:growth(3449),unit:growth(3450),units:delta(141512,128224),gap:gap(7),prior:gap(6),low:1.83-ytd,high:1.88-ytd,ytd}
+}
+function occupancyPlot(){
+ const x=i=>14+40*i,y=v=>12+(97-v)*9
+ const points=key=>series[key].map((v,i)=>x(i)+','+y(v))
+ return `<svg viewBox="0 0 350 155" role="img" aria-label="Committed and in-place occupancy over eight quarters">
+ ${[86,90,94].map(t=>`<path d="M14 ${y(t)}H298" stroke="#d4d3cb"/><text x="310" y="${y(t)+4}">${t}%</text>`).join('')}
+ <polygon points="${points(3437).concat(points(3436).reverse()).join(' ')}" fill="#f6d9c9"/>
+ ${[3437,3436].map((k,i)=>`<polyline fill="none" stroke="${i?'#182230':'#db4719'}" stroke-width="2.8" points="${points(k).join(' ')}"/><circle cx="294" cy="${y(series[k][7])}" r="4" fill="${i?'#182230':'#db4719'}"/>`).join('')}
+ <text x="14" y="145">Q4 24</text><text x="153" y="145">Q4 25</text><text x="262" y="145">Q3 26</text></svg>`
+}
+function readMetric(k){
+ trend=k
+ $('chart').innerHTML=historyPanel()
+ $('chart').scrollIntoView({block:'start'})
+}
 function company(){
- return `<div class="mast"><div><h1>Primaris REIT</h1><small>Canadian retail real estate · TSX PMZ.UN</small></div><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">Check price on TMX ↗</a></div>
- ${briefing()}<em>Reported financials　/　30 Sep 2026</em>
- <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','At quarter-end')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
- ${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
- <section class="dark"><small>LEASING　/　Q3 2026</small><b>3.2 percentage points</b>Committed occupancy exceeded in-place occupancy. Lease commitments can precede rent collection.
- ${line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
- <small>Former HBC space · 728k ft² under long-term leases. The broader 882k ft² figure includes advanced negotiations.</small></section></div>
- <div class="grid"><section><h2>Capital structure</h2>${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Unencumbered assets','$4.9B')+line('Average net debt / adjusted EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}
- <details><summary>Scheduled principal repayments</summary>${['2026 remaining','2027','2028','2029','2030','Later'].map((y,i)=>line(y,'$'+[0.967,346.756,282.587,300,550,685][i]+'M')).join('')}</details></section>
- <section><h2>Unit price scenario</h2><label>Enter a price in CAD <input type="number" id="quote" min="0.01" step=".01" placeholder="CAD" oninput="$('model').innerHTML=model(+this.value)"></label><div id="model"></div><small>December distribution of $0.0775 per unit is payable January 15, 2027. Annualized rate $0.93.</small></section></div>
- <section><h2>Management guidance</h2><small>FY 2026 → FY 2027 · Q3 outlook, subject to change</small>${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
- <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p></section>
- <div class="grid"><section><h2>Portfolio changes</h2>${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}</section>
- <section><h2>Management</h2>${personRows("M")}<button onclick="show(8)">All teams and trustees →</button><p>Non-GAAP metrics follow issuer definitions. See MD&A §§7–11 for detail.</p><button onclick="show(3)">Source register ↗</button></section></div>`
+ const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
+ const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
+ const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
+ const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
+ const debts=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
+ return `<div class="mast"><h1>Primaris REIT</h1><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">PMZ.UN on TMX ↗</a></div>
+ ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
+ <div class="edition">
+ <section class="leadStory">
+ <small>01　/　EARNINGS　　Q3 2026 vs Q3 2025</small>
+ <h2>FFO grew ${d.total.toFixed(1)}%.<br>What did each unit gain?</h2>
+ <div class="answer">${pct(d.unit)}</div>
+ <p>The diluted unit count rose ${d.units.toFixed(1)}%, so each unit captured less of the growth in operating earnings.</p>
+ ${chartRows.map(([label,v,n])=>`<div class="growthRow"><div>${label}<small>${n}</small></div><i><i style="width:${100*v/max}%"></i></i><strong>${pct(v)}</strong></div>`).join('')}
+ <small>FFO = funds from operations. Units are weighted averages.</small>
+ <a href="${reports['2026Q3']}#page=64" target="_blank" rel="noopener">Check the reported figures ↗</a>
+ </section>
+ <section class="reportSide"><em>02　/　Leasing</em><h2>The occupancy gap narrowed</h2>
+ <p>From ${d.prior.toFixed(1)} to ${d.gap.toFixed(1)} percentage points in one quarter. More space was occupied, while the committed share slipped.</p>
+ ${occupancyPlot()}
+ <div class="keyrow"><button onclick="readMetric(3437)">Committed <b>${series[3437][7]}%</b></button><button onclick="readMetric(3436)">In place <b>${series[3436][7]}%</b></button></div>
+ <small>Next check · Does committed space convert to occupied space without further erosion in commitments?</small>
+ <button class="jump" onclick="launch(3)">Track former Bay sites →</button></section></div>
+ <div class="edition">
+ <section><em>03　/　Next earnings test</em><h2>What Q4 needs to deliver</h2>
+ <b>${dollars(d.low)} – ${dollars(d.high)}</b>
+ <p>Approximate Q4 FFO per unit needed to reach 2026 guidance of $1.83–$1.88. The first three quarters add to ${dollars(d.ytd)}.</p>
+ <div class="quarters">${[...series[3450].slice(5),d.low].map((v,i)=>`<div style="height:${v*150}px">Q${i+1}<small>${dollars(v)}</small></div>`).join('')}</div>
+ <small>Striped bar shows the lower threshold. Rounded quarterly figures and changing unit counts limit precision.</small>
+ <button class="jump" onclick="show(9)">Compare filings →</button></section>
+ <section><em>04　/　Portfolio</em><h2>Which malls gained ground?</h2>
+ <p>Same-store sales productivity rose at ${rows.filter(r=>r[1]>0).length} of ${rows.length} comparable malls in the year to August 2026. The gap between the strongest and weakest was ${(best[1]-worst[1]).toFixed(1)} points.</p>
+ ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:#d24922':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
+ <button class="jump" onclick="scoreBy='growth';inspect(0)">Rank every comparable mall →</button></section></div>
+ <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Research priorities based on mall fit and ownership evidence. No verified Primaris bids in this review.</p>
+ ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small></div>→</button>`).join('')}
+ <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
+ <section><em>06　/　Source updates</em><h2>What changed?</h2>
+ ${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
+ <div class="edition"><section id="chart">${historyPanel()}</section><section><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
+ ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
+ <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
+ ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
+ ${footprint()}
+ <details><summary>Company facts and guidance · Q3 2026</summary>
+ ${line('Investment property','$5.24B')+line('NAV per unit','$21.52')+line('Unencumbered assets','$4.9B')+line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
+ <h2>Management guidance</h2><small>FY 2026 → FY 2027</small>
+ ${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
+ <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p>
+ ${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}
+ <button onclick="show(8)">Management directory →</button> <button onclick="show(3)">Source register →</button></details>`
 }
-function model(v){
- if(!Number.isFinite(v)||v<=0)return 'Enter a positive price.'
- return line('Premium / discount to Q3 NAV',diff(v,21.52))+line('Annualized yield',(.93/v*100).toFixed(2)+'%')+line('Price / 2027 FFO midpoint',(v/1.96).toFixed(2)+'×')
-}
-
 // Align closing price and NAV on one dollar scale.
 function marketStrip(){
  const prices=early[3460].concat(series[3460]),nav=early[3459].concat(series[3459])
@@ -399,7 +494,7 @@ function forecastRows(){
  return '<div class="grid">'+card('2035 diluted FFO proxy',dollars(end.ffo),'Annual per unit')+card('First year at $3',hit?hit.year:'Not reached','Through 2035 only')+card('2035 shortfall','$'+Math.max(0,3*end.units-end.earn).toFixed(1)+'M','Additional annual FFO required')+'</div><section><h2>Annual bridge · tap a year</h2>'+rows.map(r=>'<details><summary>'+r.year+'　'+dollars(r.ffo)+'<span class="intelBar" style="width:'+Math.min(100,r.ffo/3*100)+'%"></span></summary>'+line(r.year===2027?'Guidance scenario':'Starting FFO / unit',dollars(r.old))+r.effects.map((x,i)=>line(['Core NOI growth','Incremental former Bay space','Debt repricing','Unit count effect'][i],dollars(x))).join('')+line('FFO','$'+r.earn.toFixed(2)+'M')+line('Model units',r.units.toFixed(3)+'M')+(r.debt?line('Debt reset','$'+r.debt+'M from '+r.coupon+'%'):'')+'</details>').join('')+'</section>'
 }
 function forecast(){
- return '<h1>Path to $3</h1><p>Illustrative annual FFO per unit · Q3 2026 guidance anchors 2027. Later years are scenarios.</p><div class="chips">'+Object.keys(cases).map(k=>'<button class="'+(scenario===k?'active':'')+'" onclick="scenario=\''+k+'\';assumptions=cases[scenario].slice();show(10)">'+k+' · '+dollars(projection(cases[k])[8].ffo)+'</button>').join('')+'</div><section><h2>'+scenario+' starting assumptions</h2>'+['2027 FFO / unit ($)','Annual core NOI growth (%)','Extra Bay NOI by 2031 ($M)','Refinance rate (%)','Annual unit growth (%)'].map((label,i)=>'<label>'+line(label,'<output id="out'+i+'">'+assumptions[i]+'</output>')+'<input type="range" style="width:100%" min="'+[1.93,-4,0,2,0][i]+'" max="'+[1.99,7,23,10,5][i]+'" step="'+[.01,.25,1,.25,.25][i]+'" value="'+assumptions[i]+'" oninput="assumptions['+i+']=+this.value;document.getElementById(\'out'+i+'\').textContent=this.value;document.getElementById(\'bridge\').innerHTML=forecastRows()"></label>').join('')+'</section><div id="bridge">'+forecastRows()+'</div><details><summary>Sources and limits</summary><p>2027 starts at $1.93–1.99 on 150.285M proxy units. The $430M cash NOI midpoint already includes rent steps and 2027 leasing. From 2028, core growth flows to FFO dollar for dollar. Add only former Bay NOI beyond the starting run rate, in four equal steps. The $23M target includes recoveries. Negotiated rent overlaps.</p><p>Full-year resets for 2028–30 maturities only. Later debt held flat. No acquisitions, reinvestment returns, new capex funding or overhead changes. Unit growth models dilution alone. Bars fill at $3.</p><a href="'+sources[0][0]+'">Quarterly report ↗</a> · <a href="'+sources[2][0]+'">Outlook ↗</a></details>'
+ return '<h1>Path to $3</h1><p>Illustrative annual FFO per unit · Q3 2026 guidance anchors 2027. Later years are scenarios.</p><div class="chips">'+Object.keys(cases).map(k=>'<button class="'+(scenario===k?'active':'')+'" onclick="scenario=\''+k+'\';assumptions=cases[scenario].slice();show(10)">'+k+' · '+dollars(projection(cases[k])[8].ffo)+'</button>').join('')+'</div><details class="editModel"><summary>Adjust '+scenario+' assumptions</summary>'+['2027 FFO / unit ($)','Annual core NOI growth (%)','Extra Bay NOI by 2031 ($M)','Refinance rate (%)','Annual unit growth (%)'].map((label,i)=>'<label>'+line(label,'<output id="out'+i+'">'+assumptions[i]+'</output>')+'<input type="range" style="width:100%" min="'+[1.93,-4,0,2,0][i]+'" max="'+[1.99,7,23,10,5][i]+'" step="'+[.01,.25,1,.25,.25][i]+'" value="'+assumptions[i]+'" oninput="assumptions['+i+']=+this.value;document.getElementById(\'out'+i+'\').textContent=this.value;document.getElementById(\'bridge\').innerHTML=forecastRows()"></label>').join('')+'</details><div id="bridge">'+forecastRows()+'</div><details><summary>Sources and limits</summary><p>2027 starts at $1.93–1.99 on 150.285M proxy units. The $430M cash NOI midpoint already includes rent steps and 2027 leasing. From 2028, core growth flows to FFO dollar for dollar. Add only former Bay NOI beyond the starting run rate, in four equal steps. The $23M target includes recoveries. Negotiated rent overlaps.</p><p>Full-year resets for 2028–30 maturities only. Later debt held flat. No acquisitions, reinvestment returns, new capex funding or overhead changes. Unit growth models dilution alone. Bars fill at $3.</p><a href="'+sources[0][0]+'">Quarterly report ↗</a> · <a href="'+sources[2][0]+'">Outlook ↗</a></details>'
 }
 const early={
  "3434": [35,35,35,35,35,35,36,39,39,38,37],
@@ -587,7 +682,7 @@ function exposure(){
  }).sort((a,b)=>b[2]-a[2])
  const weakest=hits.slice().sort((a,b)=>a.occ-b.occ)
  const alerts=changes.filter(([,k,t,v])=>t!=='Baseline'&&shopAssets.some(a=>mallKey(a)===k)&&brandKey(JSON.parse(v)[2]).endsWith(g.key))
- return '<h2>Tenant stress test</h2><select aria-label="Brand exposure" onchange="focusBrand=this.value;inspect(1)">'+census.map(r=>'<option value="'+r.key+'" '+(r===g?'selected':'')+'>'+cleanHTML(r.name)+' · '+r.sites.size+'</option>').join('')+'</select><p>'+hits.length+' of 26 malls · '+hits.filter(a=>a.occ<90).length+' below 90% occupancy. One hypothetical vacancy per matched mall.</p><div class="grid"><section><h2>Lost NOI</h2>'+controls('stress',stress,[['Annual NOI per site ($000)',0,1000,5],['Vacancy in months',0,24,1]],'lossView')+'<div id="lossView">'+lossView()+'</div><small>Assumes simultaneous closures and each mall’s ownership share. Rent, lease expiry, recovery and re-leasing costs unknown. This is a sensitivity, not a default forecast.</small></section><section><h2>Lowest occupancy</h2><small>Matched malls</small>'+weakest.slice(0,5).map(a=>line(assetButton(a),a.occ+'%')).join('')+'<button onclick="goBrands(focusBrand)">Inspect all listings →</button></section></div>'+caseScreen(g)+'<section><h2>Possible leasing gaps</h2><p>Unmatched malls ranked by shared brand names with their closest matched mall. Similarity equals common names divided by unique names across both lists.</p>'+gaps.map(([a,b,s])=>line(assetButton(a)+'<small>Similar to '+b.name+'</small>',Math.round(s*100)+'%')).join('')+'</section><details><summary>Directory changes · '+alerts.length+' possible matches</summary><p>Last 150 feed events only. Name suffix matches need verification. A page change alone cannot confirm a store opening or closure.</p>'+alerts.map(([d,k,t,v])=>line(d+' · '+cleanHTML(k),t+' · '+cleanHTML(JSON.parse(v)[2]))).join('')+'</details>'
+ return '<h2>Tenant stress test</h2><select aria-label="Brand exposure" onchange="focusBrand=this.value;inspect(1)">'+census.map(r=>'<option value="'+r.key+'" '+(r===g?'selected':'')+'>'+cleanHTML(r.name)+' · '+r.sites.size+'</option>').join('')+'</select><p>'+hits.length+' of 26 malls · '+hits.filter(a=>a.occ<90).length+' below 90% occupancy. One hypothetical vacancy per matched mall.</p><div class="grid"><section><h2>Lost NOI</h2><details class="editModel"><summary>Adjust vacancy assumptions</summary>'+controls('stress',stress,[['Annual NOI per site ($000)',0,1000,5],['Vacancy in months',0,24,1]],'lossView')+'</details><div id="lossView">'+lossView()+'</div><small>Assumes simultaneous closures and each mall’s ownership share. Rent, lease expiry, recovery and re-leasing costs unknown. This is a sensitivity, not a default forecast.</small></section><section><h2>Lowest occupancy</h2><small>Matched malls</small>'+weakest.slice(0,5).map(a=>line(assetButton(a),a.occ+'%')).join('')+'<button onclick="goBrands(focusBrand)">Inspect all listings →</button></section></div>'+caseScreen(g)+'<section><h2>Possible leasing gaps</h2><p>Unmatched malls ranked by shared brand names with their closest matched mall. Similarity equals common names divided by unique names across both lists.</p>'+gaps.map(([a,b,s])=>line(assetButton(a)+'<small>Similar to '+b.name+'</small>',Math.round(s*100)+'%')).join('')+'</section><details><summary>Directory changes · '+alerts.length+' possible matches</summary><p>Last 150 feed events only. Name suffix matches need verification. A page change alone cannot confirm a store opening or closure.</p>'+alerts.map(([d,k,t,v])=>line(d+' · '+cleanHTML(k),t+' · '+cleanHTML(JSON.parse(v)[2]))).join('')+'</details>'
 }
 const stress=[100,12],pricing=[22.2,25,50,25,9,11,13,9],purchase=[25,7,60,5,22.2,0]
 function controls(id,state,fields,fn){
@@ -617,7 +712,7 @@ function thesisView(){
  rows.map(r=>'<details><summary>'+r.name+' · '+(100*r.weight).toFixed(1)+'% weight · '+dollars(r.present)+'</summary>'+line('2031 FFO proxy',dollars(r.ffo))+line('Exit price',dollars(r.exit))+line('Annualized wealth return',pct(r.annual))+'</details>').join('')
 }
 function thesis(){
- return '<h2>What does the price require?</h2><div class="grid"><section id="thesisView">'+thesisView()+'</section><section><h2>Model inputs</h2>'+controls('pricing',pricing,[['Entry price ($)',.01,500,.01],...Object.keys(cases).map(n=>[n+' weight',0,100,1]),...Object.keys(cases).map(n=>[n+' exit P/FFO',1,40,.1]),['Required return (%)',0,50,.1]],'thesisView')+'</section></div><p>Starts at the September close. Five years from the start of 2027. Fixed Forecast presets × exit multiples, plus $0.93 distributions at each year end. Value discounts each payment separately. Return holds payouts as cash. Weights are illustrative and normalized. Forecast slider edits are separate.</p><button onclick="show(10)">Forecast assumptions →</button><section><h2>What could change the conclusion?</h2>'+valuationContext()+''+line('Earnings test','2027 FFO below $1.93 breaks the guidance floor')+line('Leasing test','Committed occupancy is '+pp(series[3437][7]-series[3436][7])+' above in-place. Check conversions next quarter.')+line('Interest-rate test','A 1 pp increase on $346.756M of 2027 maturities costs about $3.47M annually before offsets.')+sourceLink(sources[2][0],'Guidance')+' · '+sourceLink(sources[0][0],'Maturity schedule')+'</section>'
+ return '<h2>What does the price require?</h2><div class="grid"><section id="thesisView">'+thesisView()+'</section><section><details class="editModel"><summary>Adjust model inputs</summary>'+controls('pricing',pricing,[['Entry price ($)',.01,500,.01],...Object.keys(cases).map(n=>[n+' weight',0,100,1]),...Object.keys(cases).map(n=>[n+' exit P/FFO',1,40,.1]),['Required return (%)',0,50,.1]],'thesisView')+'</details></section></div><p>Starts at the September close. Five years from the start of 2027. Fixed Forecast presets × exit multiples, plus $0.93 distributions at each year end. Value discounts each payment separately. Return holds payouts as cash. Weights are illustrative and normalized. Forecast slider edits are separate.</p><button onclick="show(10)">Forecast assumptions →</button><section><h2>What could change the conclusion?</h2>'+valuationContext()+''+line('Earnings test','2027 FFO below $1.93 breaks the guidance floor')+line('Leasing test','Committed occupancy is '+pp(series[3437][7]-series[3436][7])+' above in-place. Check conversions next quarter.')+line('Interest-rate test','A 1 pp increase on $346.756M of 2027 maturities costs about $3.47M annually before offsets.')+sourceLink(sources[2][0],'Guidance')+' · '+sourceLink(sources[0][0],'Maturity schedule')+'</section>'
 }
 const targets=[
  ['CF Fairview Park','Kitchener',645877,739,'May 2024','pmz-conestoga-mall'],
@@ -637,7 +732,7 @@ function dealView(area){
 }
 function deals(){
  const [name,city,area,sales,date,id]=targets[dealIndex],a=assets.find(a=>a.id===id)
- return '<h2>Acquisition screen</h2><div class="chips">'+targets.map(([n],i)=>'<button class="'+(i===dealIndex?'chosen':'')+'" onclick="dealIndex='+i+';inspect(3)">'+n+'</button>').join('')+'</div><p>'+city+' · '+fmt(area)+' ft² · '+price(sales)+' sales / ft² · '+sourceLink(researchLinks[4+dealIndex],'Cadillac Fairview · '+date)+'</p><p>Market overlap with '+assetButton(a)+' · '+price(a.sales[1])+' / ft² in Aug 2026. Different measurement dates and definitions. Historical examples only. Current ownership, encumbrances and willingness to sell are unverified.</p><div class="grid"><section>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1]],'dealView')+'</section><section id="dealView">'+dealView()+'</section></div><details><summary>Deal mechanics and limits</summary><p>Buy 100%. Area × assumed NOI per foot ÷ cap rate gives value. Bid premium affects financing. Issue units for remaining consideration. Add NOI less interest to 2027 midpoint FFO on 150.285M units. NAV adds fair value less new debt to September net assets. Leverage is gross principal over investment property, separate from covenant ratios. Excludes transaction costs, development, taxes and synergies.</p>'+sourceLink(sources[0][0],'PMZ base figures')+'</details>'
+ return '<h2>Acquisition screen</h2><div class="chips">'+targets.map(([n],i)=>'<button class="'+(i===dealIndex?'chosen':'')+'" onclick="dealIndex='+i+';inspect(3)">'+n+'</button>').join('')+'</div><p>'+city+' · '+fmt(area)+' ft² · '+price(sales)+' sales / ft² · '+sourceLink(researchLinks[4+dealIndex],'Cadillac Fairview · '+date)+'</p><p>Market overlap with '+assetButton(a)+' · '+price(a.sales[1])+' / ft² in Aug 2026. Different measurement dates and definitions. Historical examples only. Current ownership, encumbrances and willingness to sell are unverified.</p><div class="grid"><section><details class="editModel"><summary>Adjust deal assumptions</summary>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1]],'dealView')+'</details></section><section id="dealView">'+dealView()+'</section></div><details><summary>Deal mechanics and limits</summary><p>Buy 100%. Area × assumed NOI per foot ÷ cap rate gives value. Bid premium affects financing. Issue units for remaining consideration. Add NOI less interest to 2027 midpoint FFO on 150.285M units. NAV adds fair value less new debt to September net assets. Leverage is gross principal over investment property, separate from covenant ratios. Excludes transaction costs, development, taxes and synergies.</p>'+sourceLink(sources[0][0],'PMZ base figures')+'</details>'
 }
 const peerRows=[
  ['Primaris',series[3437][7],delta(series[3450][7],series[3450][3]),'Committed · diluted FFO',sources[0][0]],
@@ -651,12 +746,6 @@ function peers(){
  const k=peerMetric,sorted=peerRows.slice().sort((a,b)=>b[k]-a[k]),others=sorted.filter(r=>r!==peerRows[0]),mid=(others[1][k]+others[2][k])/2
  return '<h2>Q3 2026 peer comparison</h2><div class="chips">'+['Occupancy','FFO / unit growth'].map((s,i)=>'<button class="'+(k===i+1?'chosen':'')+'" onclick="peerMetric='+(i+1)+';inspect(4)">'+s+'</button>').join('')+'</div><b>'+pp(peerRows[0][k]-mid)+'</b><p>Primaris versus the four-peer median of '+mid.toFixed(1)+'%. '+(k===1?'Retail-only and mixed portfolios have different vacancy profiles.':'Year over year. Core, operating and reported FFO have different adjustments.')+'</p>'+sorted.map(r=>line(sourceLink(r[4],r[0])+'<small>'+r[3]+'</small><i class="intelBar" style="width:'+Math.abs(r[k])*(k===1?1:10)+'%;background:'+(r===peerRows[0]?'#ff532b':'#202833')+'"></i>',k===1?r[k]+'%':pct(r[k]))).join('')+'<small>Bars show magnitude. Use signed values for direction. Peer figures are reviewed snapshots. No inference about relative valuation without aligned prices and earnings.</small>'
 }
-function briefing(){
- const rows=ranked('growth'),leaders=rows[0],lag=rows.at(-1),latest=feeds.Primaris[2][0]
- 
- return '<section class="brief"><div class="row"><h2>Research desk</h2><button onclick="inspect(2)">Model returns →</button></div><button class="line" onclick="watch(\'Primaris\')"><div><small>Latest captured release · '+cleanHTML(latest?.[1]||'unavailable')+'</small>'+cleanHTML(latest?.[2]||'Check source health')+'</div>↗</button>'+dailyContext()+'<button class="line" onclick="scoreBy=\'growth\';inspect(0)"><div><small>Sales / ft² · year to Aug 2026</small>'+leaders[0].name+' '+pct(leaders[1])+'　/　'+lag[0].name+' '+pct(lag[1])+'</div>→</button><div class="chips">'+sections.map((s,i)=>'<button onclick="inspect('+i+')">'+s+'</button>').join('')+'</div></section>'
-}
-
 function valuationContext(){
  const seriesNAV=early[3459].concat(series[3459]),history=early[3460].concat(series[3460]).map((v,i)=>delta(v,seriesNAV[i]))
  const latest=history.at(-1),median=history.slice().sort((a,b)=>a-b)[9]
@@ -897,9 +986,9 @@ function profile(){
  ${a.loan?line('Mortgage',price(a.loan*1000))+line('Rate · maturity',a.rate+' · '+a.due):''}
  <p>Selected major tenants</p>${a.tenants.join(' · ')||'Not captured for this property.'}</section>
  ${a.noi?`<section class="dark"><small>SCENARIO　/　FULL PROPERTY</small><h2>Implied value</h2><b id="value">${valuation()}</b>
- <div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
+ <details class="editModel"><summary>Adjust cap rate</summary><div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
  <input aria-label="Cap rate" type="range" min="4" max="10" step=".05" value="${cap}" oninput="cap=+this.value;$('rate').textContent=cap.toFixed(2)+'%';$('value').textContent=valuation()">
- <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
+ <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></details></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
  ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
  ${dossier()}

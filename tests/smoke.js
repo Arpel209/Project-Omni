@@ -12,7 +12,10 @@ for(const m of fs.readFileSync('Omni.html','utf8').matchAll(/<script>([\s\S]*?)<
 assert.match(elements.view.innerHTML,/Primaris REIT/)
 assert.doesNotMatch(elements.view.innerHTML,/22\.20|Q3 CLOSE/)
 assert.match(elements.view.innerHTML,/money\.tmx\.com\/quote\/PMZ.UN/)
-assert.ok(elements.view.innerHTML.indexOf("Research desk") < elements.view.innerHTML.indexOf("Investment property"))
+assert.doesNotMatch(elements.view.innerHTML,/<input|Model returns/)
+assert.equal(run('operatingReadout().unit.toFixed(1)'),'5.6')
+assert.equal(run('operatingReadout().low.toFixed(3)'),'0.486')
+assert.equal(run('operatingReadout().gap.toFixed(1)'),'3.2')
 assert.equal(run('assets.length'),30)
 assert.equal(run('new Set(assets.map(a=>a.id)).size'),30)
 for(const k of run('Object.keys(metrics)')){

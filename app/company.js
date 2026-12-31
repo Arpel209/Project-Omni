@@ -25,27 +25,80 @@ function historyPanel(){
 }
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
 function flash(i){$('readout').innerHTML=reading(i)}
+function operatingReadout(){
+ const growth=k=>delta(series[k][7],series[k][3])
+ const occupied=series[3436],signed=series[3437]
+ const gap=i=>signed[i]-occupied[i]
+ const ffo=series[3450],ytd=ffo.slice(5).reduce((a,b)=>a+b,0)
+ return {total:growth(3449),unit:growth(3450),units:delta(141512,128224),gap:gap(7),prior:gap(6),low:1.83-ytd,high:1.88-ytd,ytd}
+}
+function occupancyPlot(){
+ const x=i=>14+40*i,y=v=>12+(97-v)*9
+ const points=key=>series[key].map((v,i)=>x(i)+','+y(v))
+ return `<svg viewBox="0 0 350 155" role="img" aria-label="Committed and in-place occupancy over eight quarters">
+ ${[86,90,94].map(t=>`<path d="M14 ${y(t)}H298" stroke="#d4d3cb"/><text x="310" y="${y(t)+4}">${t}%</text>`).join('')}
+ <polygon points="${points(3437).concat(points(3436).reverse()).join(' ')}" fill="#f6d9c9"/>
+ ${[3437,3436].map((k,i)=>`<polyline fill="none" stroke="${i?'#182230':'#db4719'}" stroke-width="2.8" points="${points(k).join(' ')}"/><circle cx="294" cy="${y(series[k][7])}" r="4" fill="${i?'#182230':'#db4719'}"/>`).join('')}
+ <text x="14" y="145">Q4 24</text><text x="153" y="145">Q4 25</text><text x="262" y="145">Q3 26</text></svg>`
+}
+function readMetric(k){
+ trend=k
+ $('chart').innerHTML=historyPanel()
+ $('chart').scrollIntoView({block:'start'})
+}
 function company(){
- return `<div class="mast"><div><h1>Primaris REIT</h1><small>Canadian retail real estate · TSX PMZ.UN</small></div><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">Check price on TMX ↗</a></div>
- ${briefing()}<em>Reported financials　/　30 Sep 2026</em>
- <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','At quarter-end')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
- ${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
- <section class="dark"><small>LEASING　/　Q3 2026</small><b>3.2 percentage points</b>Committed occupancy exceeded in-place occupancy. Lease commitments can precede rent collection.
- ${line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
- <small>Former HBC space · 728k ft² under long-term leases. The broader 882k ft² figure includes advanced negotiations.</small></section></div>
- <div class="grid"><section><h2>Capital structure</h2>${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Unencumbered assets','$4.9B')+line('Average net debt / adjusted EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}
- <details><summary>Scheduled principal repayments</summary>${['2026 remaining','2027','2028','2029','2030','Later'].map((y,i)=>line(y,'$'+[0.967,346.756,282.587,300,550,685][i]+'M')).join('')}</details></section>
- <section><h2>Unit price scenario</h2><label>Enter a price in CAD <input type="number" id="quote" min="0.01" step=".01" placeholder="CAD" oninput="$('model').innerHTML=model(+this.value)"></label><div id="model"></div><small>December distribution of $0.0775 per unit is payable January 15, 2027. Annualized rate $0.93.</small></section></div>
- <section><h2>Management guidance</h2><small>FY 2026 → FY 2027 · Q3 outlook, subject to change</small>${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
- <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p></section>
- <div class="grid"><section><h2>Portfolio changes</h2>${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}</section>
- <section><h2>Management</h2>${personRows("M")}<button onclick="show(8)">All teams and trustees →</button><p>Non-GAAP metrics follow issuer definitions. See MD&A §§7–11 for detail.</p><button onclick="show(3)">Source register ↗</button></section></div>`
+ const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
+ const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
+ const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
+ const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
+ const debts=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
+ return `<div class="mast"><h1>Primaris REIT</h1><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">PMZ.UN on TMX ↗</a></div>
+ ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
+ <div class="edition">
+ <section class="leadStory">
+ <small>01　/　EARNINGS　　Q3 2026 vs Q3 2025</small>
+ <h2>FFO grew ${d.total.toFixed(1)}%.<br>What did each unit gain?</h2>
+ <div class="answer">${pct(d.unit)}</div>
+ <p>The diluted unit count rose ${d.units.toFixed(1)}%, so each unit captured less of the growth in operating earnings.</p>
+ ${chartRows.map(([label,v,n])=>`<div class="growthRow"><div>${label}<small>${n}</small></div><i><i style="width:${100*v/max}%"></i></i><strong>${pct(v)}</strong></div>`).join('')}
+ <small>FFO = funds from operations. Units are weighted averages.</small>
+ <a href="${reports['2026Q3']}#page=64" target="_blank" rel="noopener">Check the reported figures ↗</a>
+ </section>
+ <section class="reportSide"><em>02　/　Leasing</em><h2>The occupancy gap narrowed</h2>
+ <p>From ${d.prior.toFixed(1)} to ${d.gap.toFixed(1)} percentage points in one quarter. More space was occupied, while the committed share slipped.</p>
+ ${occupancyPlot()}
+ <div class="keyrow"><button onclick="readMetric(3437)">Committed <b>${series[3437][7]}%</b></button><button onclick="readMetric(3436)">In place <b>${series[3436][7]}%</b></button></div>
+ <small>Next check · Does committed space convert to occupied space without further erosion in commitments?</small>
+ <button class="jump" onclick="launch(3)">Track former Bay sites →</button></section></div>
+ <div class="edition">
+ <section><em>03　/　Next earnings test</em><h2>What Q4 needs to deliver</h2>
+ <b>${dollars(d.low)} – ${dollars(d.high)}</b>
+ <p>Approximate Q4 FFO per unit needed to reach 2026 guidance of $1.83–$1.88. The first three quarters add to ${dollars(d.ytd)}.</p>
+ <div class="quarters">${[...series[3450].slice(5),d.low].map((v,i)=>`<div style="height:${v*150}px">Q${i+1}<small>${dollars(v)}</small></div>`).join('')}</div>
+ <small>Striped bar shows the lower threshold. Rounded quarterly figures and changing unit counts limit precision.</small>
+ <button class="jump" onclick="show(9)">Compare filings →</button></section>
+ <section><em>04　/　Portfolio</em><h2>Which malls gained ground?</h2>
+ <p>Same-store sales productivity rose at ${rows.filter(r=>r[1]>0).length} of ${rows.length} comparable malls in the year to August 2026. The gap between the strongest and weakest was ${(best[1]-worst[1]).toFixed(1)} points.</p>
+ ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:#d24922':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
+ <button class="jump" onclick="scoreBy='growth';inspect(0)">Rank every comparable mall →</button></section></div>
+ <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Research priorities based on mall fit and ownership evidence. No verified Primaris bids in this review.</p>
+ ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small></div>→</button>`).join('')}
+ <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
+ <section><em>06　/　Source updates</em><h2>What changed?</h2>
+ ${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
+ <div class="edition"><section id="chart">${historyPanel()}</section><section><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
+ ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
+ <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
+ ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
+ ${footprint()}
+ <details><summary>Company facts and guidance · Q3 2026</summary>
+ ${line('Investment property','$5.24B')+line('NAV per unit','$21.52')+line('Unencumbered assets','$4.9B')+line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
+ <h2>Management guidance</h2><small>FY 2026 → FY 2027</small>
+ ${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
+ <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p>
+ ${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}
+ <button onclick="show(8)">Management directory →</button> <button onclick="show(3)">Source register →</button></details>`
 }
-function model(v){
- if(!Number.isFinite(v)||v<=0)return 'Enter a positive price.'
- return line('Premium / discount to Q3 NAV',diff(v,21.52))+line('Annualized yield',(.93/v*100).toFixed(2)+'%')+line('Price / 2027 FFO midpoint',(v/1.96).toFixed(2)+'×')
-}
-
 // Align closing price and NAV on one dollar scale.
 function marketStrip(){
  const prices=early[3460].concat(series[3460]),nav=early[3459].concat(series[3459])

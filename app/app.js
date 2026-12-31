@@ -70,9 +70,9 @@ function profile(){
  ${a.loan?line('Mortgage',price(a.loan*1000))+line('Rate · maturity',a.rate+' · '+a.due):''}
  <p>Selected major tenants</p>${a.tenants.join(' · ')||'Not captured for this property.'}</section>
  ${a.noi?`<section class="dark"><small>SCENARIO　/　FULL PROPERTY</small><h2>Implied value</h2><b id="value">${valuation()}</b>
- <div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
+ <details class="editModel"><summary>Adjust cap rate</summary><div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
  <input aria-label="Cap rate" type="range" min="4" max="10" step=".05" value="${cap}" oninput="cap=+this.value;$('rate').textContent=cap.toFixed(2)+'%';$('value').textContent=valuation()">
- <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
+ <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></details></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
  ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
  ${dossier()}
