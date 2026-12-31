@@ -1,52 +1,182 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Omni | Primaris</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#162f32;font:15px/1.5 system-ui}header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#102e32;color:white;padding:16px max(5%,calc(50% - 530px));font:12px monospace}strong{font:bold 22px Georgia}main{max-width:1100px;padding:0 20px 60px;margin:auto}nav{justify-content:start;border-bottom:1px solid #ccd6d3;margin-bottom:26px;gap:20px}button,input,select{font:inherit;color:inherit;background:white;padding:10px;border:1px solid #ccd6d3;border-radius:8px;max-width:100%;cursor:pointer}nav button{border-radius:0;border:0;padding:16px 0;background:none;border-bottom:3px solid transparent}nav .active{color:#087362;border-color:#087362;font-weight:650}h1{font:normal clamp(32px,5vw,48px) Georgia;margin:6px 0;letter-spacing:-1px}h2{font:normal 24px Georgia;margin:0 0 14px}small,p{color:#526c6a}small{font-size:13px;display:block}em{font:bold 11px monospace;text-transform:uppercase;letter-spacing:1px;color:#19695d}.grid,.stats{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:18px 0}.stats{grid-template-columns:repeat(4,1fr)}section{background:white;border:1px solid #dce2de;padding:20px;border-radius:14px;min-width:0}b{display:block;font-size:26px;letter-spacing:-1px;font-weight:550}.dark{background:#123e40;color:white}.dark small{color:#b1dbcc}.dark b{font:40px Georgia;margin:15px 0}.line{width:100%;text-align:left;border:0;border-bottom:1px solid #dde4df;border-radius:0;padding:12px 0}.line:hover{background:#eff7f2}.bar{height:12px;background:#e8efea;border-radius:4px;overflow:hidden;margin:7px 0 15px}.bar div{height:100%;background:#168471}.bar.old div{background:#91a8aa}input[type=range]{width:100%;accent-color:#efbf75;padding:10px 0}a{color:#08695b;text-decoration:none}.row{flex-wrap:wrap}.down{color:#a14c28}.up{color:#007361}.line div{flex:1}.line span{text-align:right}.line strong{font:600 16px system-ui}textarea{width:100%;font:inherit;padding:10px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:8px}main{padding:0 14px 40px}section{padding:15px}nav{font-size:14px;gap:14px}header{font-size:10px}select{width:100%}.row input{width:100%}b{font-size:23px}}
+.plot{height:172px;margin:22px 0 64px;display:flex;gap:3%;border-bottom:1px solid #ccd6d3}
+.plot button{position:relative;flex:1;min-width:0;padding:0;border:0;background:transparent}
+.plot span{position:absolute;left:0;right:0;border-radius:4px 4px 0 0}
+.plot button:hover span,.plot button:focus span{background:#d19e46!important}
+.plot small{position:absolute;top:105%;width:100%;font:11px/1.4 monospace;left:0}
+.line div{min-width:0;overflow-wrap:anywhere}.line span{max-width:52%;font-weight:600;font-variant-numeric:tabular-nums}
+.dark .line{border-color:#386365}.dark .line:hover{background:#224f50}
+.dark h2{margin-top:18px}.dark b{font-size:34px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:8px}
+.filters>*{min-width:0;width:100%}
+.notice{background:#fff1d4;color:#71471c;padding:12px;border-radius:8px}
+summary{cursor:pointer;padding:14px 0;color:#087362}section+section:not(.grid section,.stats section){margin-top:14px}
+input[type=number]{width:115px;margin-left:6px}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters>*{font-size:14px;padding:9px 5px}nav{gap:0;justify-content:space-between;font-size:clamp(11px,3.5vw,14px)}.stats section{padding:12px}main{padding-inline:12px}.line{font-size:14px}.stats b{font-size:21px}.plot{height:135px}.bar{margin-bottom:5px}.plot small{font-size:10px}select{min-width:0}.row>div{min-width:0}h1{overflow-wrap:anywhere}}
 </style>
-<header><strong>◈ Omni</strong> PMZ.UN · CAD</header>
+<header><strong>◈ Omni　</strong> PMZ.UN · CAD</header>
 <main><nav id=tabs></nav><div id=view></div></main>
-<script>const malls=[["Promenades St-Bruno","Montreal, QC",41.9,88,1098,15,294420,1026,null,null],["Southgate Centre","Edmonton, AB",30.8,75.9,774,48,330517,1466,310988,1383],["Lime Ridge Mall","Hamilton, ON",29.2,62.9,811,19,256661,847,254442,863],["Oshawa Centre","Oshawa, ON",28.1,81.5,1061,25,263446,832,258088,833],["Les Galeries de la Capitale","Quebec City, QC",27.4,79,1135,21,211878,831,216477,842],["Halifax Shopping Centre","Halifax, NS",24.6,96.5,572,55,311155,1170,285251,1092],["Orchard Park Shopping Centre","Kelowna, BC",23.7,84.6,609,38,218997,912,204683,878],["Conestoga Mall","Waterloo, ON",20,97.9,666,38,203309,1067,188792,1038],["Dufferin Mall","Toronto, ON",19.1,94.5,574,56,105138,696,108255,720],["Devonshire Mall","Windsor, ON",18.2,90.2,679,25,172735,710,166571,715]];
-const sources=[['https://www.peralta.ai/api/report-editions/14de9f11-a423-4233-8b3f-1d8691643530/sources/q3-2026-report.pdf','Primaris • Q3 2026','MD&A pp. 19–20, 36 · mirrored report'],['https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-156240.pdf','Toronto • Lease terms','2020 · Suite 219, Appendix A'],['https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-164972.pdf','Toronto • Tax designation report','2021 · Suite 219, area and term']];
+<script>const assets = [
+{"id":"pmz-conestoga-mall","name":"Conestoga Mall","city":"Waterloo, ON","type":"Enclosed","share":100,"area":665567,"acres":49.6,"cover":38,"stores":138,"noi":20,"occ":97.9,"loan":null,"rate":"","due":"","tenants":["Galaxy Cinemas","Indigo","Sport Chek","Shoppers Drug Mart","Winners"],"sales":[203309,1067,188792,1038]},
+{"id":"pmz-devonshire-mall","name":"Devonshire Mall","city":"Windsor, ON","type":"Enclosed","share":100,"area":678635,"acres":83.3,"cover":25,"stores":158,"noi":18.2,"occ":90.2,"loan":null,"rate":"","due":"","tenants":["Cineplex Cinemas","Sport Chek","Metro","Fit For Less","Indigo"],"sales":[172735,710,166571,715]},
+{"id":"pmz-dufferin-mall","name":"Dufferin Mall","city":"Toronto, ON","type":"Enclosed","share":100,"area":574396,"acres":21.3,"cover":56,"stores":118,"noi":19.1,"occ":94.5,"loan":null,"rate":"","due":"","tenants":["Walmart","No Frills","Marshalls","Winners","City of Toronto"],"sales":[105138,696,108255,720]},
+{"id":"pmz-halifax-shopping","name":"Halifax Shopping Centre","city":"Halifax, NS","type":"Enclosed","share":100,"area":572355,"acres":21.8,"cover":55,"stores":151,"noi":24.6,"occ":96.5,"loan":null,"rate":"","due":"","tenants":["Sport Chek","Victoria's Secret","Lawtons Drugs","Gap","H&M"],"sales":[311155,1170,285251,1092]},
+{"id":"pmz-highstreet-shopping","name":"Highstreet Shopping Centre","city":"Abbotsford, BC","type":"Open Air","share":100,"area":544409,"acres":20.2,"cover":34,"stores":82,"noi":null,"occ":94.4,"loan":null,"rate":"","due":"","tenants":["Walmart","Cineplex Cinemas","Marshalls","H&M","Structube"],"sales":[null,null,null,null]},
+{"id":"pmz-kildonan-place","name":"Kildonan Place","city":"Winnipeg, MB","type":"Enclosed","share":50,"area":174929,"acres":23.3,"cover":25,"stores":87,"noi":null,"occ":99.1,"loan":null,"rate":"","due":"","tenants":["Marshalls","Cineplex Junxion","Save On Foods","H&M","Urban Planet"],"sales":[77563,624,84673,637]},
+{"id":"pmz-lansdowne-place","name":"Lansdowne Place","city":"Peterborough, ON","type":"Enclosed","share":100,"area":406386,"acres":35.3,"cover":23,"stores":110,"noi":null,"occ":94.6,"loan":null,"rate":"","due":"","tenants":["Real Canadian Superstore","Sport Chek","Old Navy","H&M","Urban Planet"],"sales":[78301,680,78328,684]},
+{"id":"pmz-les-galeries","name":"Les Galeries de la Capitale","city":"Québec, QC","type":"Enclosed","share":100,"area":1134536,"acres":93.1,"cover":21,"stores":215,"noi":27.4,"occ":79,"loan":null,"rate":"","due":"","tenants":["Browns","Nike","JD Sports","H&M","MEC"],"sales":[211878,831,216477,842]},
+{"id":"pmz-lime-ridge","name":"Lime Ridge Mall","city":"Hamilton, ON","type":"Enclosed","share":100,"area":810755,"acres":61.9,"cover":19,"stores":192,"noi":29.2,"occ":62.9,"loan":null,"rate":"","due":"","tenants":["H&M","Urban Planet","Tesla","Old Navy","Sport Chek"],"sales":[256661,847,254442,863]},
+{"id":"pmz-medicine-hat","name":"Medicine Hat Mall","city":"Medicine Hat, AB","type":"Enclosed","share":100,"area":467916,"acres":51.4,"cover":24,"stores":99,"noi":null,"occ":87.8,"loan":null,"rate":"","due":"","tenants":["Freshco","Galaxy Cinemas","Marshalls","Home Sense","Best Buy"],"sales":[42890,503,42800,506]},
+{"id":"pmz-new-sudbury","name":"New Sudbury Centre","city":"Sudbury, ON","type":"Enclosed","share":100,"area":487255,"acres":39.1,"cover":34,"stores":112,"noi":null,"occ":97.2,"loan":null,"rate":"","due":"","tenants":["Walmart","Sport Chek","H&M","Shoppers Drug Mart"],"sales":[113871,836,123861,906]},
+{"id":"pmz-orchard-park","name":"Orchard Park Shopping Centre","city":"Kelowna, BC","type":"Enclosed","share":100,"area":608507,"acres":49.4,"cover":38,"stores":166,"noi":23.7,"occ":84.6,"loan":null,"rate":"","due":"","tenants":["Sport Chek","Best Buy","Mark's","Leons","Indigo"],"sales":[218997,912,204683,878]},
+{"id":"pmz-oshawa-centre","name":"Oshawa Centre","city":"Oshawa, ON","type":"Enclosed","share":100,"area":1061407,"acres":87.1,"cover":25,"stores":271,"noi":28.1,"occ":81.5,"loan":null,"rate":"","due":"","tenants":["Indigo","Sport Chek","Trillium College","Uniqlo","H&M"],"sales":[263446,832,258088,833]},
+{"id":"pmz-park-place","name":"Park Place Mall","city":"Lethbridge, AB","type":"Enclosed","share":100,"area":472719,"acres":38.4,"cover":35,"stores":104,"noi":null,"occ":74.8,"loan":null,"rate":"","due":"","tenants":["Cineplex Odeon","Winners","Sport Chek","Staples","Shoppers Drug Mart"],"sales":[95866,769,94589,766]},
+{"id":"pmz-peter-pond","name":"Peter Pond Mall","city":"Fort McMurray, AB","type":"Enclosed","share":100,"area":207822,"acres":13.3,"cover":28,"stores":61,"noi":null,"occ":97,"loan":null,"rate":"","due":"","tenants":["Rivers Casino","Sport Chek","Dollarama","Best Buy"],"sales":[70230,802,73123,787]},
+{"id":"pmz-place-dorleans","name":"Place D'Orleans Shopping Centre","city":"Orleans, ON","type":"Enclosed","share":50,"area":349714,"acres":21.7,"cover":33,"stores":155,"noi":null,"occ":73.2,"loan":33633,"rate":"4.62%","due":"December 2028","tenants":["Sport Chek","Public Works and Government","Services Canada","Aubainerie","Farm Boy"],"sales":[73566,602,73968,600]},
+{"id":"pmz-place-du","name":"Place du Royaume","city":"Chicoutimi, QC","type":"Enclosed","share":50,"area":306020,"acres":26.4,"cover":33,"stores":129,"noi":null,"occ":93.6,"loan":63427,"rate":"3.80%","due":"November 2027","tenants":["Walmart","Winners","Sports Experts","Best Buy","Cinemas Odyssee"],"sales":[94874,571,93679,572]},
+{"id":"pmz-promenades-st-bruno","name":"Promenades St-Bruno","city":"Montreal, QC","type":"Enclosed","share":100,"area":1098049,"acres":115.7,"cover":15,"stores":235,"noi":41.9,"occ":88,"loan":null,"rate":"","due":"","tenants":["Avril Supermarche Sante","L.L. Bean","Winners","Tesla","Simons"],"sales":[294420,1026,null,null]},
+{"id":"pmz-quinte-mall","name":"Quinte Mall","city":"Belleville, ON","type":"Enclosed","share":100,"area":558662,"acres":29.7,"cover":24,"stores":136,"noi":null,"occ":98,"loan":null,"rate":"","due":"","tenants":["Galaxy Cinemas","Winners","Sport Chek","Staples","Chapters"],"sales":[84323,555,86443,564]},
+{"id":"pmz-regent-mall","name":"Regent Mall","city":"Fredericton, NB","type":"Enclosed","share":100,"area":479676,"acres":41.7,"cover":32,"stores":92,"noi":null,"occ":100,"loan":null,"rate":"","due":"","tenants":["Walmart","The Brick","Cineplex Odeon","Sport Chek","Chapters"],"sales":[98084,790,99543,799]},
+{"id":"pmz-southgate-shopping","name":"Southgate Centre","city":"Edmonton, AB","type":"Enclosed","share":50,"area":386801,"acres":22.1,"cover":48,"stores":164,"noi":30.8,"occ":75.9,"loan":null,"rate":"","due":"","tenants":["Crate & Barrel","Ardene","Winners","H&M","London Drugs"],"sales":[330517,1466,310988,1383]},
+{"id":"pmz-stone-road","name":"Stone Road Mall","city":"Guelph, ON","type":"Enclosed","share":100,"area":496449,"acres":36.2,"cover":42,"stores":148,"noi":null,"occ":96.3,"loan":85000,"rate":"5.52%","due":"March 2031","tenants":["Sport Chek","Home Sense","Marshalls","Indigo","Mark's"],"sales":[113390,599,113443,593]},
+{"id":"pmz-sunridge-mall","name":"Sunridge Mall","city":"Calgary, AB","type":"Enclosed","share":100,"area":803300,"acres":66.8,"cover":17,"stores":164,"noi":null,"occ":88.6,"loan":null,"rate":"","due":"","tenants":["Alberta Health Services","Sport Chek","Best Buy","Winners","Daily Fresh Produce"],"sales":[89370,530,90970,542]},
+{"id":"pmz-upper-canada","name":"Upper Canada Mall","city":"Newmarket, ON","type":"Enclosed","share":100,"area":990114,"acres":76,"cover":23,"stores":251,"noi":null,"occ":70,"loan":null,"rate":"","due":"","tenants":["Sephora","Sport Chek","Aritzia","Winners","Zara"],"sales":[271000,888,null,null]},
+{"id":"pmz-halifax-annex","name":"Halifax Annex","city":"Halifax, NS","type":"Plaza","share":100,"area":431039,"acres":29.3,"cover":28,"stores":32,"noi":null,"occ":99.7,"loan":null,"rate":"","due":"","tenants":["Walmart","Sobeys","Planet Fitness","Glow The Event Store","Department of Veterans Affairs"],"sales":[null,null,null,null]},
+{"id":"pmz-lime-office","name":"Lime Ridge Office","city":"Hamilton, ON","type":"Office","share":100,"area":55047,"acres":null,"cover":null,"stores":23,"noi":null,"occ":40.7,"loan":null,"rate":"","due":"","tenants":["Goodlife Fitness"],"sales":[null,null,null,null]},
+{"id":"pmz-mumford-professional","name":"Mumford Professional Centre","city":"Halifax, NS","type":"Office","share":100,"area":187200,"acres":null,"cover":null,"stores":43,"noi":null,"occ":98.3,"loan":null,"rate":"","due":"","tenants":["Mosaic Primary Care"],"sales":[null,null,null,null]},
+{"id":"pmz-scotia-plaza","name":"Scotia Plaza","city":"Medicine Hat, AB","type":"Plaza","share":100,"area":11424,"acres":null,"cover":null,"stores":4,"noi":null,"occ":79.3,"loan":null,"rate":"","due":"","tenants":["Scotiabank"],"sales":[null,null,null,null]},
+{"id":"pmz-cataraqui","name":"Cataraqui Centre","type":"Enclosed","city":"Kingston, ON","share":50,"occ":78.3,"sales":[85818,638,87036,640],"tenants":[],"exit":true},
+{"id":"pmz-grant","name":"Grant Park Shopping Centre","type":"Enclosed","city":"Winnipeg, MB","share":50,"occ":97.6,"sales":[23853,584,23373,563],"tenants":[],"exit":true}
+]
+// Keys follow the metric definitions in company.js
+const series = {"3434":[37,36,37,33,32,32,29,29],"3436":[94.5,93.2,88.8,91.8,87.2,86.4,86.6,87.7],"3437":[95.6,94.2,90.5,92.8,90.6,89.9,91.1,90.9],"3438":[4267,4596,4954,4923,5283,5287,5345,5558],"3439":[2106,2400,2622,2578,2750,2743,2832,2822],"3440":[143161,150214,150760,159190,188303,177041,174105,175784],"3441":[80232,80423,83971,89393,105740,92630,96959,98570],"3442":[22164,31147,50379,40880,60779,41918,-13679,28434],"3446":[0.212,0.215,0.215,0.215,0.217,0.22,0.22,0.22],"3449":[51962,52701,54662,56772,70896,59109,62721,66237],"3450":[0.46,0.439,0.445,0.443,0.513,0.425,0.451,0.468],"3451":[46.1,49,48.3,48.5,42.3,51.8,48.8,47],"3452":[33399,41518,42275,38896,49542,49266,43664,43872],"3453":[0.295,0.346,0.344,0.303,0.358,0.354,0.314,0.31],"3454":[40.3,40.7,42,41.6,41.6,41.5,40.5,39],"3455":[5.8,5.7,5.8,5.9,5.8,6,6,5.7],"3457":[4,4.2,4.4,4.1,4.1,3.8,3.6,3.3],"3458":[5.28,5.2,5.17,5.17,5.07,5.07,5.1,5.1],"3459":[21.55,21.4,21.43,21.58,21.21,21.5,21.72,21.52],"3460":[15.47,14.89,14.72,15.33,15.59,17.25,22.27,22.2]}
+const sources = [["https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf","Primaris · Q3 2026 report","MD&A §§7–11 · asset values, operations, debt and eight quarters"],["https://s205.q4cdn.com/303814843/files/doc_financials/2026/q3/Primaris-REIT-Investor-Presentation-Q3-2026-FINAL.pdf","Investor presentation · Q3 2026","Asset list pp. 44–46 · ownership, area, selected tenants and mortgages"],["https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx","Q3 results and 2027 guidance","Operations, leadership, lease pipeline and guidance"],["https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Closing-of-Upper-Canada-Mall-41-8-Million-Disposition/default.aspx","Upper Canada Mall closing","October 15 · acquisition and Cataraqui agreement"],["https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx","December distribution","Record and payment dates"],["https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-156240.pdf","Toronto · lease terms","Suite 219 · 2020, Appendix A"],["https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-164972.pdf","Toronto · municipal designation","Suite 219 · 2021, area and term"]]
+</script><script>// MD&A section 11. Keep source rows in their original units.
+const metrics={
+ 3450:['Diluted FFO / unit','$'],3453:['Diluted AFFO / unit','$'],3459:['NAV / unit','$'],
+ 3460:['Quarter-end unit price','$'],3440:['Rental revenue','M'],3441:['Cash NOI','M'],3442:['Net income','M'],
+ 3449:['Funds from operations','M'],3452:['Adjusted FFO','M'],3446:['Distribution / unit','$'],
+ 3451:['FFO payout','%'],3436:['In-place occupancy','%'],3437:['Committed occupancy','%'],
+ 3454:['Debt / assets','%'],3455:['Net debt / EBITDA','×'],3457:['Debt term',' yrs'],3458:['Interest rate','%'],
+ 3438:['Total assets','m'],3439:['Liabilities','m'],3434:['Property count','']
+}
+const periods=['Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26']
+let trend=3450
+function display(k,v){
+ const unit=metrics[k][1]
+ if(unit==='M')return '$'+(v/1000).toFixed(2)+'M'
+ if(unit==='m')return '$'+fmt(v)+'M'
+ if(unit==='$')return '$'+v.toFixed([3459,3460].includes(+k)?2:3)
+ return v+unit
+}
+function historyPanel(){
+ const values=series[trend], max=Math.max(...values),min=Math.min(0,...values)
+ const pos=v=>100*(v-min)/(max-min)
+ return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
+ <div class="plot">${values.map((v,i)=>`<button aria-label="${periods[i]} ${display(trend,v)}" onclick="flash(${i})"><span style="height:${Math.abs(pos(v)-pos(0))}%;bottom:${pos(Math.min(v,0))}%;background:${v<0?'#ac5634':i===7?'#06765f':'#8ac4af'}"></span><small>${periods[i].replace(' ','<br>')}</small></button>`).join('')}</div>
+ <div id="readout">${reading(7)}</div><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
+}
+function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
+function flash(i){$('readout').innerHTML=reading(i)}
+function company(){
+ return `<div class="row"><h1>Primaris REIT</h1><button onclick="show(1)">Explore properties →</button></div>
+ <p>Canadian retail real estate · TSX PMZ.UN · Financials through September 30, 2026</p>
+ <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','Q3 close $22.20')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
+ <div class="grid"><section id="chart">${historyPanel()}</section>
+ <section class="dark"><small>LEASING　/　Q3 2026</small><b>3.2 percentage points</b>Committed occupancy exceeded in-place occupancy. Lease commitments can precede rent collection.
+ ${line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
+ <small>Former HBC space · 728k ft² under long-term leases. The broader 882k ft² figure includes advanced negotiations.</small></section></div>
+ <div class="grid"><section><h2>Capital structure</h2>${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Unencumbered assets','$4.9B')+line('Average net debt / adjusted EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}
+ <details><summary>Scheduled principal repayments</summary>${['2026 remaining','2027','2028','2029','2030','Later'].map((y,i)=>line(y,'$'+[0.967,346.756,282.587,300,550,685][i]+'M')).join('')}</details></section>
+ <section><h2>Unit price scenario</h2><label>Enter a price in CAD <input type="number" id="quote" min="0.01" step=".01" value="22.20" oninput="$('model').innerHTML=model(+this.value)"></label><div id="model">${model(22.2)}</div><small>Starts at the Q3 close. December distribution of $0.0775 per unit is payable January 15, 2027. Annualized rate $0.93.</small></section></div>
+ <section><h2>Management guidance</h2><small>FY 2026 → FY 2027 · Q3 outlook, subject to change</small>${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
+ <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p></section>
+ <div class="grid"><section><h2>Portfolio changes</h2>${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}</section>
+ <section><h2>Leadership at Q3</h2>${line('Chief executive','Alex Avery')+line('President & COO','Patrick Sullivan')+line('Chief financial officer','Rags Davloor')}<p>Non-GAAP metrics follow issuer definitions. See MD&A §§7–11 for detail.</p><button onclick="show(3)">Source register ↗</button></section></div>`
+}
+function model(v){
+ if(!Number.isFinite(v)||v<=0)return 'Enter a positive price.'
+ return line('Premium / discount to Q3 NAV',diff(v,21.52))+line('Annualized yield',(.93/v*100).toFixed(2)+'%')+line('Price / 2027 FFO midpoint',(v/1.96).toFixed(2)+'×')
+}
 </script><script>const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-CA')
 const price=n=>'$'+fmt(n)
 const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b!==0?((a/b-1)*100).toFixed(2)+'%':'Unavailable'
-const notes={
- 'Promenades St-Bruno':'Primaris estimated cash NOI using forecasts because a full year of results was unavailable.',
- 'Southgate Centre':'Figures shown at 100% of the property. Primaris holds 50%.',
- 'Les Galeries de la Capitale':'Cash NOI includes Méga Parc and two adjacent retail outparcels.'
+const line=(key,v)=>`<div class="line"><div>${key}</div><span>${v}</span></div>`
+const card=(key,v,note)=>`<section><small>${key}</small><b>${v}</b><small>${note}</small></section>`
+const events={
+ 'pmz-upper-canada':'Closed October 15, 2026 · $411M before costs. Outside the Q3 balance sheet.',
+ 'pmz-cataraqui':'$41.8M sale of 50% expected by January 6, 2027. Closing unverified.',
+ 'pmz-grant':'$44.4M sale of 50% expected by December 15, 2026. Closing unverified.'
 }
-let selected=8, cap=6, metric=2
-const headings={2:'Cash NOI',3:'Occupancy',4:'Leasable area',6:'CRU sales',7:'Sales per ft²'}
+const notes={
+ 'pmz-promenades-st-bruno':'Primaris used a forecast for cash NOI because a full year of operating history was unavailable.',
+ 'pmz-southgate-shopping':'NOI and implied value use 100% of the property. Primaris owns 50%. Area reflects its share.',
+ 'pmz-les-galeries':'NOI includes Méga Parc and two adjacent retail outparcels.'
+}
+let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
+const current=()=>assets.find(a=>a.id===selected)
+function openAsset(id){selected=id;show(2)}
 function show(tab=0){
- $('tabs').innerHTML=['Property','Compare','Sources','Research'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
- $('view').innerHTML='<em>Primaris REIT　/　Q3 2026 snapshot</em>'+[profile,compare,documents,research][tab]()
- if(tab===1)rank()
- if(tab===3)loadNotes()
+ $('tabs').innerHTML=['Company','Portfolio','Asset','Sources','Notes'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
+ $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research][tab]()
+ if(tab===1){$('search').value=search;rank()}
+ if(tab===4)loadNotes()
  window.scrollTo(0,0)
 }
-function card(label,value,sub){
- return `<section><small>${label}</small><b>${value}</b><small>${sub}</small></section>`
+const fields={
+ area:['GLA at share',a=>a.area,v=>fmt(v)+' ft²'],
+ occ:['In-place occupancy',a=>a.occ,v=>v+'%'],
+ noi:['Cash NOI · gross',a=>a.noi,v=>'$'+v.toFixed(1)+'M'],
+ sales:['CRU sales',a=>a.sales[0],v=>'$'+(v/1000).toFixed(2)+'M'],
+ psf:['Productivity',a=>a.sales[1],v=>price(v)+'/ft²'],
+ stores:['Store count',a=>a.stores,v=>fmt(v)]
 }
-function valuation(){
- return price((malls[selected][2]*100/cap).toFixed(1))+'M'
+function options(obj,value){return Object.entries(obj).map(([k,v])=>`<option value="${k}" ${k===value?'selected':''}>${v}</option>`).join('')}
+function compare(){
+ const provinces=[...new Set(assets.map(a=>a.city.slice(-2)))].sort()
+ return `<h1>Property explorer</h1><p>29 properties reported in September, plus Upper Canada Mall. The 28-property pro forma view assumes both planned sales close.</p>
+ <div class="filters"><input id="search" type="search" placeholder="Mall, city or tenant" aria-label="Search" oninput="search=this.value;rank()">
+ <select aria-label="Portfolio basis" onchange="scope=this.value;rank()">${options({all:'All tracked',q3:'Quarter-end',pf:'Pro forma'},scope)}</select>
+ <select aria-label="Province" onchange="province=this.value;rank()">${options({'':'All provinces',...Object.fromEntries(provinces.map(p=>[p,p]))},province)}</select>
+ <select aria-label="Rank by" onchange="metric=this.value;rank()">${options(Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[0]])),metric)}</select></div>
+ <p id="count"></p><section id="list"></section><p>Missing figures appear last. Search includes selected major tenants. September financials and August sales are shown alongside the Upper Canada acquisition snapshot.</p>`
+}
+function filtered(){
+ return assets.filter(a=>(scope==='all'||(scope==='pf'?!a.exit:a.id!=='pmz-upper-canada'))&&a.city.endsWith(province)&&[a.name,a.city,a.type,...a.tenants].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+}
+function rank(){
+ const [label,get,render]=fields[metric]
+ const rows=filtered().sort((a,b)=>(get(b)??-1)-(get(a)??-1))
+ const max=get(rows[0]||assets[0])||1
+ $('count').textContent=rows.length+' properties · '+label+' available for '+rows.filter(a=>get(a)!=null).length
+ $('list').innerHTML=rows.map(a=>{
+ const n=get(a)
+ return `<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${a.city} · ${a.share}% interest${a.exit?' · sale announced':a.id==='pmz-upper-canada'?' · acquired Oct':''}</small>${n==null?'':`<div class="bar"><div style="width:${100*n/max}%"></div></div>`}</div><span>${n==null?'—':render(n)}${metric==='noi'&&a.name.startsWith('Promenades')?' est.':''} ›</span></button>`
+ }).join('')||'No matches. Try another search or filter.'
 }
 function profile(){
- const [name,city,noi,occ,gla,coverage,sales,psf,prior,old]=malls[selected]
- const bars=[[2026,psf,sales],[2025,old,prior]].map(([y,v,s])=>v!=null?`
- <div class="row">${y} <strong>${price(v)}/ft²</strong></div>
- <div class="bar ${y===2025?'old':''}"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`:'<small>2025 comparison unavailable</small>').join('')
- return `<div class="row"><div><h1>${name}</h1>${city}</div>
- <select aria-label="Choose mall" onchange="selected=+this.value;show()">${malls.map(([n],i)=>`<option value="${i}" ${i===selected?'selected':''}>${n}</option>`).join('')}</select></div>
- ${notes[name]?'<p>'+notes[name]+'</p>':''}
- <div class="stats">${card('Cash NOI','$'+noi.toFixed(1)+'M','Trailing year¹')+card('In-place occupancy',occ.toFixed(1)+'%','30 Sep 2026')+card('Leasable area',fmt(gla*1000),'ft² · '+coverage+'% site coverage')+card('CRU sales','$'+(sales/1000).toFixed(2)+'M',diff(sales,prior)+' YoY')}</div>
- <div class="grid"><section><h2>Same-store productivity</h2>${bars}
- <div class="row"><small>Year over year</small><strong class="${psf<old?'down':'up'}">${diff(psf,old)}</strong></div>
- <small>Retail sales periods end August 31. CRU means commercial retail unit.</small></section>
- <section class="dark"><h2>Implied property value</h2><small>Scenario · full property</small><b id="value">${valuation()}</b>
+ const a=current(),[sales,psf,prior,old]=a.sales
+ return `<div class="row"><h1>${a.name}</h1><select aria-label="Choose property" onchange="openAsset(this.value)">${options(Object.fromEntries(assets.map(p=>[p.id,p.name])),selected)}</select></div>
+ <p>${a.city} · ${a.type} · ${a.share}% interest</p>
+ ${[notes[selected],events[selected]].filter(Boolean).map(n=>'<p class="notice">'+n+'</p>').join('')}
+ <div class="stats">${card('In-place occupancy',a.occ+'%',a.id==='pmz-upper-canada'?'Presentation snapshot':'Sep 30, 2026')+card('GLA at share',a.area?fmt(a.area):'—','Square feet')+card('Cash NOI',a.noi?'$'+a.noi.toFixed(1)+'M':'—',a.name.startsWith('Promenades')?'Forecast':'Trailing year · gross')+card('CRU sales',sales?'$'+(sales/1000).toFixed(2)+'M':'—',prior?diff(sales,prior)+' YoY':'No comparison')}</div>
+ <div class="grid"><section><h2>Site details</h2>${line('Store count',a.stores??'—')+line('Acres at share',a.acres??'—')+line('Site coverage',a.cover?a.cover+'%':'—')}
+ ${a.loan?line('Mortgage',price(a.loan*1000))+line('Rate · maturity',a.rate+' · '+a.due):''}
+ <p>Selected major tenants</p>${a.tenants.join(' · ')||'Not captured for this property.'}</section>
+ ${a.noi?`<section class="dark"><small>SCENARIO　/　FULL PROPERTY</small><h2>Implied value</h2><b id="value">${valuation()}</b>
  <div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
  <input aria-label="Cap rate" type="range" min="4" max="10" step=".05" value="${cap}" oninput="cap=+this.value;$('rate').textContent=cap.toFixed(2)+'%';$('value').textContent=valuation()">
- <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments. This is a sensitivity estimate.</small></section></div>
- ${name==='Dufferin Mall'?lease():''}
- <p>¹ Year to September 30, 2026, subject to property notes. <a href="${sources[0][0]}" target="_blank" rel="noopener">View report ↗</a></p>`
+ <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
+ ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
+ <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
+ ${selected==='pmz-dufferin-mall'?lease():''}
+ <p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
+}
+function valuation(){return '$'+(current().noi*100/cap).toFixed(1)+'M'}
+function documents(){
+ return '<h1>Source register</h1><p>Manually curated · reviewed December 30, 2026</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Titles, lien status and permit histories remain unchecked. A missing entry does not imply a clean title.</p>'
 }
 function lease(){
  return `<section><em>Municipal records　/　Toronto</em><h2>900 Dufferin Street · Suite 219</h2>
@@ -54,30 +184,15 @@ function lease(){
  <p>Scheduled base rent from the 2020 council report, using the area in the 2021 report. Actual payments and later amendments are unverified.</p>
  ${[21.75,24,24.25].map((r,i)=>`<div class="line"><div>Dec ${2021+i*5} – Nov ${2026+i*5}</div><span>$${r.toFixed(2)}/ft²<br>${price(Math.round(r*27894))}/yr</span></div>`).join('')}
  <p>The December 2026 step implies an extra <strong>$62,762</strong> in annual base rent, rounded.</p>
- <button onclick="show(2)">Inspect sources ↗</button></section>
+ <button onclick="show(3)">Inspect sources ↗</button></section>
  <p>Development land · Primaris reported $66M separately for Dufferin Grove and described development as on hold in Q3.</p>`
 }
-function compare(){
- return `<h1>Compare properties</h1><p>Ten selected malls, shown at property level. Select a row to inspect the underlying figures.</p>
- <div class="row"><input id="search" placeholder="Search mall or city" aria-label="Search" oninput="rank()"><select aria-label="Rank by" onchange="metric=+this.value;rank()">${Object.entries(headings).map(([k,v])=>`<option value="${k}" ${+k===metric?'selected':''}>${v}</option>`).join('')}</select></div>
- <br><section id="list"></section><p>St-Bruno NOI is forecast-based. Southgate shows the whole property, including the partner’s share.</p>`
-}
-function rank(){
- const sorted=[...malls].sort((a,b)=>b[metric]-a[metric])
- $('list').innerHTML=sorted.filter(a=>a.slice(0,2).join(' ').toLowerCase().includes($('search').value.trim().toLowerCase())).map(a=>{
- const v=a[metric],display={2:'$'+v+'M',3:v+'%',4:fmt(v*1000)+' ft²',6:'$'+(v/1000).toFixed(2)+'M',7:price(v)}
- return `<button class="line" onclick="selected=${malls.indexOf(a)};show()"><div>${a[0]}<small>${a[1]}</small><div class="bar"><div style="width:${100*v/sorted[0][metric]}%"></div></div></div><span>${display[metric]} ›</span></button>`
- }).join('')||'No matching properties'
-}
-function documents(){
- return '<h1>Source register</h1><p>Manually curated snapshot. Open each source to verify the figures.</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Title, liens, transaction history and permit records have not been checked. Missing records do not imply a clean title.</p>'
-}
 function research(){
- return `<h1>Research notes</h1><p>${malls[selected][0]} · Change the mall under Property.</p><section>
+ return `<h1>Research notes</h1><p>${current().name} · Change the mall under Asset.</p><section>
  <textarea id="memo" aria-label="Property notes" rows="8" placeholder="Record questions or evidence to verify…"></textarea>
  <div class="row"><button onclick="saveNotes()">Save on this device</button><small id="status">Browser only · clearing site data removes notes</small></div></section>`
 }
-function memoKey(){return 'omni:'+malls[selected][0]}
+function memoKey(){return 'omni:'+current().name}
 function loadNotes(){try{$('memo').value=localStorage.getItem(memoKey())||''}catch{$('status').textContent='Local storage unavailable'}}
 function saveNotes(){try{localStorage.setItem(memoKey(),$('memo').value);$('status').textContent='Saved in this browser'}catch{$('status').textContent='Unable to save in this browser'}}
 show()

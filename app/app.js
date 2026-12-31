@@ -2,44 +2,80 @@ const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-CA')
 const price=n=>'$'+fmt(n)
 const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b!==0?((a/b-1)*100).toFixed(2)+'%':'Unavailable'
-const notes={
- 'Promenades St-Bruno':'Primaris estimated cash NOI using forecasts because a full year of results was unavailable.',
- 'Southgate Centre':'Figures shown at 100% of the property. Primaris holds 50%.',
- 'Les Galeries de la Capitale':'Cash NOI includes Méga Parc and two adjacent retail outparcels.'
+const line=(key,v)=>`<div class="line"><div>${key}</div><span>${v}</span></div>`
+const card=(key,v,note)=>`<section><small>${key}</small><b>${v}</b><small>${note}</small></section>`
+const events={
+ 'pmz-upper-canada':'Closed October 15, 2026 · $411M before costs. Outside the Q3 balance sheet.',
+ 'pmz-cataraqui':'$41.8M sale of 50% expected by January 6, 2027. Closing unverified.',
+ 'pmz-grant':'$44.4M sale of 50% expected by December 15, 2026. Closing unverified.'
 }
-let selected=8, cap=6, metric=2
-const headings={2:'Cash NOI',3:'Occupancy',4:'Leasable area',6:'CRU sales',7:'Sales per ft²'}
+const notes={
+ 'pmz-promenades-st-bruno':'Primaris used a forecast for cash NOI because a full year of operating history was unavailable.',
+ 'pmz-southgate-shopping':'NOI and implied value use 100% of the property. Primaris owns 50%. Area reflects its share.',
+ 'pmz-les-galeries':'NOI includes Méga Parc and two adjacent retail outparcels.'
+}
+let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
+const current=()=>assets.find(a=>a.id===selected)
+function openAsset(id){selected=id;show(2)}
 function show(tab=0){
- $('tabs').innerHTML=['Property','Compare','Sources','Research'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
- $('view').innerHTML='<em>Primaris REIT　/　Q3 2026 snapshot</em>'+[profile,compare,documents,research][tab]()
- if(tab===1)rank()
- if(tab===3)loadNotes()
+ $('tabs').innerHTML=['Company','Portfolio','Asset','Sources','Notes'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
+ $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research][tab]()
+ if(tab===1){$('search').value=search;rank()}
+ if(tab===4)loadNotes()
  window.scrollTo(0,0)
 }
-function card(label,value,sub){
- return `<section><small>${label}</small><b>${value}</b><small>${sub}</small></section>`
+const fields={
+ area:['GLA at share',a=>a.area,v=>fmt(v)+' ft²'],
+ occ:['In-place occupancy',a=>a.occ,v=>v+'%'],
+ noi:['Cash NOI · gross',a=>a.noi,v=>'$'+v.toFixed(1)+'M'],
+ sales:['CRU sales',a=>a.sales[0],v=>'$'+(v/1000).toFixed(2)+'M'],
+ psf:['Productivity',a=>a.sales[1],v=>price(v)+'/ft²'],
+ stores:['Store count',a=>a.stores,v=>fmt(v)]
 }
-function valuation(){
- return price((malls[selected][2]*100/cap).toFixed(1))+'M'
+function options(obj,value){return Object.entries(obj).map(([k,v])=>`<option value="${k}" ${k===value?'selected':''}>${v}</option>`).join('')}
+function compare(){
+ const provinces=[...new Set(assets.map(a=>a.city.slice(-2)))].sort()
+ return `<h1>Property explorer</h1><p>29 properties reported in September, plus Upper Canada Mall. The 28-property pro forma view assumes both planned sales close.</p>
+ <div class="filters"><input id="search" type="search" placeholder="Mall, city or tenant" aria-label="Search" oninput="search=this.value;rank()">
+ <select aria-label="Portfolio basis" onchange="scope=this.value;rank()">${options({all:'All tracked',q3:'Quarter-end',pf:'Pro forma'},scope)}</select>
+ <select aria-label="Province" onchange="province=this.value;rank()">${options({'':'All provinces',...Object.fromEntries(provinces.map(p=>[p,p]))},province)}</select>
+ <select aria-label="Rank by" onchange="metric=this.value;rank()">${options(Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v[0]])),metric)}</select></div>
+ <p id="count"></p><section id="list"></section><p>Missing figures appear last. Search includes selected major tenants. September financials and August sales are shown alongside the Upper Canada acquisition snapshot.</p>`
+}
+function filtered(){
+ return assets.filter(a=>(scope==='all'||(scope==='pf'?!a.exit:a.id!=='pmz-upper-canada'))&&a.city.endsWith(province)&&[a.name,a.city,a.type,...a.tenants].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+}
+function rank(){
+ const [label,get,render]=fields[metric]
+ const rows=filtered().sort((a,b)=>(get(b)??-1)-(get(a)??-1))
+ const max=get(rows[0]||assets[0])||1
+ $('count').textContent=rows.length+' properties · '+label+' available for '+rows.filter(a=>get(a)!=null).length
+ $('list').innerHTML=rows.map(a=>{
+ const n=get(a)
+ return `<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${a.city} · ${a.share}% interest${a.exit?' · sale announced':a.id==='pmz-upper-canada'?' · acquired Oct':''}</small>${n==null?'':`<div class="bar"><div style="width:${100*n/max}%"></div></div>`}</div><span>${n==null?'—':render(n)}${metric==='noi'&&a.name.startsWith('Promenades')?' est.':''} ›</span></button>`
+ }).join('')||'No matches. Try another search or filter.'
 }
 function profile(){
- const [name,city,noi,occ,gla,coverage,sales,psf,prior,old]=malls[selected]
- const bars=[[2026,psf,sales],[2025,old,prior]].map(([y,v,s])=>v!=null?`
- <div class="row">${y} <strong>${price(v)}/ft²</strong></div>
- <div class="bar ${y===2025?'old':''}"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`:'<small>2025 comparison unavailable</small>').join('')
- return `<div class="row"><div><h1>${name}</h1>${city}</div>
- <select aria-label="Choose mall" onchange="selected=+this.value;show()">${malls.map(([n],i)=>`<option value="${i}" ${i===selected?'selected':''}>${n}</option>`).join('')}</select></div>
- ${notes[name]?'<p>'+notes[name]+'</p>':''}
- <div class="stats">${card('Cash NOI','$'+noi.toFixed(1)+'M','Trailing year¹')+card('In-place occupancy',occ.toFixed(1)+'%','30 Sep 2026')+card('Leasable area',fmt(gla*1000),'ft² · '+coverage+'% site coverage')+card('CRU sales','$'+(sales/1000).toFixed(2)+'M',diff(sales,prior)+' YoY')}</div>
- <div class="grid"><section><h2>Same-store productivity</h2>${bars}
- <div class="row"><small>Year over year</small><strong class="${psf<old?'down':'up'}">${diff(psf,old)}</strong></div>
- <small>Retail sales periods end August 31. CRU means commercial retail unit.</small></section>
- <section class="dark"><h2>Implied property value</h2><small>Scenario · full property</small><b id="value">${valuation()}</b>
+ const a=current(),[sales,psf,prior,old]=a.sales
+ return `<div class="row"><h1>${a.name}</h1><select aria-label="Choose property" onchange="openAsset(this.value)">${options(Object.fromEntries(assets.map(p=>[p.id,p.name])),selected)}</select></div>
+ <p>${a.city} · ${a.type} · ${a.share}% interest</p>
+ ${[notes[selected],events[selected]].filter(Boolean).map(n=>'<p class="notice">'+n+'</p>').join('')}
+ <div class="stats">${card('In-place occupancy',a.occ+'%',a.id==='pmz-upper-canada'?'Presentation snapshot':'Sep 30, 2026')+card('GLA at share',a.area?fmt(a.area):'—','Square feet')+card('Cash NOI',a.noi?'$'+a.noi.toFixed(1)+'M':'—',a.name.startsWith('Promenades')?'Forecast':'Trailing year · gross')+card('CRU sales',sales?'$'+(sales/1000).toFixed(2)+'M':'—',prior?diff(sales,prior)+' YoY':'No comparison')}</div>
+ <div class="grid"><section><h2>Site details</h2>${line('Store count',a.stores??'—')+line('Acres at share',a.acres??'—')+line('Site coverage',a.cover?a.cover+'%':'—')}
+ ${a.loan?line('Mortgage',price(a.loan*1000))+line('Rate · maturity',a.rate+' · '+a.due):''}
+ <p>Selected major tenants</p>${a.tenants.join(' · ')||'Not captured for this property.'}</section>
+ ${a.noi?`<section class="dark"><small>SCENARIO　/　FULL PROPERTY</small><h2>Implied value</h2><b id="value">${valuation()}</b>
  <div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
  <input aria-label="Cap rate" type="range" min="4" max="10" step=".05" value="${cap}" oninput="cap=+this.value;$('rate').textContent=cap.toFixed(2)+'%';$('value').textContent=valuation()">
- <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments. This is a sensitivity estimate.</small></section></div>
- ${name==='Dufferin Mall'?lease():''}
- <p>¹ Year to September 30, 2026, subject to property notes. <a href="${sources[0][0]}" target="_blank" rel="noopener">View report ↗</a></p>`
+ <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
+ ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
+ <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
+ ${selected==='pmz-dufferin-mall'?lease():''}
+ <p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
+}
+function valuation(){return '$'+(current().noi*100/cap).toFixed(1)+'M'}
+function documents(){
+ return '<h1>Source register</h1><p>Manually curated · reviewed December 30, 2026</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Titles, lien status and permit histories remain unchecked. A missing entry does not imply a clean title.</p>'
 }
 function lease(){
  return `<section><em>Municipal records　/　Toronto</em><h2>900 Dufferin Street · Suite 219</h2>
@@ -47,30 +83,15 @@ function lease(){
  <p>Scheduled base rent from the 2020 council report, using the area in the 2021 report. Actual payments and later amendments are unverified.</p>
  ${[21.75,24,24.25].map((r,i)=>`<div class="line"><div>Dec ${2021+i*5} – Nov ${2026+i*5}</div><span>$${r.toFixed(2)}/ft²<br>${price(Math.round(r*27894))}/yr</span></div>`).join('')}
  <p>The December 2026 step implies an extra <strong>$62,762</strong> in annual base rent, rounded.</p>
- <button onclick="show(2)">Inspect sources ↗</button></section>
+ <button onclick="show(3)">Inspect sources ↗</button></section>
  <p>Development land · Primaris reported $66M separately for Dufferin Grove and described development as on hold in Q3.</p>`
 }
-function compare(){
- return `<h1>Compare properties</h1><p>Ten selected malls, shown at property level. Select a row to inspect the underlying figures.</p>
- <div class="row"><input id="search" placeholder="Search mall or city" aria-label="Search" oninput="rank()"><select aria-label="Rank by" onchange="metric=+this.value;rank()">${Object.entries(headings).map(([k,v])=>`<option value="${k}" ${+k===metric?'selected':''}>${v}</option>`).join('')}</select></div>
- <br><section id="list"></section><p>St-Bruno NOI is forecast-based. Southgate shows the whole property, including the partner’s share.</p>`
-}
-function rank(){
- const sorted=[...malls].sort((a,b)=>b[metric]-a[metric])
- $('list').innerHTML=sorted.filter(a=>a.slice(0,2).join(' ').toLowerCase().includes($('search').value.trim().toLowerCase())).map(a=>{
- const v=a[metric],display={2:'$'+v+'M',3:v+'%',4:fmt(v*1000)+' ft²',6:'$'+(v/1000).toFixed(2)+'M',7:price(v)}
- return `<button class="line" onclick="selected=${malls.indexOf(a)};show()"><div>${a[0]}<small>${a[1]}</small><div class="bar"><div style="width:${100*v/sorted[0][metric]}%"></div></div></div><span>${display[metric]} ›</span></button>`
- }).join('')||'No matching properties'
-}
-function documents(){
- return '<h1>Source register</h1><p>Manually curated snapshot. Open each source to verify the figures.</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Title, liens, transaction history and permit records have not been checked. Missing records do not imply a clean title.</p>'
-}
 function research(){
- return `<h1>Research notes</h1><p>${malls[selected][0]} · Change the mall under Property.</p><section>
+ return `<h1>Research notes</h1><p>${current().name} · Change the mall under Asset.</p><section>
  <textarea id="memo" aria-label="Property notes" rows="8" placeholder="Record questions or evidence to verify…"></textarea>
  <div class="row"><button onclick="saveNotes()">Save on this device</button><small id="status">Browser only · clearing site data removes notes</small></div></section>`
 }
-function memoKey(){return 'omni:'+malls[selected][0]}
+function memoKey(){return 'omni:'+current().name}
 function loadNotes(){try{$('memo').value=localStorage.getItem(memoKey())||''}catch{$('status').textContent='Local storage unavailable'}}
 function saveNotes(){try{localStorage.setItem(memoKey(),$('memo').value);$('status').textContent='Saved in this browser'}catch{$('status').textContent='Unable to save in this browser'}}
 show()

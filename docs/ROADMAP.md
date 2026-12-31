@@ -1,3 +1,6 @@
+# Release 0.2
+Company history, debt, outlook, price scenarios and 30 linked profiles across two portfolio definitions.
+
 # Release 0.1
 Delivered ten Q3 2026 property profiles, side-by-side historical productivity bars, searchable ranking, valuation sensitivities, Toronto lease schedule, source links and browser notes.
 

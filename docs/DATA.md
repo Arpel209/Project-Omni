@@ -1,6 +1,10 @@
 # Financial data contract
 
-The initial sample is ten malls from Primaris Q3 2026 MD&A, pages 19–20 and 36. See app/data.js for the report and Toronto PDF links. Rows are positional and documented in README.md. The app reads the snapshot directly. The SQL design is for later historical imports.
+The September 30, 2026 universe is 29 reported properties. The investor deck pp. 44–46 includes Upper Canada and excludes Grant Park and Cataraqui on a pro forma basis. Its 28 assets cover 15,021,089 ft² at share and 3,640 stores. The union of both lists has 30 unique IDs. Never sum this union as current holdings.
+
+app/data.js includes asset IDs, share and occupancy in percent, area in ft² at share, loan in CAD thousands, gross NOI in CAD millions and sales arrays [2026 CRU sales, productivity, 2025 CRU sales, productivity]. Use the Q3 report p. 36 sales table over conflicting extracted presentation cells. Upper Canada uses the rounded presentation row. Tenants are examples, not current occupancy verification. Missing fields on the two sales candidates reflect their exclusion from the presentation. Other properties never inherit adjacent malls' sales. Transaction status is dated to available disclosures, not inferred from scheduled closing dates.
+
+series uses internal row keys linked to metrics in company.js. Source is MD&A §11 p. 80, oldest first, Q4 2024 through Q3 2026. M divides CAD thousands by 1,000 for display. Lowercase m means values already in millions. The snapshot has no live quotes or automated retrieval.
 
 ## Review a new quarter
 1. Record issuer, exact document link, filing date, retrieval date, reporting end, pages, currency, periods and restatements. Preserve earlier periods. Never switch only the dashboard date.
@@ -10,3 +14,4 @@ The initial sample is ten malls from Primaris Q3 2026 MD&A, pages 19–20 and 36
 5. Value in millions = gross NOI in millions / (cap rate percent / 100). No land, debt or ownership adjustment. Dufferin Grove land is separate. Do not sum the sample into portfolio NAV.
 6. The Suite 219 rent schedule uses a 2020 report and the approximate area from 2021. Verify execution and amendments before calling a scheduled amount collected. Round each result independently.
 7. Compare old and new facts and any commentary before release. If a collector fails, retain the last verified date and show stale status. No automated collectors exist yet.
+

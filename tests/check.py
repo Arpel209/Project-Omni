@@ -10,23 +10,27 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto((root/'Omni.html').as_uri())
+        page.locator('#chart select').select_option('3442')
+        page.locator('.plot button').nth(6).click()
+        assert '-13.68M' in page.inner_text('#readout')
+        page.get_by_text('Asset',exact=True).click()
         assert page.inner_text('#value')=='$318.3M'
         page.locator('input').fill('5')
         assert page.inner_text('#value')=='$382.0M'
         assert '-3.33%' in page.inner_text('body')
-        for i in range(10):
-            page.select_option('select',str(i))
+        for i in range(30):
+            page.select_option('select',index=i)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.get_by_text('Compare',exact=True).click()
-        assert page.locator('#list button').count()==10
+        page.get_by_text('Portfolio',exact=True).click()
+        assert page.locator('#list button').count()==30
         page.fill('#search','toronto')
         page.click('#list button')
         assert 'Suite 219' in page.inner_text('body')
-        page.get_by_text('Research',exact=True).click()
+        page.get_by_text('Notes',exact=True).click()
         page.fill('#memo','check')
         page.click('section button')
         page.reload()
-        page.get_by_text('Research',exact=True).click()
+        page.get_by_text('Notes',exact=True).click()
         assert page.input_value('#memo')=='check'
         assert not errors,errors
     browser.close()
