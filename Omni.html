@@ -1,0 +1,84 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Omni | Primaris</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#162f32;font:15px/1.5 system-ui}header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#102e32;color:white;padding:16px max(5%,calc(50% - 530px));font:12px monospace}strong{font:bold 22px Georgia}main{max-width:1100px;padding:0 20px 60px;margin:auto}nav{justify-content:start;border-bottom:1px solid #ccd6d3;margin-bottom:26px;gap:20px}button,input,select{font:inherit;color:inherit;background:white;padding:10px;border:1px solid #ccd6d3;border-radius:8px;max-width:100%;cursor:pointer}nav button{border-radius:0;border:0;padding:16px 0;background:none;border-bottom:3px solid transparent}nav .active{color:#087362;border-color:#087362;font-weight:650}h1{font:normal clamp(32px,5vw,48px) Georgia;margin:6px 0;letter-spacing:-1px}h2{font:normal 24px Georgia;margin:0 0 14px}small,p{color:#526c6a}small{font-size:13px;display:block}em{font:bold 11px monospace;text-transform:uppercase;letter-spacing:1px;color:#19695d}.grid,.stats{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:18px 0}.stats{grid-template-columns:repeat(4,1fr)}section{background:white;border:1px solid #dce2de;padding:20px;border-radius:14px;min-width:0}b{display:block;font-size:26px;letter-spacing:-1px;font-weight:550}.dark{background:#123e40;color:white}.dark small{color:#b1dbcc}.dark b{font:40px Georgia;margin:15px 0}.line{width:100%;text-align:left;border:0;border-bottom:1px solid #dde4df;border-radius:0;padding:12px 0}.line:hover{background:#eff7f2}.bar{height:12px;background:#e8efea;border-radius:4px;overflow:hidden;margin:7px 0 15px}.bar div{height:100%;background:#168471}.bar.old div{background:#91a8aa}input[type=range]{width:100%;accent-color:#efbf75;padding:10px 0}a{color:#08695b;text-decoration:none}.row{flex-wrap:wrap}.down{color:#a14c28}.up{color:#007361}.line div{flex:1}.line span{text-align:right}.line strong{font:600 16px system-ui}textarea{width:100%;font:inherit;padding:10px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:8px}main{padding:0 14px 40px}section{padding:15px}nav{font-size:14px;gap:14px}header{font-size:10px}select{width:100%}.row input{width:100%}b{font-size:23px}}
+</style>
+<header><strong>◈ Omni</strong> PMZ.UN · CAD</header>
+<main><nav id=tabs></nav><div id=view></div></main>
+<script>const malls=[["Promenades St-Bruno","Montreal, QC",41.9,88,1098,15,294420,1026,null,null],["Southgate Centre","Edmonton, AB",30.8,75.9,774,48,330517,1466,310988,1383],["Lime Ridge Mall","Hamilton, ON",29.2,62.9,811,19,256661,847,254442,863],["Oshawa Centre","Oshawa, ON",28.1,81.5,1061,25,263446,832,258088,833],["Les Galeries de la Capitale","Quebec City, QC",27.4,79,1135,21,211878,831,216477,842],["Halifax Shopping Centre","Halifax, NS",24.6,96.5,572,55,311155,1170,285251,1092],["Orchard Park Shopping Centre","Kelowna, BC",23.7,84.6,609,38,218997,912,204683,878],["Conestoga Mall","Waterloo, ON",20,97.9,666,38,203309,1067,188792,1038],["Dufferin Mall","Toronto, ON",19.1,94.5,574,56,105138,696,108255,720],["Devonshire Mall","Windsor, ON",18.2,90.2,679,25,172735,710,166571,715]];
+const sources=[['https://www.peralta.ai/api/report-editions/14de9f11-a423-4233-8b3f-1d8691643530/sources/q3-2026-report.pdf','Primaris • Q3 2026','MD&A pp. 19–20, 36 · mirrored report'],['https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-156240.pdf','Toronto • Lease terms','2020 · Suite 219, Appendix A'],['https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-164972.pdf','Toronto • Tax designation report','2021 · Suite 219, area and term']];
+</script><script>const $=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('en-CA')
+const price=n=>'$'+fmt(n)
+const diff=(a,b)=>b?((a/b-1)*100).toFixed(2)+'%':'No prior year'
+const notes={
+ 'Promenades St-Bruno':'Primaris estimated cash NOI using forecasts because a full year of results was unavailable.',
+ 'Southgate Centre':'Figures shown at 100% of the property. Primaris holds 50%.',
+ 'Les Galeries de la Capitale':'Cash NOI includes Méga Parc and two adjacent retail outparcels.'
+}
+let selected=8, cap=6, metric=2
+const headings={2:'Cash NOI',3:'Occupancy',4:'Leasable area',6:'CRU sales',7:'Sales per ft²'}
+function show(tab=0){
+ $('tabs').innerHTML=['Property','Compare','Sources','Research'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
+ $('view').innerHTML='<em>Primaris REIT　/　Q3 2026 snapshot</em>'+[profile,compare,documents,research][tab]()
+ if(tab===1)rank()
+ if(tab===3)loadNotes()
+ window.scrollTo(0,0)
+}
+function card(label,value,sub){
+ return `<section><small>${label}</small><b>${value}</b><small>${sub}</small></section>`
+}
+function valuation(){
+ return price((malls[selected][2]*100/cap).toFixed(1))+'M'
+}
+function profile(){
+ const [name,city,noi,occ,gla,coverage,sales,psf,prior,old]=malls[selected]
+ const bars=[[2026,psf,sales],[2025,old,prior]].map(([y,v,s])=>v?`
+ <div class="row">${y} <strong>${price(v)}/ft²</strong></div>
+ <div class="bar ${y===2025?'old':''}"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`:'<small>2025 comparison unavailable</small>').join('')
+ return `<div class="row"><div><h1>${name}</h1>${city}</div>
+ <select aria-label="Choose mall" onchange="selected=+this.value;show()">${malls.map(([n],i)=>`<option value="${i}" ${i===selected?'selected':''}>${n}</option>`).join('')}</select></div>
+ ${notes[name]?'<p>'+notes[name]+'</p>':''}
+ <div class="stats">${card('Cash NOI','$'+noi.toFixed(1)+'M','Trailing year¹')+card('In-place occupancy',occ.toFixed(1)+'%','30 Sep 2026')+card('Leasable area',fmt(gla*1000),'ft² · '+coverage+'% site coverage')+card('CRU sales','$'+(sales/1000).toFixed(2)+'M',diff(sales,prior)+' YoY')}</div>
+ <div class="grid"><section><h2>Same-store productivity</h2>${bars}
+ <div class="row"><small>Year over year</small><strong class="${psf<old?'down':'up'}">${diff(psf,old)}</strong></div>
+ <small>Retail sales periods end August 31. CRU means commercial retail unit.</small></section>
+ <section class="dark"><h2>Implied property value</h2><small>Scenario · full property</small><b id="value">${valuation()}</b>
+ <div class="row">Cap rate <output id="rate">${cap.toFixed(2)}%</output></div>
+ <input aria-label="Cap rate" type="range" min="4" max="10" step=".05" value="${cap}" oninput="cap=+this.value;$('rate').textContent=cap.toFixed(2)+'%';$('value').textContent=valuation()">
+ <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments. This is a sensitivity estimate.</small></section></div>
+ ${name==='Dufferin Mall'?lease():''}
+ <p>¹ Year to September 30, 2026, subject to property notes. <a href="${sources[0][0]}" target="_blank" rel="noopener">View report ↗</a></p>`
+}
+function lease(){
+ return `<section><em>Municipal records　/　Toronto</em><h2>900 Dufferin Street · Suite 219</h2>
+ Toronto Employment and Social Services · approximately 27,894 ft²
+ <p>Scheduled base rent from the 2020 council report, using the area in the 2021 report. Actual payments and later amendments are unverified.</p>
+ ${[21.75,24,24.25].map((r,i)=>`<div class="line"><div>Dec ${2021+i*5} – Nov ${2026+i*5}</div><span>$${r.toFixed(2)}/ft²<br>${price(Math.round(r*27894))}/yr</span></div>`).join('')}
+ <p>The December 2026 step implies an extra <strong>$62,762</strong> in annual base rent, rounded.</p>
+ <button onclick="show(2)">Inspect sources ↗</button></section>
+ <p>Development land · Primaris reported $66M separately for Dufferin Grove and described development as on hold in Q3.</p>`
+}
+function compare(){
+ return `<h1>Compare properties</h1><p>Ten selected malls, shown at property level. Select a row to inspect the underlying figures.</p>
+ <div class="row"><input id="search" placeholder="Search mall or city" aria-label="Search" oninput="rank()"><select aria-label="Rank by" onchange="metric=+this.value;rank()">${Object.entries(headings).map(([k,v])=>`<option value="${k}" ${+k===metric?'selected':''}>${v}</option>`).join('')}</select></div>
+ <br><section id="list"></section><p>St-Bruno NOI is forecast-based. Southgate shows the whole property, including the partner’s share.</p>`
+}
+function rank(){
+ const sorted=[...malls].sort((a,b)=>b[metric]-a[metric])
+ $('list').innerHTML=sorted.filter(a=>a.slice(0,2).join(' ').toLowerCase().includes($('search').value.trim().toLowerCase())).map(a=>{
+ const v=a[metric],display={2:'$'+v+'M',3:v+'%',4:fmt(v*1000)+' ft²',6:'$'+(v/1000).toFixed(2)+'M',7:price(v)}
+ return `<button class="line" onclick="selected=${malls.indexOf(a)};show()"><div>${a[0]}<small>${a[1]}</small><div class="bar"><div style="width:${100*v/sorted[0][metric]}%"></div></div></div><span>${display[metric]} ›</span></button>`
+ }).join('')||'No matching properties'
+}
+function documents(){
+ return '<h1>Source register</h1><p>Manually curated snapshot. Open each source to verify the figures.</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Title, liens, transaction history and permit records have not been checked. Missing records do not imply a clean title.</p>'
+}
+function research(){
+ return `<h1>Research notes</h1><p>${malls[selected][0]} · Change the mall under Property.</p><section>
+ <textarea id="memo" aria-label="Property notes" rows="8" placeholder="Record questions or evidence to verify…"></textarea>
+ <div class="row"><button onclick="saveNotes()">Save on this device</button><small id="status">Browser only · clearing site data removes notes</small></div></section>`
+}
+function memoKey(){return 'omni:'+malls[selected][0]}
+function loadNotes(){try{$('memo').value=localStorage.getItem(memoKey())||''}catch{$('status').textContent='Local storage unavailable'}}
+function saveNotes(){try{localStorage.setItem(memoKey(),$('memo').value);$('status').textContent='Saved in this browser'}catch{$('status').textContent='Unable to save in this browser'}}
+show()
+</script></html>
