@@ -111,3 +111,8 @@ for(let i=0;i<5;i++){
  run('launch('+i+')')
  assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
 }
+assert.ok(run('rivals.every(r=>dealMarkets[dealRegions[r.id]]&&!/undefined|NaN|Infinity/.test(strategyProfile(r)))'))
+assert.ok(run('leadSet.length===5&&leadSet.every(r=>dealFacts[r.id])'))
+assert.match(run('strategyProfile(rivals.find(r=>r.name==="Hillcrest Mall"))'),/161M below/)
+assert.match(run('strategyProfile(rivals.find(r=>r.name==="CF Polo Park"))'),/Request trailing annual sales/)
+assert.match(run('strategyProfile({...rivals[0],id:"unknown",brands:new Set(),area:0})'),/Insufficient shared/)

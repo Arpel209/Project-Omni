@@ -24,3 +24,5 @@ Company history, debt, outlook, price scenarios and 30 linked profiles across tw
 # Release 0.1
 Delivered ten Q3 2026 property profiles, side-by-side historical productivity bars, searchable ranking, valuation sensitivities, Toronto lease schedule, source links and browser notes.
 
+
+- Expand the December 2026 strategy review with dated trade-area forecasts, annual CRU disclosures and parcel-control evidence. Keep seller priority separate.

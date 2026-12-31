@@ -29,3 +29,5 @@ See docs/DATA.md for units and portfolio bases. The release test reconciles Q3 s
 Read [deployment instructions](docs/DEPLOY.md) before connecting Vercel. The production domain can be public. The only deployed file is public/index.html. It contains all dashboard code and snapshot data. No secrets or notes belong in this file.
 
 Read [financial definitions](docs/DATA.md) before refreshing data. Run python scripts/history.py then python build.py, node scripts/release.js and python tests/schema.py from the project root. The Node check rejects stale offline copies and runs smoke tests before producing the deployment folder. Browser checks are separate.
+
+Market radar → Acquisitions compares mandate criteria, reported sales, regional conditions and portfolio overlap. Tap a chart row for evidence.

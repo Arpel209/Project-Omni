@@ -113,6 +113,9 @@ with sync_playwright() as p:
             page.evaluate(f'launch({index})')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),index
             if index==0:
+                page.locator(".dealBar:enabled").first.click()
+                assert "Scarborough Town Centre" in page.inner_text("#dossier h2")
+                assert page.locator("#dossier .dealTest").count()==6
                 page.fill('[aria-label="Search all centres"]','southcentre')
                 page.locator('#shortlist button').first.click()
                 page.locator('#dossier summary').last.click()

@@ -81,8 +81,8 @@ function company(){
  <p>Same-store sales productivity rose at ${rows.filter(r=>r[1]>0).length} of ${rows.length} comparable malls in the year to August 2026. The gap between the strongest and weakest was ${(best[1]-worst[1]).toFixed(1)} points.</p>
  ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:#d24922':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
  <button class="jump" onclick="scoreBy='growth';inspect(0)">Rank every comparable mall →</button></section></div>
- <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Research priorities based on mall fit and ownership evidence. No verified Primaris bids in this review.</p>
- ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small></div>→</button>`).join('')}
+ <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Ranked for seller research. Compare annual CRU sales with the $100M hurdle. No verified Primaris bids in this review.</p>
+ ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small><small>${dealSummary(r)}</small></div>→</button>`).join('')}
  <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
  <section><em>06　/　Source updates</em><h2>What changed?</h2>
  ${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>

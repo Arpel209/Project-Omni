@@ -182,3 +182,15 @@ div.swing{grid-template-columns:44px 1fr 78px}
  #extraTabs button{min-height:45px;padding:0 3px;text-align:left;border:0;font-size:14px}
  #extraTabs button.active{background:var(--ink);color:white;box-shadow:inset 3px 0 var(--signal);padding-left:8px}
 }
+.dealChart{margin-bottom:18px}
+.dealChart .dealBar{display:grid;grid-template-columns:minmax(0,1fr) 43% 4em;align-items:center;width:100%;text-align:left;gap:10px;padding:10px 0;background:transparent;color:inherit;border:0;border-bottom:1px solid #88949955;font:inherit;font-size:14px;opacity:1}
+.dealBar:disabled{cursor:default}
+.dealBar:enabled:hover span{text-decoration:underline}
+.dealBar i{background:#80959c30;height:10px;position:relative}
+.dealBar i:after{content:'';position:absolute;top:-4px;bottom:-4px;left:28.571%;border-left:2px solid currentColor}
+.dealBar b{display:block;height:100%;background:var(--signal)}
+.dealBar strong{text-align:right;font-variant-numeric:tabular-nums}
+.dealTest{border-top:1px solid #82959955;padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px}
+.dealTest b{font:600 11px/1.9 monospace;text-transform:uppercase;letter-spacing:.06em}
+.dealTest p{grid-column:1/-1;margin:0;font-size:14px}
+@media(max-width:540px){.dealChart .dealBar{grid-template-columns:1fr 30% 3.6em;gap:6px;font-size:13px}}
