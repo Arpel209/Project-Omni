@@ -108,3 +108,9 @@ nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)
 .ticker button{font-size:12px;white-space:normal;padding:8px;overflow-wrap:anywhere}
 .ticker b{font-size:18px}.ticker small{font-size:10px}
 }
+.brief{margin:18px 0;padding:13px 16px 1px;background:#edece6}
+.brief h2{margin:0}.brief .line{padding:9px 0}
+.brief .row>button{font-size:13px;padding:7px}
+#view label.line input{flex-shrink:0}
+#view select{max-width:100%}
+#view input:invalid{border-color:#b52d0a;background:#fff0e8}

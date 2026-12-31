@@ -1,3 +1,6 @@
+# Release 0.6
+Research desk with a daily event summary, regional and asset rankings, brand stress tests, scenario valuation, acquisition underwriting and peer comparisons. Next priorities include verified ownership and debt schedules, matched market prices, tenant unit areas and store-by-store rents.
+
 # Release 0.5
 Ranked mall footprint for brands, province and transaction filters, linked source lists and an interactive price versus NAV chart. Next, reconcile service kiosks, aliases and physical units against leasing plans.
 

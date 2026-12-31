@@ -74,6 +74,24 @@ with sync_playwright() as p:
                     page.fill('#find','nomatchesever')
                     assert page.inner_text('#hits')=='0 records'
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for tab in range(5):
+            page.evaluate(f'inspect({tab})')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
+            if tab==1:
+                before=page.inner_text('#lossView')
+                page.locator('input').first.fill('150')
+                assert before!=page.inner_text('#lossView')
+            if tab==2:
+                before=page.inner_text('#thesisView')
+                page.locator('input').first.fill('30')
+                assert before!=page.inner_text('#thesisView')
+            if tab==3:
+                before=page.inner_text('#dealView')
+                page.locator('input').last.fill('10')
+                assert before!=page.inner_text('#dealView')
+            if tab==4:
+                page.get_by_text('FFO / unit growth',exact=True).click()
+                assert 'SmartCentres' in page.inner_text('#view')
         assert not errors,errors
     browser.close()
 print('PASS')

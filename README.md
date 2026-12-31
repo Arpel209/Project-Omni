@@ -1,5 +1,6 @@
 # Project-Omni
-Financial Intelligence Platform · 0.5
+Financial Intelligence Platform · 0.6
+Open Insights to rank malls, stress tenant closures, model five-year returns, test acquisition terms and compare Canadian retail REITs. Assumptions reset on reload.
 People links management, leasing and trustee bios to properties. Filings compares 19 quarters. Forecast models annual FFO through 2035. Search the 26 reviewed mall directories under Tenants and check directory coverage under Health.
 
 [Open Omni](https://project-omni-ashy.vercel.app/) · [Operations](docs/OPERATIONS.md) · [Daily collection](../../actions/workflows/collect.yml)

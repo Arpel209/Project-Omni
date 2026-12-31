@@ -28,7 +28,7 @@ function flash(i){$('readout').innerHTML=reading(i)}
 function company(){
  return `<div class="mast"><div><h1>Primaris REIT</h1><small>Canadian retail real estate · 30 Sep 2026</small></div>${marketStrip()}</div>
  <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','Q3 close $22.20')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
- ${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
+ ${briefing()}${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
  <section class="dark"><small>LEASING　/　Q3 2026</small><b>3.2 percentage points</b>Committed occupancy exceeded in-place occupancy. Lease commitments can precede rent collection.
  ${line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
  <small>Former HBC space · 728k ft² under long-term leases. The broader 882k ft² figure includes advanced negotiations.</small></section></div>

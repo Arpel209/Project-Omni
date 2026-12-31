@@ -79,3 +79,17 @@ assert.equal(run("countBrands(shopAssets.filter(a=>!a.exit)).find(g=>g.key==='se
 assert.ok(run("Object.values(rosters).every(([url,names])=>url.startsWith('https://')&&names.length>=50)"))
 assert.equal(run("brandKey('SÉPHORA')"),'sephora')
 assert.equal(run("countBrands(shopAssets).find(g=>g.key==='sephora').sites.get(assets.find(a=>a.id==='pmz-oshawa-centre')).length"),1)
+assert.equal(run('ranked("value").length'),10)
+assert.equal(run('assets.every(a=>markets[regionFor[a.id]]?.length===5)'),true)
+assert.equal(run('indicators(assets[2]).p1'),7108874)
+assert.ok(run('Math.abs(indicators(assets[2]).growth+100/30)<1e-8'))
+assert.equal(run('similarity(assets[0],assets[0])'),1)
+assert.equal(run('dealMath(0,purchase).noi'),16.146925)
+assert.ok(run('Math.abs(dealMath(0,purchase).price-230.67035714)<1e-6'))
+assert.ok(run('dealMath(0,[25,7,60,5,22.2,15]).nav<dealMath(0,purchase).nav'))
+assert.equal(run('scenarioValues([20,0,0,0,10,10,10,9]).length'),0)
+assert.ok(run('Math.abs(scenarioValues(pricing).reduce((v,r)=>v+r.weight,0)-1)<1e-9'))
+for(let i=0;i<5;i++){
+ run('inspect('+i+')')
+ assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
+}

@@ -38,7 +38,7 @@ function brandRank(){
  return '<div class="rankhead"><span>'+fmt(rows.length)+' matching names</span><span>'+malls.length+' malls in scope</span></div>'+
  (rows.slice(0,brandLimit).map(g=>{
  const n=g.sites.size
- return '<details class="brand"><summary><span>'+cleanHTML(g.name)+'</span><i><i style="width:'+100*n/malls.length+'%"></i></i><strong>'+n+'</strong></summary><p>'+n+' of '+malls.length+' malls · '+Math.round(n*100/malls.length)+'% coverage</p>'+
+ return '<details class="brand"><summary><span>'+cleanHTML(g.name)+'</span><i><i style="width:'+100*n/malls.length+'%"></i></i><strong>'+n+'</strong></summary><button onclick="focusBrand=\''+g.key+'\';inspect(1)">Stress test this brand →</button><p>'+n+' of '+malls.length+' malls · '+Math.round(n*100/malls.length)+'% coverage</p>'+
  [...g.sites].map(([a,raw])=>'<div class="line"><div>'+assetButton(a)+'<small>'+cleanHTML(a.city)+' · '+cleanHTML(raw.join(' / '))+(a.exit?' · sale announced':'')+'</small></div>'+tenantLink(a)+'</div>').join('')+
  '<small>Other malls in scope without a match</small><p>'+ (malls.filter(a=>!g.sites.has(a)).map(a=>a.name).join(' · ')||'None')+'</p></details>'
  }).join('')||'<p>No matching names. Try a shorter spelling or another region.</p>')+
