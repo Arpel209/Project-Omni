@@ -73,3 +73,9 @@ for(let i=8;i<12;i++){
  run('show('+i+')')
  assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
 }
+assert.equal(run("shopAssets.length"),26)
+assert.equal(run("countBrands(shopAssets).find(g=>g.key==='sephora').sites.size"),21)
+assert.equal(run("countBrands(shopAssets.filter(a=>!a.exit)).find(g=>g.key==='sephora').sites.size"),20)
+assert.ok(run("Object.values(rosters).every(([url,names])=>url.startsWith('https://')&&names.length>=50)"))
+assert.equal(run("brandKey('SÉPHORA')"),'sephora')
+assert.equal(run("countBrands(shopAssets).find(g=>g.key==='sephora').sites.get(assets.find(a=>a.id==='pmz-oshawa-centre')).length"),1)

@@ -26,3 +26,85 @@ summary{cursor:pointer;color:#106457;font-weight:600}
 #view .line{overflow-wrap:anywhere}
 #view section{min-width:0}
 .intelBar{display:block;background:#158375;border-radius:3px;height:6px;margin:6px 0}
+
+/* Market edition */
+:root{--ink:#161c25;--paper:#f8f7f2;--rule:#c8c9c4;--signal:#ff532b;--type:ui-monospace,'Courier New',monospace}
+body{background:var(--paper);color:var(--ink);font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px}header{background:var(--ink);padding:15px max(4%,calc(50% - 590px));color:white;font:12px var(--type);letter-spacing:1.4px}
+header strong{display:flex;align-items:center;gap:10px;font:900 29px/1 Arial;letter-spacing:-1.5px}
+header b{font:bold 13px var(--type);letter-spacing:.6px}
+button,input,select,textarea,.notice,.map,section,.bar,.plot span,.intelBar{border-radius:0}
+button,input,select,textarea{border-color:var(--rule);background:transparent}
+button:hover,.line:hover,.chips button:hover{background:#e8e7e0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e94a22;outline-offset:2px}
+nav{display:flex;gap:17px;background:var(--paper);border-bottom:1px solid var(--ink);justify-content:space-between;overflow-x:auto;scrollbar-width:thin;margin-bottom:25px}
+nav button{font:600 14px Arial;padding:16px 0 12px;flex-shrink:0;color:#515864}
+nav .active{color:var(--ink);border-color:var(--signal)}
+em,.rankhead{font:700 11px/1.6 var(--type);text-transform:uppercase;letter-spacing:1px;color:#9f3518}
+h1,h2{font-family:Arial,sans-serif;font-weight:750}
+h1{font-size:clamp(37px,5.8vw,76px);line-height:1.02;letter-spacing:-.065em;margin:10px 0}
+h2{font-size:23px;letter-spacing:-.045em}
+p,small{color:#505660}p{margin:10px 0 18px}small{line-height:1.45}
+a,summary{color:#224e8b}a:hover{text-decoration:underline}
+section{background:transparent;border:0;border-top:2px solid var(--ink);padding:18px 0}
+.line,details{border-color:var(--rule)}
+.stats{border-block:1px solid var(--ink);gap:0;margin:20px 0}
+.stats section{border:0;border-left:1px solid var(--rule);padding:18px 16px}
+.stats section:first-child{border-left:none;padding-left:0}
+.stats b{font:bold clamp(26px,3.6vw,44px)/1.3 Arial;letter-spacing:-.055em}
+.stats small:first-child,.dark>small:first-child{font:700 12px/1.6 var(--type);text-transform:uppercase;letter-spacing:.04em}
+.grid{gap:26px}.dark{background:var(--ink);padding:22px;color:white}
+.dark b{font:bold 36px/1.05 Arial;letter-spacing:-.045em;color:#ff714c}
+.dark small{color:#c4cad5}.dark .line{border-color:#434b58}.dark .line:hover{background:#303846}
+.plot{background:repeating-linear-gradient(to top,#dadbd6 0 1px,transparent 1px 25%);gap:4%}
+.plot button:hover span,.plot button:focus span,.bar div,.intelBar{background:var(--signal)!important}
+.bar.old div{background:#798697}
+input[type=range]{accent-color:var(--signal)}
+.chips .chosen,.chips .active,#view>.row>button{background:var(--ink);color:white}
+.ticker{display:flex;overflow-x:auto;gap:1px;background:#444952;border:none;padding:0;scrollbar-width:thin}
+.ticker button{flex:1 0 auto;border:0;text-align:left;color:white;background:var(--ink);padding:13px 15px;font-size:14px}
+.ticker button:first-child{background:var(--signal);font-weight:700;color:#120f0e}
+.ticker small{color:inherit;font:12px var(--type);margin-top:5px}
+.ticker b{color:#fff;font:700 22px var(--type)}
+.ticker button:hover{background:#393f48;color:white}
+.brandtools input{flex:1;min-width:160px}.brandtools select{flex:0 1 auto}
+.rankhead{display:flex;justify-content:space-between;padding-bottom:10px}
+.brand{padding:0}.brand summary{display:grid;grid-template-columns:38% 1fr 42px;gap:12px;align-items:center;color:var(--ink);padding:11px 0}
+.brand summary:hover,.brand[open] summary{background:#eae9e3}
+.brand summary>i{height:13px;background:#dedfd9}.brand i i{display:block;height:100%;background:var(--ink)}
+.brand summary strong{font:700 20px var(--type);text-align:right}
+.brand summary span:before{content:'+';color:#bb3914;margin-right:10px}
+.brand[open] summary span:before{content:'−'}
+.brand[open] i i,.brand:hover i i{background:var(--signal)}
+.brand .line button{border:0;padding:5px 0;font-weight:bold}
+.brand a{font-size:13px}.brand>small{margin-top:14px}
+@media(max-width:900px){
+header span{display:none}header{padding:13px 14px}header strong{font-size:24px}
+nav{gap:19px;margin-bottom:17px;scrollbar-width:none}
+nav button{font-size:14px;padding:13px 0 10px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:13px 0}
+.stats section{padding:12px}.stats section:nth-child(odd){border-left:0;padding-left:0}
+.stats section:nth-child(n+3){border-top:1px solid var(--rule)}
+.stats section small{font-size:12px}.stats small:first-child{font-size:10px}
+.ticker button{font-size:13px;padding:11px}
+.grid{gap:15px}.dark{padding:16px}.brandtools{display:grid;grid-template-columns:1.5fr 1fr;gap:6px}
+.brandtools input{grid-column:1/-1;width:100%}.brandtools select{min-width:0;width:100%;font-size:13px;padding:9px 4px}
+.brand summary{grid-template-columns:47% 1fr 26px;font-size:14px;gap:7px}
+.brand summary strong{font-size:17px}.brand summary span:before{margin-right:4px}
+}
+.mast,.spread{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.spread{text-align:left;min-width:34%;padding:0;border:0}
+.spread div+div{flex:1;max-width:255px}
+.spread svg{display:block;width:100%;max-height:86px}
+.spread small{font:11px var(--type);white-space:nowrap}
+.spread div+div small{text-align:center}
+.spread span{color:#b52d0a}
+.spread b{font-size:32px;letter-spacing:-.06em}
+@media(max-width:720px){
+.mast{display:block}.spread{margin-top:12px;width:100%;padding-right:4px}.spread svg{max-height:62px}
+.spread div+div{max-width:225px}.spread b{font-size:27px}
+nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)}
+.ticker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ticker button{font-size:12px;white-space:normal;padding:8px;overflow-wrap:anywhere}
+.ticker b{font-size:18px}.ticker small{font-size:10px}
+}

@@ -18,13 +18,15 @@ let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',provi
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
 function show(tab=0){
- $('tabs').innerHTML=['Company','Portfolio','Asset','Map','NAV','Watch','People','Filings','Forecast','Health','Sources','Notes'].map((s,j)=>`<button class="${[0,1,2,5,6,7,8,9,10,11,3,4][j]===tab?'active':''}" onclick="show(${[0,1,2,5,6,7,8,9,10,11,3,4][j]})">${s}</button>`).join('')
- $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health][tab]()
+ $('tabs').innerHTML=['Company','Portfolio','Tenants','Asset','Map','NAV','Watch','People','Filings','Forecast','Health','Sources','Notes'].map((s,j)=>`<button class="${[0,1,12,2,5,6,7,8,9,10,11,3,4][j]===tab?'active':''}" onclick="show(${[0,1,12,2,5,6,7,8,9,10,11,3,4][j]})">${s}</button>`).join('')
+ $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
+ const active=$("tabs").querySelector?.(".active")
+ if(active)active.scrollIntoView({inline:"nearest",block:"nearest"})
  window.scrollTo(0,0)
 }
 const fields={
@@ -75,7 +77,7 @@ function profile(){
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
  ${dossier()}
  ${selected==='pmz-dufferin-mall'?lease():''}
- ${assetIntel(current())}<p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
+ ${mallRoster(current())}${assetIntel(current())}<p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
 }
 function valuation(){return '$'+(current().noi*100/cap).toFixed(1)+'M'}
 function documents(){

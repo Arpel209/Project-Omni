@@ -1,6 +1,6 @@
 # Project-Omni
-Financial Intelligence Platform · 0.4
-People links management, leasing and trustee bios to properties. Filings compares 19 quarters. Forecast models annual FFO through 2035. Search tenants under Watch and check directory coverage under Health.
+Financial Intelligence Platform · 0.5
+People links management, leasing and trustee bios to properties. Filings compares 19 quarters. Forecast models annual FFO through 2035. Search the 26 reviewed mall directories under Tenants and check directory coverage under Health.
 
 [Open Omni](https://project-omni-ashy.vercel.app/) · [Operations](docs/OPERATIONS.md) · [Daily collection](../../actions/workflows/collect.yml)
 

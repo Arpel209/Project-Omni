@@ -33,10 +33,18 @@ with sync_playwright() as p:
         page.reload()
         page.get_by_text('Notes',exact=True).click()
         assert page.input_value('#memo')=='check'
-        for tab in ['Company','NAV','Map','Watch','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
+        for tab in ['Company','NAV','Map','Watch','Tenants','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
             page.locator('nav').get_by_text(tab,exact=True).click()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
             if tab in ('Map','NAV','Company','Watch'):page.screenshot(path=f'/tmp/{tab}{width}.png')
+            if tab=='Tenants':
+                page.fill('[aria-label="Search brands"]','sephora')
+                page.locator('.brand summary').first.click()
+                assert page.locator('.brand[open] .line').count()==21
+                page.select_option('[aria-label="Mall group"]','pf')
+                assert page.locator('.brand strong').first.inner_text()=='20'
+                page.fill('[aria-label="Search brands"]','nomatchesever')
+                assert 'No matching names' in page.inner_text('#rankings')
             if tab=='People':
                 assert page.locator('#roster button').count()==30
                 page.locator('#roster button').first.click()
