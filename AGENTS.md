@@ -15,7 +15,7 @@ Only include information safe for public release in app/. A private repository d
 Do not invent financial inputs. Check units, ownership, reporting window, revisions and footnotes against the source. Keep reported results separate from estimates. If sources conflict, preserve both and label the discrepancy. Every derived statement must change with its inputs or be scoped to a dated snapshot. Never equate an unsuccessful lookup with absence of liens.
 
 ## Before handoff
-1. Regenerate with python build.py. Run node scripts/release.js and python tests/schema.py from the root.
+1. Review docs/OPERATIONS.md. Never hand-edit app/data.js or Omni.html. Regenerate with python scripts/history.py then python build.py. Run python tests/history_test.py. Run node scripts/release.js and python tests/schema.py from the root.
 2. Run python tests/check.py with Playwright Chromium if available. Check phone and desktop widths, navigation, zero results, missing data, source links and notes. Disclose anything untested.
 3. For any change to figures, independently verify at least one calculation and test the failure path. For schema changes, preserve earlier observations and test rollback on a copy.
 4. Review the diff for unrelated files, secrets and personal data. Keep docs current. Report the commit, tests, changes visible to Steven and remaining limits. Never describe a commit as a live deployment without checking its URL.

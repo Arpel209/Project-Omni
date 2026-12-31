@@ -5,3 +5,4 @@ public/
 *.db
 __pycache__/
 private/
+!database/omni.sqlite

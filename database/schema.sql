@@ -1,4 +1,4 @@
--- SQLite design for historical imports. The current dashboard reads app/data.js.
+-- Base schema. scripts/history.py adds collection and snapshot tables.
 PRAGMA foreign_keys=ON;
 CREATE TABLE company(id TEXT PRIMARY KEY, name TEXT NOT NULL);
 CREATE TABLE property(id TEXT PRIMARY KEY, name TEXT NOT NULL, city TEXT NOT NULL);

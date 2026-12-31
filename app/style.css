@@ -14,3 +14,6 @@
 summary{cursor:pointer;padding:14px 0;color:#087362}section+section:not(.grid section,.stats section){margin-top:14px}
 input[type=number]{width:115px;margin-left:6px}
 @media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters>*{font-size:14px;padding:9px 5px}nav{gap:0;justify-content:space-between;font-size:clamp(11px,3.5vw,14px)}.stats section{padding:12px}main{padding-inline:12px}.line{font-size:14px}.stats b{font-size:21px}.plot{height:135px}.bar{margin-bottom:5px}.plot small{font-size:10px}select{min-width:0}.row>div{min-width:0}h1{overflow-wrap:anywhere}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chips button{font-size:14px}.chips .chosen{background:#123e40;color:white}.map{border-radius:14px;background:#e0edf2;overflow:hidden}.map svg{display:block}.legend{font-size:13px}.line select{max-width:110px}details{overflow-wrap:anywhere}.dark .line span{white-space:nowrap}section{overflow-wrap:anywhere}
+nav{position:sticky;top:0;z-index:2;background:#f4f5f1}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}nav button{padding:9px 0;font-size:14px}.chips{gap:5px}.chips button{padding:8px 10px}.grid{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

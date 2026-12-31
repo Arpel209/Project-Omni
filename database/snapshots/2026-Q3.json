@@ -1,0 +1,1098 @@
+{
+ "assets": [
+  {
+   "id": "pmz-conestoga-mall",
+   "name": "Conestoga Mall",
+   "city": "Waterloo, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 665567,
+   "acres": 49.6,
+   "cover": 38,
+   "stores": 138,
+   "noi": 20,
+   "occ": 97.9,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Galaxy Cinemas",
+    "Indigo",
+    "Sport Chek",
+    "Shoppers Drug Mart",
+    "Winners"
+   ],
+   "sales": [
+    203309,
+    1067,
+    188792,
+    1038
+   ]
+  },
+  {
+   "id": "pmz-devonshire-mall",
+   "name": "Devonshire Mall",
+   "city": "Windsor, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 678635,
+   "acres": 83.3,
+   "cover": 25,
+   "stores": 158,
+   "noi": 18.2,
+   "occ": 90.2,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Cineplex Cinemas",
+    "Sport Chek",
+    "Metro",
+    "Fit For Less",
+    "Indigo"
+   ],
+   "sales": [
+    172735,
+    710,
+    166571,
+    715
+   ]
+  },
+  {
+   "id": "pmz-dufferin-mall",
+   "name": "Dufferin Mall",
+   "city": "Toronto, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 574396,
+   "acres": 21.3,
+   "cover": 56,
+   "stores": 118,
+   "noi": 19.1,
+   "occ": 94.5,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Walmart",
+    "No Frills",
+    "Marshalls",
+    "Winners",
+    "City of Toronto"
+   ],
+   "sales": [
+    105138,
+    696,
+    108255,
+    720
+   ]
+  },
+  {
+   "id": "pmz-halifax-shopping",
+   "name": "Halifax Shopping Centre",
+   "city": "Halifax, NS",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 572355,
+   "acres": 21.8,
+   "cover": 55,
+   "stores": 151,
+   "noi": 24.6,
+   "occ": 96.5,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Sport Chek",
+    "Victoria's Secret",
+    "Lawtons Drugs",
+    "Gap",
+    "H&M"
+   ],
+   "sales": [
+    311155,
+    1170,
+    285251,
+    1092
+   ]
+  },
+  {
+   "id": "pmz-highstreet-shopping",
+   "name": "Highstreet Shopping Centre",
+   "city": "Abbotsford, BC",
+   "type": "Open Air",
+   "share": 100,
+   "area": 544409,
+   "acres": 20.2,
+   "cover": 34,
+   "stores": 82,
+   "noi": null,
+   "occ": 94.4,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Walmart",
+    "Cineplex Cinemas",
+    "Marshalls",
+    "H&M",
+    "Structube"
+   ],
+   "sales": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-kildonan-place",
+   "name": "Kildonan Place",
+   "city": "Winnipeg, MB",
+   "type": "Enclosed",
+   "share": 50,
+   "area": 174929,
+   "acres": 23.3,
+   "cover": 25,
+   "stores": 87,
+   "noi": null,
+   "occ": 99.1,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Marshalls",
+    "Cineplex Junxion",
+    "Save On Foods",
+    "H&M",
+    "Urban Planet"
+   ],
+   "sales": [
+    77563,
+    624,
+    84673,
+    637
+   ]
+  },
+  {
+   "id": "pmz-lansdowne-place",
+   "name": "Lansdowne Place",
+   "city": "Peterborough, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 406386,
+   "acres": 35.3,
+   "cover": 23,
+   "stores": 110,
+   "noi": null,
+   "occ": 94.6,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Real Canadian Superstore",
+    "Sport Chek",
+    "Old Navy",
+    "H&M",
+    "Urban Planet"
+   ],
+   "sales": [
+    78301,
+    680,
+    78328,
+    684
+   ]
+  },
+  {
+   "id": "pmz-les-galeries",
+   "name": "Les Galeries de la Capitale",
+   "city": "Québec, QC",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 1134536,
+   "acres": 93.1,
+   "cover": 21,
+   "stores": 215,
+   "noi": 27.4,
+   "occ": 79,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Browns",
+    "Nike",
+    "JD Sports",
+    "H&M",
+    "MEC"
+   ],
+   "sales": [
+    211878,
+    831,
+    216477,
+    842
+   ]
+  },
+  {
+   "id": "pmz-lime-ridge",
+   "name": "Lime Ridge Mall",
+   "city": "Hamilton, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 810755,
+   "acres": 61.9,
+   "cover": 19,
+   "stores": 192,
+   "noi": 29.2,
+   "occ": 62.9,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "H&M",
+    "Urban Planet",
+    "Tesla",
+    "Old Navy",
+    "Sport Chek"
+   ],
+   "sales": [
+    256661,
+    847,
+    254442,
+    863
+   ]
+  },
+  {
+   "id": "pmz-medicine-hat",
+   "name": "Medicine Hat Mall",
+   "city": "Medicine Hat, AB",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 467916,
+   "acres": 51.4,
+   "cover": 24,
+   "stores": 99,
+   "noi": null,
+   "occ": 87.8,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Freshco",
+    "Galaxy Cinemas",
+    "Marshalls",
+    "Home Sense",
+    "Best Buy"
+   ],
+   "sales": [
+    42890,
+    503,
+    42800,
+    506
+   ]
+  },
+  {
+   "id": "pmz-new-sudbury",
+   "name": "New Sudbury Centre",
+   "city": "Sudbury, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 487255,
+   "acres": 39.1,
+   "cover": 34,
+   "stores": 112,
+   "noi": null,
+   "occ": 97.2,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Walmart",
+    "Sport Chek",
+    "H&M",
+    "Shoppers Drug Mart"
+   ],
+   "sales": [
+    113871,
+    836,
+    123861,
+    906
+   ]
+  },
+  {
+   "id": "pmz-orchard-park",
+   "name": "Orchard Park Shopping Centre",
+   "city": "Kelowna, BC",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 608507,
+   "acres": 49.4,
+   "cover": 38,
+   "stores": 166,
+   "noi": 23.7,
+   "occ": 84.6,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Sport Chek",
+    "Best Buy",
+    "Mark's",
+    "Leons",
+    "Indigo"
+   ],
+   "sales": [
+    218997,
+    912,
+    204683,
+    878
+   ]
+  },
+  {
+   "id": "pmz-oshawa-centre",
+   "name": "Oshawa Centre",
+   "city": "Oshawa, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 1061407,
+   "acres": 87.1,
+   "cover": 25,
+   "stores": 271,
+   "noi": 28.1,
+   "occ": 81.5,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Indigo",
+    "Sport Chek",
+    "Trillium College",
+    "Uniqlo",
+    "H&M"
+   ],
+   "sales": [
+    263446,
+    832,
+    258088,
+    833
+   ]
+  },
+  {
+   "id": "pmz-park-place",
+   "name": "Park Place Mall",
+   "city": "Lethbridge, AB",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 472719,
+   "acres": 38.4,
+   "cover": 35,
+   "stores": 104,
+   "noi": null,
+   "occ": 74.8,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Cineplex Odeon",
+    "Winners",
+    "Sport Chek",
+    "Staples",
+    "Shoppers Drug Mart"
+   ],
+   "sales": [
+    95866,
+    769,
+    94589,
+    766
+   ]
+  },
+  {
+   "id": "pmz-peter-pond",
+   "name": "Peter Pond Mall",
+   "city": "Fort McMurray, AB",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 207822,
+   "acres": 13.3,
+   "cover": 28,
+   "stores": 61,
+   "noi": null,
+   "occ": 97,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Rivers Casino",
+    "Sport Chek",
+    "Dollarama",
+    "Best Buy"
+   ],
+   "sales": [
+    70230,
+    802,
+    73123,
+    787
+   ]
+  },
+  {
+   "id": "pmz-place-dorleans",
+   "name": "Place D'Orleans Shopping Centre",
+   "city": "Orleans, ON",
+   "type": "Enclosed",
+   "share": 50,
+   "area": 349714,
+   "acres": 21.7,
+   "cover": 33,
+   "stores": 155,
+   "noi": null,
+   "occ": 73.2,
+   "loan": 33633,
+   "rate": "4.62%",
+   "due": "December 2028",
+   "tenants": [
+    "Sport Chek",
+    "Public Works and Government",
+    "Services Canada",
+    "Aubainerie",
+    "Farm Boy"
+   ],
+   "sales": [
+    73566,
+    602,
+    73968,
+    600
+   ]
+  },
+  {
+   "id": "pmz-place-du",
+   "name": "Place du Royaume",
+   "city": "Chicoutimi, QC",
+   "type": "Enclosed",
+   "share": 50,
+   "area": 306020,
+   "acres": 26.4,
+   "cover": 33,
+   "stores": 129,
+   "noi": null,
+   "occ": 93.6,
+   "loan": 63427,
+   "rate": "3.80%",
+   "due": "November 2027",
+   "tenants": [
+    "Walmart",
+    "Winners",
+    "Sports Experts",
+    "Best Buy",
+    "Cinemas Odyssee"
+   ],
+   "sales": [
+    94874,
+    571,
+    93679,
+    572
+   ]
+  },
+  {
+   "id": "pmz-promenades-st-bruno",
+   "name": "Promenades St-Bruno",
+   "city": "Montreal, QC",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 1098049,
+   "acres": 115.7,
+   "cover": 15,
+   "stores": 235,
+   "noi": 41.9,
+   "occ": 88,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Avril Supermarche Sante",
+    "L.L. Bean",
+    "Winners",
+    "Tesla",
+    "Simons"
+   ],
+   "sales": [
+    294420,
+    1026,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-quinte-mall",
+   "name": "Quinte Mall",
+   "city": "Belleville, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 558662,
+   "acres": 29.7,
+   "cover": 24,
+   "stores": 136,
+   "noi": null,
+   "occ": 98,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Galaxy Cinemas",
+    "Winners",
+    "Sport Chek",
+    "Staples",
+    "Chapters"
+   ],
+   "sales": [
+    84323,
+    555,
+    86443,
+    564
+   ]
+  },
+  {
+   "id": "pmz-regent-mall",
+   "name": "Regent Mall",
+   "city": "Fredericton, NB",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 479676,
+   "acres": 41.7,
+   "cover": 32,
+   "stores": 92,
+   "noi": null,
+   "occ": 100,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Walmart",
+    "The Brick",
+    "Cineplex Odeon",
+    "Sport Chek",
+    "Chapters"
+   ],
+   "sales": [
+    98084,
+    790,
+    99543,
+    799
+   ]
+  },
+  {
+   "id": "pmz-southgate-shopping",
+   "name": "Southgate Centre",
+   "city": "Edmonton, AB",
+   "type": "Enclosed",
+   "share": 50,
+   "area": 386801,
+   "acres": 22.1,
+   "cover": 48,
+   "stores": 164,
+   "noi": 30.8,
+   "occ": 75.9,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Crate & Barrel",
+    "Ardene",
+    "Winners",
+    "H&M",
+    "London Drugs"
+   ],
+   "sales": [
+    330517,
+    1466,
+    310988,
+    1383
+   ]
+  },
+  {
+   "id": "pmz-stone-road",
+   "name": "Stone Road Mall",
+   "city": "Guelph, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 496449,
+   "acres": 36.2,
+   "cover": 42,
+   "stores": 148,
+   "noi": null,
+   "occ": 96.3,
+   "loan": 85000,
+   "rate": "5.52%",
+   "due": "March 2031",
+   "tenants": [
+    "Sport Chek",
+    "Home Sense",
+    "Marshalls",
+    "Indigo",
+    "Mark's"
+   ],
+   "sales": [
+    113390,
+    599,
+    113443,
+    593
+   ]
+  },
+  {
+   "id": "pmz-sunridge-mall",
+   "name": "Sunridge Mall",
+   "city": "Calgary, AB",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 803300,
+   "acres": 66.8,
+   "cover": 17,
+   "stores": 164,
+   "noi": null,
+   "occ": 88.6,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Alberta Health Services",
+    "Sport Chek",
+    "Best Buy",
+    "Winners",
+    "Daily Fresh Produce"
+   ],
+   "sales": [
+    89370,
+    530,
+    90970,
+    542
+   ]
+  },
+  {
+   "id": "pmz-upper-canada",
+   "name": "Upper Canada Mall",
+   "city": "Newmarket, ON",
+   "type": "Enclosed",
+   "share": 100,
+   "area": 990114,
+   "acres": 76,
+   "cover": 23,
+   "stores": 251,
+   "noi": null,
+   "occ": 70,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Sephora",
+    "Sport Chek",
+    "Aritzia",
+    "Winners",
+    "Zara"
+   ],
+   "sales": [
+    271000,
+    888,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-halifax-annex",
+   "name": "Halifax Annex",
+   "city": "Halifax, NS",
+   "type": "Plaza",
+   "share": 100,
+   "area": 431039,
+   "acres": 29.3,
+   "cover": 28,
+   "stores": 32,
+   "noi": null,
+   "occ": 99.7,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Walmart",
+    "Sobeys",
+    "Planet Fitness",
+    "Glow The Event Store",
+    "Department of Veterans Affairs"
+   ],
+   "sales": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-lime-office",
+   "name": "Lime Ridge Office",
+   "city": "Hamilton, ON",
+   "type": "Office",
+   "share": 100,
+   "area": 55047,
+   "acres": null,
+   "cover": null,
+   "stores": 23,
+   "noi": null,
+   "occ": 40.7,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Goodlife Fitness"
+   ],
+   "sales": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-mumford-professional",
+   "name": "Mumford Professional Centre",
+   "city": "Halifax, NS",
+   "type": "Office",
+   "share": 100,
+   "area": 187200,
+   "acres": null,
+   "cover": null,
+   "stores": 43,
+   "noi": null,
+   "occ": 98.3,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Mosaic Primary Care"
+   ],
+   "sales": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-scotia-plaza",
+   "name": "Scotia Plaza",
+   "city": "Medicine Hat, AB",
+   "type": "Plaza",
+   "share": 100,
+   "area": 11424,
+   "acres": null,
+   "cover": null,
+   "stores": 4,
+   "noi": null,
+   "occ": 79.3,
+   "loan": null,
+   "rate": "",
+   "due": "",
+   "tenants": [
+    "Scotiabank"
+   ],
+   "sales": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "pmz-cataraqui",
+   "name": "Cataraqui Centre",
+   "type": "Enclosed",
+   "city": "Kingston, ON",
+   "share": 50,
+   "occ": 78.3,
+   "sales": [
+    85818,
+    638,
+    87036,
+    640
+   ],
+   "tenants": [],
+   "exit": true
+  },
+  {
+   "id": "pmz-grant",
+   "name": "Grant Park Shopping Centre",
+   "type": "Enclosed",
+   "city": "Winnipeg, MB",
+   "share": 50,
+   "occ": 97.6,
+   "sales": [
+    23853,
+    584,
+    23373,
+    563
+   ],
+   "tenants": [],
+   "exit": true
+  }
+ ],
+ "series": {
+  "3434": [
+   37,
+   36,
+   37,
+   33,
+   32,
+   32,
+   29,
+   29
+  ],
+  "3436": [
+   94.5,
+   93.2,
+   88.8,
+   91.8,
+   87.2,
+   86.4,
+   86.6,
+   87.7
+  ],
+  "3437": [
+   95.6,
+   94.2,
+   90.5,
+   92.8,
+   90.6,
+   89.9,
+   91.1,
+   90.9
+  ],
+  "3438": [
+   4267,
+   4596,
+   4954,
+   4923,
+   5283,
+   5287,
+   5345,
+   5558
+  ],
+  "3439": [
+   2106,
+   2400,
+   2622,
+   2578,
+   2750,
+   2743,
+   2832,
+   2822
+  ],
+  "3440": [
+   143161,
+   150214,
+   150760,
+   159190,
+   188303,
+   177041,
+   174105,
+   175784
+  ],
+  "3441": [
+   80232,
+   80423,
+   83971,
+   89393,
+   105740,
+   92630,
+   96959,
+   98570
+  ],
+  "3442": [
+   22164,
+   31147,
+   50379,
+   40880,
+   60779,
+   41918,
+   -13679,
+   28434
+  ],
+  "3446": [
+   0.212,
+   0.215,
+   0.215,
+   0.215,
+   0.217,
+   0.22,
+   0.22,
+   0.22
+  ],
+  "3449": [
+   51962,
+   52701,
+   54662,
+   56772,
+   70896,
+   59109,
+   62721,
+   66237
+  ],
+  "3450": [
+   0.46,
+   0.439,
+   0.445,
+   0.443,
+   0.513,
+   0.425,
+   0.451,
+   0.468
+  ],
+  "3451": [
+   46.1,
+   49,
+   48.3,
+   48.5,
+   42.3,
+   51.8,
+   48.8,
+   47
+  ],
+  "3452": [
+   33399,
+   41518,
+   42275,
+   38896,
+   49542,
+   49266,
+   43664,
+   43872
+  ],
+  "3453": [
+   0.295,
+   0.346,
+   0.344,
+   0.303,
+   0.358,
+   0.354,
+   0.314,
+   0.31
+  ],
+  "3454": [
+   40.3,
+   40.7,
+   42,
+   41.6,
+   41.6,
+   41.5,
+   40.5,
+   39
+  ],
+  "3455": [
+   5.8,
+   5.7,
+   5.8,
+   5.9,
+   5.8,
+   6,
+   6,
+   5.7
+  ],
+  "3457": [
+   4,
+   4.2,
+   4.4,
+   4.1,
+   4.1,
+   3.8,
+   3.6,
+   3.3
+  ],
+  "3458": [
+   5.28,
+   5.2,
+   5.17,
+   5.17,
+   5.07,
+   5.07,
+   5.1,
+   5.1
+  ],
+  "3459": [
+   21.55,
+   21.4,
+   21.43,
+   21.58,
+   21.21,
+   21.5,
+   21.72,
+   21.52
+  ],
+  "3460": [
+   15.47,
+   14.89,
+   14.72,
+   15.33,
+   15.59,
+   17.25,
+   22.27,
+   22.2
+  ]
+ },
+ "sources": [
+  [
+   "https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf",
+   "Primaris · Q3 2026 report",
+   "MD&A §§7–11 · asset values, operations, debt and eight quarters"
+  ],
+  [
+   "https://s205.q4cdn.com/303814843/files/doc_financials/2026/q3/Primaris-REIT-Investor-Presentation-Q3-2026-FINAL.pdf",
+   "Investor presentation · Q3 2026",
+   "Asset list pp. 44–46 · ownership, area, selected tenants and mortgages"
+  ],
+  [
+   "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx",
+   "Q3 results and 2027 guidance",
+   "Operations, leadership, lease pipeline and guidance"
+  ],
+  [
+   "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Closing-of-Upper-Canada-Mall-41-8-Million-Disposition/default.aspx",
+   "Upper Canada Mall closing",
+   "October 15 · acquisition and Cataraqui agreement"
+  ],
+  [
+   "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx",
+   "December distribution",
+   "Record and payment dates"
+  ],
+  [
+   "https://www.toronto.ca/legdocs/mmis/2020/gl/bgrd/backgroundfile-156240.pdf",
+   "Toronto · lease terms",
+   "Suite 219 · 2020, Appendix A"
+  ],
+  [
+   "https://www.toronto.ca/legdocs/mmis/2021/gl/bgrd/backgroundfile-164972.pdf",
+   "Toronto · municipal designation",
+   "Suite 219 · 2021, area and term"
+  ],
+  [
+   "https://s205.q4cdn.com/303814843/files/doc_financials/2026/q1/2026Q1Primaris_QrtlyReport.pdf",
+   "Primaris · Q1 2026",
+   "MD&A · top properties and tenant sales"
+  ],
+  [
+   "https://www.naturalearthdata.com/",
+   "Natural Earth",
+   "Admin 1 · 1:50m, simplified · approximate positions"
+  ],
+  [
+   "https://parkplacemall.ca/contact-us/",
+   "Park Place · address",
+   "Lethbridge · mailing address"
+  ],
+  [
+   "https://www.primarisreit.com/system/fact_sheets/17/original/02_-_Feb_2023_-_Grant_Park_Fact_Sheet.pdf",
+   "Grant Park · address",
+   "2023 fact sheet"
+  ],
+  [
+   "https://s205.q4cdn.com/303814843/files/doc_presentations/2026/Apr/29/Primaris-REIT-Investor-Presentation-Q1-2026.pdf",
+   "Cataraqui · address",
+   "Q1 asset list"
+  ]
+ ]
+}

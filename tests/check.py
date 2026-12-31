@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 import sqlite3
 from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 sqlite3.connect(':memory:').executescript((root/'database/schema.sql').read_text())
 with sync_playwright() as p:
-    browser=p.chromium.launch(args=['--no-sandbox'])
+    browser=p.chromium.launch(executable_path=os.getenv('CHROME_BIN'),args=['--no-sandbox'])
     for width in (360,1280):
         page=browser.new_page(viewport={'width':width,'height':800})
         errors=[]
@@ -32,6 +33,28 @@ with sync_playwright() as p:
         page.reload()
         page.get_by_text('Notes',exact=True).click()
         assert page.input_value('#memo')=='check'
+        for tab in ['Company','NAV','Map','Watch','Sources','Portfolio','Asset','Notes']:
+            page.locator('nav').get_by_text(tab,exact=True).click()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
+            if tab in ('Map','NAV','Company','Watch'):page.screenshot(path=f'/tmp/{tab}{width}.png')
+            if tab=='NAV':
+                old=page.inner_text('#summary b')
+                page.locator('input').first.fill('8')
+                assert page.inner_text('#summary b')!=old
+                page.get_by_text('Reset assumptions').click()
+                assert page.inner_text('#summary b')==old
+            if tab=='Map':
+                page.get_by_text('Ontario',exact=True).click()
+                page.select_option('select','psf')
+                page.locator('svg g').first.click()
+                page.get_by_text('Clear selection').click()
+            if tab=='Watch':
+                for i in range(7):
+                    page.locator('.chips button').nth(i).click()
+                    assert page.locator('#matches .line').count()
+                    page.fill('#find','nomatchesever')
+                    assert page.inner_text('#hits')=='0 records'
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
     browser.close()
 print('PASS')

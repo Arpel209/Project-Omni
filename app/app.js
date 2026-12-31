@@ -18,8 +18,11 @@ let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',provi
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
 function show(tab=0){
- $('tabs').innerHTML=['Company','Portfolio','Asset','Sources','Notes'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="show(${i})">${s}</button>`).join('')
- $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research][tab]()
+ $('tabs').innerHTML=['Company','Portfolio','Asset','Map','NAV','Watch','Sources','Notes'].map((s,j)=>`<button class="${[0,1,2,5,6,7,3,4][j]===tab?'active':''}" onclick="show(${[0,1,2,5,6,7,3,4][j]})">${s}</button>`).join('')
+ $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research,atlas,valuationDesk,monitor][tab]()
+ $("tabs").setAttribute?.("aria-label","Research navigation")
+ if(tab===6)updateNAV()
+ if(tab===7)feedRows()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
  window.scrollTo(0,0)
@@ -70,6 +73,7 @@ function profile(){
  <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
  ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
+ ${dossier()}
  ${selected==='pmz-dufferin-mall'?lease():''}
  <p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
 }

@@ -1,0 +1,30 @@
+name: Omni daily public records
+on:
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: omni-daily
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and validate the public snapshot
+        run: |
+          python3 scripts/collect.py
+          python3 build.py
+          python3 tests/schema.py
+          python3 tests/history_test.py
+          node scripts/release.js
+      - name: Save reviewed build and feed deltas without rewriting main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add database/omni.sqlite app/data.js Omni.html
+          git diff --cached --quiet || (git commit -m "Refresh public records and source health" && git push origin HEAD:main)

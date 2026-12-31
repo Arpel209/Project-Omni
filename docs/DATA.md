@@ -13,5 +13,5 @@ series uses internal row keys linked to metrics in company.js. Source is MD&A §
 4. Compare sales periods ending August 31 separately from September 30 occupancy. Productivity uses same stores. Do not divide total CRU sales by total mall area. Southgate values are gross, St-Bruno NOI is estimated and Galeries includes outparcels and Méga Parc.
 5. Value in millions = gross NOI in millions / (cap rate percent / 100). No land, debt or ownership adjustment. Dufferin Grove land is separate. Do not sum the sample into portfolio NAV.
 6. The Suite 219 rent schedule uses a 2020 report and the approximate area from 2021. Verify execution and amendments before calling a scheduled amount collected. Round each result independently.
-7. Compare old and new facts and any commentary before release. If a collector fails, retain the last verified date and show stale status. No automated collectors exist yet.
+7. Compare old and new facts and any commentary before release. If a collector fails, retain the last verified date and show stale status. Consult docs/OPERATIONS.md for the monitored sources.
 
