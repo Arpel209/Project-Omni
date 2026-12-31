@@ -19,7 +19,7 @@ const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
 function show(tab=0){
  $('tabs').innerHTML=['Company','Radar','Insights','Portfolio','Tenants','Asset','Map','NAV','Watch','People','Filings','Forecast','Health','Sources','Notes'].map((s,j)=>`<button class="${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]===tab?'active':''}" onclick="show(${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]})">${s}</button>`).join('')
- $('view').innerHTML='<em>PMZ.UN　/　Q3 2026 + transaction updates</em>'+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar][tab]()
+ $('view').innerHTML=(tab===0?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()

@@ -1,5 +1,6 @@
 # Project-Omni
 Financial Intelligence Platform · 0.7
+Company opens with the research briefing. The TMX link opens the market quote. Historical closes are under Filings. The unit price calculator starts blank.
 Radar screens external Canadian centres, separates seller evidence from fit, ranks leasing leads, maps known competitors, compares former Bay projects and tracks disclosure changes. Start with Radar → Acquisitions.
 Open Insights to rank malls, stress tenant closures, model five-year returns, test acquisition terms and compare Canadian retail REITs. Assumptions reset on reload.
 People links management, leasing and trustee bios to properties. Filings compares 19 quarters. Forecast models annual FFO through 2035. Search the 26 reviewed mall directories under Tenants and check directory coverage under Health.

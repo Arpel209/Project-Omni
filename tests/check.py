@@ -11,6 +11,9 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.goto((root/'Omni.html').as_uri())
+        assert page.input_value("#quote")==""
+        page.fill("#quote","25")
+        assert "3.72%" in page.inner_text("#model")
         page.locator('#chart select').select_option('3442')
         page.locator('.plot button').nth(6).click()
         assert '-13.68M' in page.inner_text('#readout')

@@ -10,6 +10,9 @@ const ctx=vm.createContext({
 const run=code=>vm.runInContext(code,ctx)
 for(const m of fs.readFileSync('Omni.html','utf8').matchAll(/<script>([\s\S]*?)<\/script>/g))run(m[1])
 assert.match(elements.view.innerHTML,/Primaris REIT/)
+assert.doesNotMatch(elements.view.innerHTML,/22\.20|Q3 CLOSE/)
+assert.match(elements.view.innerHTML,/money\.tmx\.com\/quote\/PMZ.UN/)
+assert.ok(elements.view.innerHTML.indexOf("Research desk") < elements.view.innerHTML.indexOf("Investment property"))
 assert.equal(run('assets.length'),30)
 assert.equal(run('new Set(assets.map(a=>a.id)).size'),30)
 for(const k of run('Object.keys(metrics)')){

@@ -26,15 +26,16 @@ function historyPanel(){
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
 function flash(i){$('readout').innerHTML=reading(i)}
 function company(){
- return `<div class="mast"><div><h1>Primaris REIT</h1><small>Canadian retail real estate · 30 Sep 2026</small></div>${marketStrip()}</div>
- <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','Q3 close $22.20')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
- ${briefing()}${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
+ return `<div class="mast"><div><h1>Primaris REIT</h1><small>Canadian retail real estate · TSX PMZ.UN</small></div><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">Check price on TMX ↗</a></div>
+ ${briefing()}<em>Reported financials　/　30 Sep 2026</em>
+ <div class="stats">${card('Investment property','$5.24B','29 assets at quarter-end')+card('NAV per unit','$21.52','At quarter-end')+card('Diluted FFO','$0.468','+5.6% year over year')+card('In-place occupancy','87.7%','90.9% committed')}</div>
+ ${footprint()}<div class="grid"><section id="chart">${historyPanel()}</section>
  <section class="dark"><small>LEASING　/　Q3 2026</small><b>3.2 percentage points</b>Committed occupancy exceeded in-place occupancy. Lease commitments can precede rent collection.
  ${line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
  <small>Former HBC space · 728k ft² under long-term leases. The broader 882k ft² figure includes advanced negotiations.</small></section></div>
  <div class="grid"><section><h2>Capital structure</h2>${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Unencumbered assets','$4.9B')+line('Average net debt / adjusted EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}
  <details><summary>Scheduled principal repayments</summary>${['2026 remaining','2027','2028','2029','2030','Later'].map((y,i)=>line(y,'$'+[0.967,346.756,282.587,300,550,685][i]+'M')).join('')}</details></section>
- <section><h2>Unit price scenario</h2><label>Enter a price in CAD <input type="number" id="quote" min="0.01" step=".01" value="22.20" oninput="$('model').innerHTML=model(+this.value)"></label><div id="model">${model(22.2)}</div><small>Starts at the Q3 close. December distribution of $0.0775 per unit is payable January 15, 2027. Annualized rate $0.93.</small></section></div>
+ <section><h2>Unit price scenario</h2><label>Enter a price in CAD <input type="number" id="quote" min="0.01" step=".01" placeholder="CAD" oninput="$('model').innerHTML=model(+this.value)"></label><div id="model"></div><small>December distribution of $0.0775 per unit is payable January 15, 2027. Annualized rate $0.93.</small></section></div>
  <section><h2>Management guidance</h2><small>FY 2026 → FY 2027 · Q3 outlook, subject to change</small>${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
  <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p></section>
  <div class="grid"><section><h2>Portfolio changes</h2>${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}</section>
@@ -52,5 +53,5 @@ function marketStrip(){
  const x=i=>4+i*13,y=v=>Math.round(66*(high-v)/(high-low))+2
  const path=arr=>arr.map((v,i)=>x(i)+','+y(v)).join(' ')
  const gap=diff(prices.at(-1),nav.at(-1))
- return '<button class="spread" onclick="fromQ=0;toQ=18;show(9)" aria-label="Compare closing price and NAV from Q1 2022 to Q3 2026"><div><small>Q3 CLOSE</small><b>$'+prices.at(-1).toFixed(2)+'</b><small>'+(prices.at(-1)>nav.at(-1)?"+":"")+gap+' vs NAV</small></div><div><svg viewBox="0 0 242 70" aria-hidden="true"><polygon points="'+path(nav)+' '+prices.map((v,i)=>x(i)+','+y(v)).reverse().join(' ')+'" fill="#e2e3df"/><polyline points="'+path(nav)+'" fill="none" stroke="#161c25" stroke-width="2"/><polyline points="'+path(prices)+'" fill="none" stroke="#ed4722" stroke-width="2.5"/><circle cx="238" cy="'+y(prices.at(-1))+'" r="3.5" fill="#ed4722"/></svg><small>2022　<span>PRICE</span> / NAV　2026</small></div></button>'
+ return '<button class="spread" onclick="fromQ=0;toQ=18;show(9)" aria-label="Compare closing price and NAV from Q1 2022 to Q3 2026"><div><small>SEP 2026 CLOSE</small><b>$'+prices.at(-1).toFixed(2)+'</b><small>'+(prices.at(-1)>nav.at(-1)?"+":"")+gap+' vs NAV</small></div><div><svg viewBox="0 0 242 70" aria-hidden="true"><polygon points="'+path(nav)+' '+prices.map((v,i)=>x(i)+','+y(v)).reverse().join(' ')+'" fill="#e2e3df"/><polyline points="'+path(nav)+'" fill="none" stroke="#161c25" stroke-width="2"/><polyline points="'+path(prices)+'" fill="none" stroke="#ed4722" stroke-width="2.5"/><circle cx="238" cy="'+y(prices.at(-1))+'" r="3.5" fill="#ed4722"/></svg><small>2022　<span>PRICE</span> / NAV　2026</small></div></button>'
 }

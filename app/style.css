@@ -119,3 +119,4 @@ nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)
 #dossier>h2{margin-top:8px;font-size:30px}
 #dossier section{margin-top:18px}
 #shortlist button{padding-right:7px}
+.quoteLink{display:inline-block;font:700 13px var(--type);padding:10px 0;border-bottom:2px solid var(--signal);color:var(--ink)}
