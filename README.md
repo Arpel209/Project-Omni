@@ -31,3 +31,5 @@ Read [deployment instructions](docs/DEPLOY.md) before connecting Vercel. The pro
 Read [financial definitions](docs/DATA.md) before refreshing data. Run python scripts/history.py then python build.py, node scripts/release.js and python tests/schema.py from the project root. The Node check rejects stale offline copies and runs smoke tests before producing the deployment folder. Browser checks are separate.
 
 Market radar → Acquisitions compares mandate criteria, reported sales, regional conditions and portfolio overlap. Tap a chart row for evidence.
+
+People now supports searchable career histories and shared employers. Open an executive profile for historical compensation and ownership where disclosed.

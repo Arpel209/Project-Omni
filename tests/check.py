@@ -61,6 +61,15 @@ with sync_playwright() as p:
                 assert page.locator('#roster button').count()==30
                 page.locator('#roster button').first.click()
                 assert 'Alex Avery' in page.inner_text('h1')
+                for pos in range(30):
+                    page.evaluate(f"person({pos})")
+                    assert page.locator(".career li").count()>0
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),pos
+                page.evaluate("person(-1)")
+                page.locator(".firms summary").click()
+                page.locator(".firms button").first.click()
+                assert page.locator("#roster button").count()>1
+                page.evaluate("needle='';person(-1)")
             if tab=='Forecast':
                 page.locator('.editModel summary').first.click()
                 value=page.inner_text('#bridge b:first-of-type')

@@ -43,3 +43,9 @@ The Company briefing is scoped to Q3 2026. Weighted average diluted units of 141
 app/strategy.js links eight property reviews by stable directory ID to leasing sources and five completed benchmarks to Primaris Q3 2026 slide 9. Check each sales period before refreshing. The threshold applies to annual CRU volume. Never multiply productivity by gross space. The priority score remains independent of these screens.
 
 Regional crosswalks use StatsCan 2021 CMA/CA codes. Table 17-10-0148-01 uses July total population, both years. Table 14-10-0467 uses November 2026 three-month estimates in thousands, total employed and three largest published industries excluding aggregates. Regional shares and directory similarity are context only. Recheck boundary assignments and recompute industry leaders on refresh. Local ranks exclude PMZ and centres without area. tests/smoke.js checks coverage, missing observations and the sales comparison.
+
+### Professional histories · December 2026
+
+app/careers.js keys reviewed public career milestones to the names in app/intel.js. Keep those keys synchronized. Use team profiles for responsibilities, the 2026 circular PDF pages 13–18 and 50–54 for governance and executive roles, and linked supplementary issuer sources. Retain dates only where stated. Shared employers reflect named organizations in the career records, without assumptions about coincident employment. Check ambiguous names manually.
+
+For the five named officers, compensation in CAD follows PDF page 67 in descending years from 2025 through 2023. Include annual bonus, salary, unit awards and pension. For the five independent trustees, use 2025 compensation on PDF page 32. Ownership multiples on pages 34 and 78 include eligible incentives as of March 5, 2026. Keep these snapshots separate from live prices and insider feeds. Tests check all 30 career records, search, missing compensation, trustee totals and both screen widths.

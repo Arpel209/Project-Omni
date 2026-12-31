@@ -36,16 +36,16 @@ const people=[
 const assignments=p=>(p[4]||'').split(' ').filter(Boolean).map(s=>assets.find(a=>a.id==='pmz-'+s))
 const assetButton=a=>'<button onclick="openAsset(\''+a.id+'\')">'+a.name+' ↗</button>'
 function personRows(group='',term='',asset=null){
- return people.map((p,i)=>p[1].includes(group)&&(!asset||assignments(p).includes(asset))&&[...p,...assignments(p).map(a=>a.name)].join(' ').toLowerCase().includes(term.toLowerCase())?
+ return people.map((p,i)=>p[1].includes(group)&&(!asset||assignments(p).includes(asset))&&careerSearch([...p,...careerBook[p[0]],...assignments(p).map(a=>a.name)].join(' ')).includes(careerSearch(term))?
  '<button class="line" onclick="person('+i+')"><div>'+p[0]+'<small>'+p[2]+'</small></div>›</button>':'').join('')
 }
 let personIndex=-1,group='',needle=''
 function person(i){personIndex=i;show(8)}
 function peoplePage(){
  const p=people[personIndex]
- if(!p)return '<h1>People</h1><p>December 2026 · 30 unique people across three public directories. Roles overlap.</p><div class="chips">'+Object.entries({'':'All 30',M:'Management 15',L:'Leasing 13',T:'Trustees 6'}).map(([k,n])=>'<button class="'+(group===k?'active':'')+'" onclick="group=\''+k+'\';person(-1)">'+n+'</button>').join('')+'</div><section class="directory"><input aria-label="Search people" placeholder="Name, role, employer or mall" value="'+cleanHTML(needle)+'" oninput="needle=this.value;document.getElementById(\'roster\').innerHTML=personRows(group,needle)||\'No matches\'"><div id="roster">'+(personRows(group,needle)||'No matches')+'</div></section>'
+ if(!p)return '<h1>People</h1><p>December 2026 · 30 unique people across three public directories. Roles overlap.</p>'+firmChart()+'<div class="chips">'+Object.entries({'':'All 30',M:'Management 15',L:'Leasing 13',T:'Trustees 6'}).map(([k,n])=>'<button class="'+(group===k?'active':'')+'" onclick="group=\''+k+'\';person(-1)">'+n+'</button>').join('')+'</div><section class="directory"><input aria-label="Search people" placeholder="Name, employer, school, credential or mall" value="'+cleanHTML(needle)+'" oninput="needle=this.value;document.getElementById(\'roster\').innerHTML=personRows(group,needle)||\'No matches\'"><div id="roster">'+(personRows(group,needle)||'No matches')+'</div></section>'
  const matches=feeds.Insiders[2].filter(r=>r[2].toLowerCase().startsWith(p[0].split(' ').pop().toLowerCase()+','))
- return '<button onclick="person(-1)">← Directory</button><h1>'+p[0]+'</h1><section><em>'+p[2]+'</em><p>'+p[3]+'</p>'+assignments(p).map(assetButton).join(' ')+'<h2>Issuer profiles · Dec 2026</h2>'+[...p[1]].map(k=>'<a target="_blank" rel="noopener" href="https://www.primarisreit.com/en/'+teams[k]+'">'+({L:'Leasing',M:'Management',T:'Trustees'})[k]+' ↗</a>').join(' · ')+'</section><section><h2>Possible insider matches</h2><p>Surname only · verify identity and transaction type.</p>'+(matches.map(r=>line(cleanHTML(r[1]),cleanHTML(r[2]))).join('')||'No surname match in the captured sample.')+'<p><button onclick="watch(\'Insiders\')">Review filings</button></p></section>'
+ return careerView(p)+'<details><summary>Original directory summary</summary><p>'+cleanHTML(p[3])+'</p></details><details><summary>Possible insider matches</summary><p>Surname only · verify identity and transaction type.</p>'+(matches.map(r=>line(cleanHTML(r[1]),cleanHTML(r[2]))).join('')||'No surname match in the captured sample.')+'<p><button onclick="watch(\'Insiders\')">Review filings</button></p></details>'
 }
 
 // Assumptions in CAD millions. Debt buckets reprice at the start of each year.

@@ -26,3 +26,5 @@ Delivered ten Q3 2026 property profiles, side-by-side historical productivity ba
 
 
 - Expand the December 2026 strategy review with dated trade-area forecasts, annual CRU disclosures and parcel-control evidence. Keep seller priority separate.
+
+- Maintain careers and disclosures after each annual circular. Confirm appointment dates from named issuer sources before expanding undated milestones.

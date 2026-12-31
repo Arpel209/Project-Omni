@@ -194,3 +194,20 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .dealTest b{font:600 11px/1.9 monospace;text-transform:uppercase;letter-spacing:.06em}
 .dealTest p{grid-column:1/-1;margin:0;font-size:14px}
 @media(max-width:540px){.dealChart .dealBar{grid-template-columns:1fr 30% 3.6em;gap:6px;font-size:13px}}
+.bioGrid{align-items:start;margin-top:20px}
+.bioGrid>div,.bioGrid section{min-width:0;overflow-wrap:anywhere}
+.bioGrid>div:empty{display:none}
+.bioGrid:has(>div:empty){grid-template-columns:1fr;max-width:760px}
+.career{list-style:none;margin:24px 0;padding:0 0 0 7px}
+.career li{position:relative;border-left:1px solid #a4afb5;padding:0 0 22px 20px}
+.career li:before{content:"";position:absolute;left:-5px;top:6px;background:var(--ink);width:9px;height:9px;border-radius:50%}
+.career li:first-child:before{background:var(--signal)}
+.career li:last-child{border-color:transparent;padding-bottom:0}
+.career strong{display:block;font-size:18px}
+.career li p{margin:4px 0}
+.payYear,.firms button{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;padding:9px 0}
+.payYear div{display:flex;background:#88949922;height:15px}
+.payKey{display:inline-block;width:10px;height:10px;margin-right:8px}
+.firms button{width:100%;background:transparent;text-align:left;color:inherit;grid-template-columns:48% 1fr auto;border:0}
+.firms button i{height:10px;background:var(--signal)}
+.firms button:hover span{text-decoration:underline}
