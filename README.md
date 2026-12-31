@@ -1,5 +1,6 @@
 # Project-Omni
 Financial Intelligence Platform · 0.8
+On smaller screens, More opens grouped navigation. When viewing a secondary page, tap its name in the top bar to reopen the menu.
 Company opens with the research briefing. The TMX link opens the market quote. Historical closes are under Filings. The Company page explains earnings growth, leasing, guidance, mall performance and refinancing with no manual inputs. Other views keep model settings collapsed by default.
 Radar screens external Canadian centres, separates seller evidence from fit, ranks leasing leads, maps known competitors, compares former Bay projects and tracks disclosure changes. Start with Radar → Acquisitions.
 Open Insights to rank malls, stress tenant closures, model five-year returns, test acquisition terms and compare Canadian retail REITs. Assumptions reset on reload.

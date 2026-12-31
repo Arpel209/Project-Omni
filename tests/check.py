@@ -10,6 +10,14 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={'width':width,'height':800})
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
+        def navigate(name):
+            dest=page.locator('nav').get_by_role('button',name=name,exact=True,include_hidden=True)
+            if not dest.is_visible():
+                page.click('#moreTabs')
+            dest.click()
+            assert page.locator('nav [aria-current]').inner_text()==name
+            assert page.locator('#tabs').evaluate('el=>el.scrollWidth<=el.clientWidth')
+            assert page.get_attribute('#moreTabs','aria-expanded')=='false'
         page.goto((root/'Omni.html').as_uri())
         assert page.locator("#view input").count()==0
         assert page.locator(".answer").inner_text()=="+5.6%"
@@ -17,7 +25,7 @@ with sync_playwright() as p:
         page.locator('#chart select').select_option('3442')
         page.locator('.plot button').nth(6).click()
         assert '-13.68M' in page.inner_text('#readout')
-        page.get_by_text('Asset',exact=True).click()
+        navigate('Asset')
         assert page.inner_text('#value')=='$318.3M'
         page.locator('.editModel summary').first.click()
         page.locator('input').fill('5')
@@ -26,19 +34,19 @@ with sync_playwright() as p:
         for i in range(30):
             page.select_option('select',index=i)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        page.get_by_text('Portfolio',exact=True).click()
+        navigate('Portfolio')
         assert page.locator('#list button').count()==30
         page.fill('#search','toronto')
         page.click('#list button')
         assert 'Suite 219' in page.inner_text('body')
-        page.get_by_text('Notes',exact=True).click()
+        navigate('Notes')
         page.fill('#memo','check')
         page.click('section button')
         page.reload()
-        page.get_by_text('Notes',exact=True).click()
+        navigate('Notes')
         assert page.input_value('#memo')=='check'
-        for tab in ['Company','NAV','Map','Watch','Tenants','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
-            page.locator('nav').get_by_text(tab,exact=True).click()
+        for tab in ['Company','Radar','Insights','NAV','Map','Watch','Tenants','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
+            navigate(tab)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
             if tab in ('Map','NAV','Company','Watch'):page.screenshot(path=f'/tmp/{tab}{width}.png')
             if tab=='Tenants':

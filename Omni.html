@@ -37,7 +37,7 @@ button,input,select,textarea,.notice,.map,section,.bar,.plot span,.intelBar{bord
 button,input,select,textarea{border-color:var(--rule);background:transparent}
 button:hover,.line:hover,.chips button:hover{background:#e8e7e0}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e94a22;outline-offset:2px}
-nav{display:flex;gap:17px;background:var(--paper);border-bottom:1px solid var(--ink);justify-content:space-between;overflow-x:auto;scrollbar-width:thin;margin-bottom:25px}
+nav{display:flex;gap:17px;background:var(--paper);border-bottom:1px solid var(--ink);justify-content:space-between;margin-bottom:25px}
 nav button{font:600 14px Arial;padding:16px 0 12px;flex-shrink:0;color:#515864}
 nav .active{color:var(--ink);border-color:var(--signal)}
 em,.rankhead{font:700 11px/1.6 var(--type);text-transform:uppercase;letter-spacing:1px;color:#9f3518}
@@ -103,7 +103,7 @@ nav button{font-size:14px;padding:13px 0 10px}
 @media(max-width:720px){
 .mast{display:block}.spread{margin-top:12px;width:100%;padding-right:4px}.spread svg{max-height:62px}
 .spread div+div{max-width:225px}.spread b{font-size:27px}
-nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)}
+
 .ticker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ticker button{font-size:12px;white-space:normal;padding:8px;overflow-wrap:anywhere}
 .ticker b{font-size:18px}.ticker small{font-size:10px}
@@ -162,6 +162,26 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .newsline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-align:left;border:0;border-block:1px solid var(--rule);width:100%;font-size:14px;padding:11px 0;margin-top:12px}
 .newsline small{font:700 12px var(--type);color:#973219}
 @media(max-width:760px){.newsline{gap:4px;font-size:13px}.mast:has(.quoteLink){display:flex;align-items:center;gap:6px}.mast:has(.quoteLink) h1{font-size:32px}.quoteLink{font-size:11px}}
+
+/* The same links form either a full row or a compact disclosure. */
+#tabs{gap:0;z-index:10}
+#extraTabs,#extraTabs>div{display:contents}
+#moreTabs,#extraTabs small{display:none}
+@media(max-width:72rem){
+ #tabs{display:grid;grid-template-columns:1fr .8fr .95fr 1.15fr}
+ #tabs>button{min-width:0;min-height:46px;font-size:clamp(13px,3.7vw,15px);padding:10px 0 7px}
+ #moreTabs{display:flex;align-items:center;justify-content:center;gap:6px}
+ #moreTabs svg{width:10px}
+ #moreTabs[aria-expanded=true]{background:var(--ink);color:white;border-color:var(--signal)}
+ #moreTabs[aria-expanded=true] svg{transform:rotate(180deg)}
+ #extraTabs{display:none}
+ #moreTabs[aria-expanded=true]+#extraTabs{position:absolute;inset:100% 0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border-block:1px solid var(--ink);box-shadow:0 15px 25px #131a2426;max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain;padding:14px 0 6px}
+ #extraTabs>div{display:flex;flex-direction:column;padding:0 clamp(6px,2vw,20px)}
+ #extraTabs>div+div{border-left:1px solid var(--rule)}
+ #extraTabs small{display:block;color:#9f3518;font:700 11px var(--type);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+ #extraTabs button{min-height:45px;padding:0 3px;text-align:left;border:0;font-size:14px}
+ #extraTabs button.active{background:var(--ink);color:white;box-shadow:inset 3px 0 var(--signal);padding-left:8px}
+}
 </style>
 <header><strong><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><path fill="#ff5934" d="M0 26 10 0h6L6 26zm10 0L20 0h6L16 26zm10 0L30 0h5L26 26z"/></svg>OMNI</strong><span>CANADIAN RETAIL　/　TSX</span><b>PMZ.UN　 CAD</b></header>
 <main><nav id=tabs></nav><div id=view></div></main>
@@ -933,16 +953,41 @@ const notes={
 let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
+const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar']
+const mainTabs=[0,14,13]
+const navGroups=[['Properties',[1,2,12,5]],['Research',[7,9,8,3]],['Analysis',[6,10,4,11]]]
+function renderNavigation(tab){
+ const item=i=>`<button ${i===tab?'class="active" aria-current="page"':''} onclick="show(${i})">${navNames[i]}</button>`
+ const secondary=!mainTabs.includes(tab)
+ $('tabs').innerHTML=mainTabs.map(item).join('')+
+ `<button id="moreTabs" class="${secondary?'active':''}" aria-label="More pages${secondary?', current page '+navNames[tab]:''}" aria-controls="extraTabs" aria-expanded="false" onclick="togglePages()">${secondary?navNames[tab]:'More'}<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
+ <div id="extraTabs">${navGroups.map(([name,ids])=>`<div role="group" aria-label="${name}"><small>${name}</small>${ids.map(item).join('')}</div>`).join('')}</div>`
+}
+function togglePages(open=$('moreTabs').getAttribute('aria-expanded')!=='true'){
+ $('moreTabs').setAttribute('aria-expanded',String(open))
+}
+document.addEventListener?.('keydown',e=>{
+ if(e.key==='Escape'&&$('moreTabs')?.getAttribute('aria-expanded')==='true'){
+  togglePages(false)
+  $('moreTabs').focus()
+ }
+})
+for(const type of ['pointerdown','focusin'])document.addEventListener?.(type,e=>{
+ if(!$('tabs').contains(e.target)&&$('moreTabs')?.getAttribute('aria-expanded')==='true')togglePages(false)
+})
 function show(tab=0){
- $('tabs').innerHTML=['Company','Radar','Insights','Portfolio','Tenants','Asset','Map','NAV','Watch','People','Filings','Forecast','Health','Sources','Notes'].map((s,j)=>`<button class="${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]===tab?'active':''}" onclick="show(${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]})">${s}</button>`).join('')
+ const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
+ renderNavigation(tab)
  $('view').innerHTML=(tab===0?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
- const active=$("tabs").querySelector?.(".active")
- if(active)active.scrollIntoView({inline:"nearest",block:"nearest"})
+ if(fromNav){
+  const currentTab=$('tabs').querySelector('[aria-current]')
+  ;(currentTab.offsetWidth?currentTab:$('moreTabs')).focus({preventScroll:true})
+ }
  window.scrollTo(0,0)
 }
 const fields={

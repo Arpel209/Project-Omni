@@ -17,16 +17,41 @@ const notes={
 let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
+const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar']
+const mainTabs=[0,14,13]
+const navGroups=[['Properties',[1,2,12,5]],['Research',[7,9,8,3]],['Analysis',[6,10,4,11]]]
+function renderNavigation(tab){
+ const item=i=>`<button ${i===tab?'class="active" aria-current="page"':''} onclick="show(${i})">${navNames[i]}</button>`
+ const secondary=!mainTabs.includes(tab)
+ $('tabs').innerHTML=mainTabs.map(item).join('')+
+ `<button id="moreTabs" class="${secondary?'active':''}" aria-label="More pages${secondary?', current page '+navNames[tab]:''}" aria-controls="extraTabs" aria-expanded="false" onclick="togglePages()">${secondary?navNames[tab]:'More'}<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
+ <div id="extraTabs">${navGroups.map(([name,ids])=>`<div role="group" aria-label="${name}"><small>${name}</small>${ids.map(item).join('')}</div>`).join('')}</div>`
+}
+function togglePages(open=$('moreTabs').getAttribute('aria-expanded')!=='true'){
+ $('moreTabs').setAttribute('aria-expanded',String(open))
+}
+document.addEventListener?.('keydown',e=>{
+ if(e.key==='Escape'&&$('moreTabs')?.getAttribute('aria-expanded')==='true'){
+  togglePages(false)
+  $('moreTabs').focus()
+ }
+})
+for(const type of ['pointerdown','focusin'])document.addEventListener?.(type,e=>{
+ if(!$('tabs').contains(e.target)&&$('moreTabs')?.getAttribute('aria-expanded')==='true')togglePages(false)
+})
 function show(tab=0){
- $('tabs').innerHTML=['Company','Radar','Insights','Portfolio','Tenants','Asset','Map','NAV','Watch','People','Filings','Forecast','Health','Sources','Notes'].map((s,j)=>`<button class="${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]===tab?'active':''}" onclick="show(${[0,14,13,1,12,2,5,6,7,8,9,10,11,3,4][j]})">${s}</button>`).join('')
+ const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
+ renderNavigation(tab)
  $('view').innerHTML=(tab===0?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
- const active=$("tabs").querySelector?.(".active")
- if(active)active.scrollIntoView({inline:"nearest",block:"nearest"})
+ if(fromNav){
+  const currentTab=$('tabs').querySelector('[aria-current]')
+  ;(currentTab.offsetWidth?currentTab:$('moreTabs')).focus({preventScroll:true})
+ }
  window.scrollTo(0,0)
 }
 const fields={
