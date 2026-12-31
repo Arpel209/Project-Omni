@@ -114,3 +114,8 @@ nav{padding-right:16px;mask-image:linear-gradient(to right,#000 96%,transparent)
 #view label.line input{flex-shrink:0}
 #view select{max-width:100%}
 #view input:invalid{border-color:#b52d0a;background:#fff0e8}
+#dossier{scroll-margin-top:68px}
+#shortlist{max-height:62vh;overflow:auto}
+#dossier>h2{margin-top:8px;font-size:30px}
+#dossier section{margin-top:18px}
+#shortlist button{padding-right:7px}

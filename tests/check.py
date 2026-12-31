@@ -92,6 +92,26 @@ with sync_playwright() as p:
             if tab==4:
                 page.get_by_text('FFO / unit growth',exact=True).click()
                 assert 'SmartCentres' in page.inner_text('#view')
+        for index in range(5):
+            page.evaluate(f'launch({index})')
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),index
+            if index==0:
+                page.fill('[aria-label="Search all centres"]','southcentre')
+                page.locator('#shortlist button').first.click()
+                page.locator('#dossier summary').last.click()
+                initial=page.inner_text('#underwriting')
+                page.locator('#dossier input').last.fill('15')
+                assert page.inner_text('#underwriting')!=initial
+                page.locator('#dossier input').last.fill('0')
+            if index==1:
+                page.select_option('[aria-label="Research property"]','pmz-dufferin-mall')
+                assert page.locator('.brand').count()>0
+            if index==2:
+                page.get_by_text('75 km',exact=True).click()
+                assert page.locator('#view svg g[role=button]').count()>0
+            if index==4:
+                page.select_option('[aria-label="Earlier filing"]','2022Q1')
+                assert '10,000' in page.inner_text('#view')
         assert not errors,errors
     browser.close()
 print('PASS')

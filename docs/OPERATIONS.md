@@ -1,4 +1,4 @@
-# Operating Omni 0.4
+# Operating Omni 0.7
 
 ## Update paths
 1. Reviewed financial inputs are frozen JSON snapshots under database/snapshots. The Q1 file uses stable IDs with [March occupancy, February sales and productivity for 2026 then 2025, trailing March NOI]. It covers 24 matching malls. Q3 retains the full figures, URLs and internal row keys. To add a quarter, add a new snapshot and update the mapping in scripts/history.py. Review page references, cross-foot figures and test prior periods before promotion. Never change a frozen digest to hide a correction.
@@ -17,3 +17,8 @@ All values CAD millions except per-unit figures. Q3 four-times cash NOI is an an
 Run python scripts/index_reports.py with Poppler pdftotext before collection. PDF indexing retries missing and partial documents. Remove a cached period from database/pages.json for a revised file at the same URL. Reports require reviewed HTTPS links in database/reports.json. Add reviewed quarterly metrics and labels together before advancing the coverage window. Do not roll the dated guidance, debt or unit inputs forward automatically. The inbox is Watch → Investor releases.
 
 The daily job attempts 26 mall sitemap imports. Failures retain the last successful listing. Directory page counts include possible duplicate stores and alternate spellings. Health distinguishes failed, stale and missing feeds. New directory rows use the property ID. The first three feeds retain legacy keys. Directory matches and manual web searches do not verify leases, litigation or liens. No paid APIs. Review the three public Primaris directories manually for role changes.
+
+## Radar
+The daily job calls scripts/signals.py and scripts/language.py before publication. No paid providers. RSS calls use public property names only. In Radar, check failures and publication dates in Signal inbox. A successful empty query does not establish absence of news. Check the title against Canadian geography, legal owner, scope of interest, conditions, date and original source. A headline about an individual retailer is insufficient. Review closed sales before assigning any new weight. Record changes to records in app/radar.js with independent source URLs. Do not rewrite baselinePicks. Keep the first dated ranking in git. At each PMZ acquisition announcement record first public date, ownership fraction, rank, false positives and days of lead. Include announcements outside the candidate pool as misses. No historical predictive accuracy is claimed.
+
+Review new reports in database/reports.json before indexing. The keyword pass depends on Poppler and skips unchanged URLs. Remove a cached language row when an issuer replaces a document in place. Run python tests/radar_test.py and the normal build checks. scripts/history.py embeds escaped JSON into the offline release.

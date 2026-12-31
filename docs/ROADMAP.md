@@ -1,3 +1,6 @@
+# Release 0.7
+Acquisition radar, daily headline inbox, leasing comparisons, competitive radius, former anchor milestones and PDF language comparisons. Next priorities are legal title and debt verification, land boundaries, dated leasing feeds and measured out-of-sample forecast accuracy.
+
 # Release 0.6
 Research desk with a daily event summary, regional and asset rankings, brand stress tests, scenario valuation, acquisition underwriting and peer comparisons. Next priorities include verified ownership and debt schedules, matched market prices, tenant unit areas and store-by-store rents.
 

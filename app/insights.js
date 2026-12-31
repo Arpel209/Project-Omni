@@ -88,15 +88,15 @@ const targets=[
  ['CF Polo Park','Winnipeg',1094230,1149,'May 2025','pmz-kildonan-place'],
  ['CF Market Mall','Calgary',919430,1048,'Sep 2024','pmz-sunridge-mall']
 ]
-function dealMath(index,p){
+function dealMath(index,p,area=targets[index][2]){
  const [rent,cap,debt,cost,issue,premium]=p
- const noi=targets[index][2]*rent/1e6,value=noi*100/cap,price=value*(1+premium/100)
+ const noi=area*rent/1e6,value=noi*100/cap,price=value*(1+premium/100)
  const loan=price*debt/100,units=(price-loan)/issue
  const ffo=(1.96*base.units+noi-loan*cost/100)/(base.units+units)
  return {noi,value,price,loan,units,ffo,nav:(base.net+value-loan)/(base.units+units),ltv:(2165+loan)/(base.properties+value)*100}
 }
-function dealView(){
- const d=dealMath(dealIndex,purchase)
+function dealView(area){
+ const d=dealMath(dealIndex,purchase,area)
  return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,1.96))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>1.96?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
 }
 function deals(){

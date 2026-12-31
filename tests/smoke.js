@@ -93,3 +93,15 @@ for(let i=0;i<5;i++){
  run('inspect('+i+')')
  assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
 }
+assert.ok(run('rivals.length>=100&&new Set(rivals.map(r=>r.id)).size===rivals.length'))
+assert.ok(run('rivals.every(r=>r.brands.size>0&&Number.isFinite(r.score))'))
+assert.ok(run("rivals.find(r=>r.name==='CF Market Mall').signal<0"))
+assert.ok(run("leadSet.every(r=>r.signal>0&&!r.format)"))
+assert.equal(run("rivals.find(r=>r.name==='Southcentre Mall').score"),75)
+assert.equal(run("dealMath(0,purchase,1000000).noi"),25)
+assert.ok(run('shopAssets.every(a=>leads(a).every(l=>!l.g.sites.has(a)&&l.matches.length>=2))'))
+assert.ok(run('distanceTo(assets[2],rivals.find(r=>r.name==="CF Toronto Eaton Centre"))<10'))
+for(let i=0;i<5;i++){
+ run('launch('+i+')')
+ assert.doesNotMatch(elements.view.innerHTML,/undefined|NaN|Infinity/)
+}
