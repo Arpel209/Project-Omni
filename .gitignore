@@ -1,0 +1,7 @@
+public/
+.vercel/
+.env*
+*.sqlite*
+*.db
+__pycache__/
+private/

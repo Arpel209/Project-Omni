@@ -15,3 +15,8 @@ Start on Dufferin Mall. Compare ranks ten properties, Sources opens the evidence
 
 ## Data dictionary
 Each row contains name, city, cash NOI in CAD millions, occupancy percent, GLA in thousands of ft², site coverage percent, then 2026 and 2025 pairs of CRU sales in CAD thousands and same-store productivity in CAD/ft². Null means unavailable. NOI covers the trailing year to September 30, 2026, except the St-Bruno forecast. Sales periods end August 31. See the report footnotes before comparing assets. Full property values cannot be summed as PMZ equity.
+
+## Release checks
+Read [deployment instructions](docs/DEPLOY.md) before connecting Vercel. The production domain can be public. The only deployed file is public/index.html. It contains all dashboard code and snapshot data. No secrets or notes belong in this file.
+
+Read [financial definitions](docs/DATA.md) before refreshing data. Run python build.py, node scripts/release.js and python tests/schema.py from the project root. The Node check rejects stale offline copies and runs smoke tests before producing the deployment folder. Browser checks are separate.

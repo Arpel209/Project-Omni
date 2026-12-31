@@ -8,7 +8,7 @@ const sources=[['https://www.peralta.ai/api/report-editions/14de9f11-a423-4233-8
 </script><script>const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-CA')
 const price=n=>'$'+fmt(n)
-const diff=(a,b)=>b?((a/b-1)*100).toFixed(2)+'%':'No prior year'
+const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b!==0?((a/b-1)*100).toFixed(2)+'%':'Unavailable'
 const notes={
  'Promenades St-Bruno':'Primaris estimated cash NOI using forecasts because a full year of results was unavailable.',
  'Southgate Centre':'Figures shown at 100% of the property. Primaris holds 50%.',
@@ -31,7 +31,7 @@ function valuation(){
 }
 function profile(){
  const [name,city,noi,occ,gla,coverage,sales,psf,prior,old]=malls[selected]
- const bars=[[2026,psf,sales],[2025,old,prior]].map(([y,v,s])=>v?`
+ const bars=[[2026,psf,sales],[2025,old,prior]].map(([y,v,s])=>v!=null?`
  <div class="row">${y} <strong>${price(v)}/ft²</strong></div>
  <div class="bar ${y===2025?'old':''}"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`:'<small>2025 comparison unavailable</small>').join('')
  return `<div class="row"><div><h1>${name}</h1>${city}</div>
