@@ -135,8 +135,22 @@ with sync_playwright() as p:
         navigate('Notes')
         assert page.input_value('#memo')=='check'
         page.route('**/map/',lambda route: route.fulfill(status=200,body='Operator map fixture'))
+        page.route('**/*.pdf',lambda route: route.fulfill(status=200,body='Published floor plan fixture'))
         navigate('Floor plans')
         assert page.get_by_label('Choose a mall for floor plans').locator('option').count()==27
+        if not page.url.startswith('file:'):
+            assert page.get_by_title('Published plan for Ground').count()==1
+        page.get_by_role('button',name='Expand map',exact=True).click()
+        assert 'floorExpanded' in page.locator('#floorWorkspace').get_attribute('class')
+        page.get_by_role('button',name='Side-by-side view',exact=True).click()
+        page.get_by_label('Show',exact=True).select_option('directory')
+        page.get_by_label('Find a store or suite').fill('Anna Bella')
+        page.locator('#floorResults').get_by_role('button',name='Anna Bella',exact=False).click()
+        assert 'Operator sitemap' in page.inner_text('#floor-store-name')
+        assert 'Suite, floor and area are unverified' in page.inner_text('#floor-store-name')
+        page.get_by_label('Find a store or suite').fill('')
+        page.get_by_label('Show',exact=True).select_option('all')
+        page.get_by_role('button',name='Clickable outlines',exact=True).click()
         page.get_by_role('button',name='Walmart · suite 0450',exact=True).press('Enter')
         assert '143,211 ft²' in page.inner_text('#floor-store-name')
         assert '416-537-2561' in page.inner_text('#floor-store-name')
@@ -153,10 +167,15 @@ with sync_playwright() as p:
         assert 'No matching stores' in page.inner_text('#floorResults')
         page.get_by_label('Choose a mall for floor plans').select_option('cf-market-mall-calgary-ab')
         page.get_by_role('button',name='Level 2',exact=True).click()
+        page.get_by_role('button',name='Clickable outlines',exact=True).click()
         page.get_by_role('button',name='Zara · suite W150',exact=True).press('Enter')
         assert '18,701 ft²' in page.inner_text('#floor-store-name')
         page.get_by_role('button',name='Same suite on Level 1 →').click()
         assert '11,662 ft²' in page.inner_text('#floor-store-name')
+        page.get_by_label('Find a store or suite').fill('F004A')
+        page.locator('#floorResults').get_by_role('button',name='Sephora',exact=False).click()
+        assert 'Historical plan' in page.inner_text('#floor-store-name')
+        assert '8,196 ft²' in page.inner_text('#floor-store-name')
         page.get_by_label('Choose a mall for floor plans').select_option('pmz-conestoga-mall')
         assert page.get_by_role('link',name='Open the operator map in a new tab',exact=False).get_attribute('href')=='https://conestogamall.com/map/'
         operator=page.get_by_title('Operator’s interactive mall map')

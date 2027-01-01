@@ -450,3 +450,33 @@ nav button.active:hover{color:var(--ink)}
  .investorOverview{display:block}
  .investorQuotePanel{border-left:0;border-bottom:1px solid var(--rule)}
 }
+
+.floor-workspace.floorExpanded{grid-template-columns:minmax(0,1fr)}
+.floorExpanded .operator-map iframe{height:76vh}
+.floor-map-scroll{background:var(--paper);border:1px solid var(--rule)}
+.floor-map-scroll svg{min-width:310px}
+.floor-outline{stroke:var(--ink);stroke-width:2;fill:var(--surface)}
+.floor-hall{stroke:var(--rule);stroke-width:1.5}
+.floorLegend{display:flex;gap:8px 16px;flex-wrap:wrap;list-style:none;padding:0;font-size:12px}
+.floorLegend li{display:flex;gap:5px;align-items:center}
+.floorLegend i{width:13px;height:13px;border:1px solid var(--rule);background:var(--unit-fill,var(--map-land))}
+.floor-unit polygon{fill:var(--unit-fill,var(--map-land));stroke:var(--ink);stroke-width:1;stroke-linejoin:round}
+.floor-unit text{text-anchor:middle;dominant-baseline:central}
+.floor-unit .floor-tenant-label{font:700 10px var(--body-type)}
+.floor-unit .floor-suite-label{font:8px var(--type)}
+[data-category="Anchor"]{--unit-fill:color-mix(in srgb,var(--link) 24%,var(--paper))}
+[data-category="Food"]{--unit-fill:color-mix(in srgb,var(--signal) 30%,var(--paper))}
+[data-category="Kiosk"]{--unit-fill:color-mix(in srgb,var(--up) 22%,var(--paper))}
+[data-category="Office or service"]{--unit-fill:color-mix(in srgb,var(--muted) 28%,var(--paper))}
+[data-category="Unconfirmed use"]{--unit-fill:var(--track)}
+.floor-unit[data-category="Unconfirmed use"]:not(:hover,:focus,[aria-pressed="true"]) polygon{fill:url(#floorHatch)}
+.floorCoverage{display:flex;gap:8px 12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:12px 0;font-size:12px}
+.floorCoverage b{display:inline;font-size:inherit;letter-spacing:normal;font-weight:750}
+.floorSearchTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;align-items:end}
+.floorSearchTools label{grid-row:1;margin:10px 0 0}
+.floorSearchTools #floorSearch{grid-column:1;margin:0}
+.floorSearchTools select{grid-column:2;font-size:13px;width:auto}
+.floorResultGroup h3{font-size:13px;margin:0;padding:7px;background:var(--surface);position:sticky;top:0;z-index:1;border-bottom:1px solid var(--rule)}
+.floorResultGroup h3 span{float:right;color:var(--muted);font:inherit}
+.floorResultGroup .line{padding-inline:6px}
+.floorResultGroup .line span{white-space:nowrap;font-size:12px}

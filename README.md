@@ -13,7 +13,7 @@ Use Map for geographic comparisons, NAV for property revaluation scenarios, and 
 
 Asset → Dufferin Mall and Radar → Acquisitions → CF Market Mall include planning timelines, area profiles, site maps and dated leasing plans. Asset shows regional retail growth matched to the CRU reporting window. Forecast shows Government of Canada yields and implied spreads.
 
-Open More → Floor plans to switch malls and levels, browse operator maps and inspect stores. Dufferin Mall and CF Market Mall include clickable saved outlines for selected spaces.
+Open More → Floor plans to switch malls and levels, open original floor sheets or operator maps, and inspect stores. Search the whole mall or filter by floor, clickable unit or unknown floor. Dufferin Mall and CF Market Mall include clickable saved outlines for selected spaces.
 
 ## Open the dashboard
 Open Omni.html in GitHub, download the raw file, then open that file in Chrome. It works offline except for the original PDF links. GitHub's code preview does not run HTML.

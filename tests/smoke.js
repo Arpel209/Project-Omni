@@ -28,6 +28,11 @@ assert.equal(run('assets.length'),30)
 assert.equal(run('floorMalls.length'),27)
 assert.ok(run('shopAssets.every(mall=>floorPlans[mall.id]?.operator.startsWith("https://"))'))
 assert.ok(run('floorStores().some(store=>store.suite==="0450" && store.name==="Walmart")'))
+assert.equal(run('sitemapTenantName("pmz-dufferin-mall","Dufferinmall Dufferin Mall Anna Bella")'),'Anna Bella')
+assert.equal(run('directoryStoreKey("Bath & Body Works")'),run('directoryStoreKey("Bath Body Works")'))
+assert.ok(run('floorStores().some(store=>store.origin==="Operator sitemap"&&store.name==="Anna Bella"&&!store.floor)'))
+assert.ok(run('historicalLevels("cf-market-mall-calgary-ab").some(floor=>floor.historical&&floor.units.some(unit=>unit[0]==="F004A"))'))
+
 assert.equal(run('new Set(assets.map(a=>a.id)).size'),30)
 for(const k of run('Object.keys(metrics)')){
  assert.equal(run('series['+k+'].length'),8)
