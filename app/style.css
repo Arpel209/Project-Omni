@@ -211,3 +211,17 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .firms button{width:100%;background:transparent;text-align:left;color:inherit;grid-template-columns:48% 1fr auto;border:0}
 .firms button i{height:10px;background:var(--signal)}
 .firms button:hover span{text-decoration:underline}
+
+.public-evidence { margin: 12px 0; }
+.public-evidence summary { font-weight: 650; }
+.planning-timeline { border-left: 2px solid var(--ink); list-style: none; margin: 16px 0; padding: 0 0 0 14px; }
+.planning-timeline li { padding: 5px 0 12px; }
+.planning-timeline small, .lease-plan-table small { display: block; }
+.planning-timeline p { margin: 5px 0; }
+.site-evidence-map { background: #edf0e9; margin-top: 12px; max-width: 620px; }
+.site-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.site-legend i { display: inline-block; width: .85em; height: .85em; margin-right: .35em; border: 1px solid var(--ink); }
+.lease-plan-table { overflow-x: auto; }
+.lease-plan-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lease-plan-table th, .lease-plan-table td { padding: 7px 8px; border-bottom: 1px solid #c3cbc2; text-align: left; vertical-align: top; }
+.lease-plan-table :is(th,td):last-child { text-align: right; white-space: nowrap; }

@@ -100,13 +100,15 @@ function profile(){
  <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></details></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
  ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
+ ${propertyEvidence(a.id)}
+ ${retailContext(a.city.slice(-2),{462:"Montréal",535:"Toronto",825:"Calgary"}[regionFor[a.id]],a.id==="pmz-upper-canada"?null:[sales,prior])}
  ${dossier()}
  ${selected==='pmz-dufferin-mall'?lease():''}
  ${scorecard(current())}${rosters[selected]?'<button onclick="launchProperty(selected)">Find leasing prospects →</button>':''}${mallRoster(current())}${assetIntel(current())}<p>— indicates unavailable data. <button onclick="show(3)">Inspect filings</button> <button onclick="show(4)">Research notes</button></p>`
 }
 function valuation(){return '$'+(current().noi*100/cap).toFixed(1)+'M'}
 function documents(){
- return '<h1>Source register</h1><p>Manually curated · reviewed December 30, 2026</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section><p>Titles, lien status and permit histories remain unchecked. A missing entry does not imply a clean title.</p>'
+ return '<h1>Source register</h1><p>Manually curated · reviewed December 30, 2026</p><section>'+sources.map(([url,title,sub])=>`<a class="line" target="_blank" rel="noopener" href="${url}"><div>${title}<small>${sub}</small></div>↗</a>`).join('')+'</section>'+propertySources()+'<p>Titles, lien status and permit histories require verification. A missing entry does not imply a clean title.</p>'
 }
 function lease(){
  return `<section><em>Municipal records　/　Toronto</em><h2>900 Dufferin Street · Suite 219</h2>

@@ -10,6 +10,8 @@ People links management, leasing and trustee bios to properties. Filings compare
 
 Use Map for geographic comparisons, NAV for property revaluation scenarios, and Watch for the seven monitored feeds. The Reports history inside each Asset contains dated source links where available.
 
+Asset → Dufferin Mall and Radar → Acquisitions → CF Market Mall include planning timelines, area profiles, site maps and dated leasing plans. Asset shows regional retail growth matched to the CRU reporting window. Forecast shows Government of Canada yields and implied spreads.
+
 ## Open the dashboard
 Open Omni.html in GitHub, download the raw file, then open that file in Chrome. It works offline except for the original PDF links. GitHub's code preview does not run HTML.
 

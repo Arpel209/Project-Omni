@@ -28,3 +28,7 @@ Delivered ten Q3 2026 property profiles, side-by-side historical productivity ba
 - Expand the December 2026 strategy review with dated trade-area forecasts, annual CRU disclosures and parcel-control evidence. Keep seller priority separate.
 
 - Maintain careers and disclosures after each annual circular. Confirm appointment dates from named issuer sources before expanding undated milestones.
+
+# Public property and market data
+
+Pilot Dufferin and CF Market Mall with dated planning records, published local demographics, site and parcel references and unit-level leasing plans. Add central-bank benchmarks to Forecast and period-matched provincial or metropolitan retail growth to property research. Verify both pilot pages offline, both reference terms and spread calculations, full 24-month input coverage, failed-refresh preservation and mobile layouts. The change covers the reviewed public-data snapshot, its collector, the affected property and Forecast views and release checks. Bulk 2021 Census radius values await available source files.

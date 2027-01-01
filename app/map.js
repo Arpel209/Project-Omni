@@ -32,5 +32,6 @@ function atlas(){
  <p class="legend"> <span style="color:#a44d18">● Below ${fmt(lo)}</span>　<span style="color:#4068ad">● ${fmt(lo)} to &lt;${fmt(hi)}</span>　<span style="color:#00745f">● ${fmt(hi)}+</span>　● Group　<span style="color:#66777b">○ Missing</span></p>
  <div class="row"><h2>${rows.length} locations</h2>${focus?'<button onclick="focusId=\'\';show(5)">Clear selection</button>':''}</div>
  <section>${rows.map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${a.city}</small></div><span style="color:${layerItem(a)[1]}">${layerItem(a)[0]} ›</span></button>`).join('')}</section>
+ ${on&&publicData.properties[on.id]?.map?`<section><h2>${on.name} site layout</h2>${siteMap(publicData.properties[on.id].map)}</section>`:''}
  <small>Natural Earth · southern Canada, simplified. Regional buttons enlarge clusters. Markers are not legal parcels.</small>`
 }
