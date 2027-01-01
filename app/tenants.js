@@ -74,5 +74,5 @@ function footprint(){
 }
 function mallRoster(a){
  if(!rosters[a.id])return ''
- return '<details><summary>Reviewed directory · '+rosters[a.id][1].length+' listings</summary>'+tenantLink(a)+'<div class="chips">'+rosters[a.id][1].map(name=>'<button onclick="goBrands(\''+brandKey(name)+'\')">'+cleanHTML(name)+'</button>').join('')+'</div></details>'
+ return '<details><summary>Reviewed directory · '+rosters[a.id][1].length+' listings</summary>'+tenantLink(a)+floorPlanButton(a.id)+'<div class="chips">'+rosters[a.id][1].map(name=>'<button onclick="goBrands(\''+brandKey(name)+'\')">'+cleanHTML(name)+'</button>').join('')+'</div></details>'
 }

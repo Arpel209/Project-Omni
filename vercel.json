@@ -8,7 +8,7 @@
       {"key":"X-Robots-Tag","value":"noindex, nofollow, noarchive"},
       {"key":"X-Content-Type-Options","value":"nosniff"},
       {"key":"Referrer-Policy","value":"no-referrer"},
-      {"key":"Content-Security-Policy","value":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://www.tradingview-widget.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}
+      {"key":"Content-Security-Policy","value":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://www.tradingview-widget.com https://cataraquicentre.ca https://conestogamall.com https://devonshiremall.com https://dufferinmall.ca https://galeriesdelacapitale.com https://grantparkshoppingcentre.com https://halifaxshoppingcentre.com https://highstreetfv.com https://kildonanplace.com https://lansdowneplace.com https://lespromenadesstbruno.ca https://limeridgemall.ca https://medicinehatmall.com https://newsudburycentre.ca https://orchardparkshopping.com https://oshawacentre.com https://parkplacemall.ca https://peterpondmall.com https://placedorleans.com https://placeduroyaume.com https://quintemall.com https://regentmall.ca https://southgatecentre.com https://stoneroadmall.ca https://sunridgeshopping.com https://uppercanadamall.com https://assets.cadillacfairview.com/m/ https://cwmarketing.ca/AssetServices/ https://s205.q4cdn.com/303814843/ https://www.primarisreit.com/system/; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"}
     ]
   }]
 }

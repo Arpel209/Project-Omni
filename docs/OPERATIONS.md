@@ -32,3 +32,7 @@ The optional census import accepts the extracted 2021 geographic attribute CSV a
 ## Company quote
 
 The hosted Company page embeds TradingView’s free Single Ticker for `TSX:PMZ.UN`. TradingView supplies delayed TSX data inside an isolated frame. There are no quote credentials or server calls from Omni. The dated close is bundled separately for offline use and remains available when the frame is blocked. The quote display does not supply an input to the valuation models. Keep the source and trading date together when updating the offline close.
+
+## Floor plan explorer
+
+Open More → Floor plans, an Asset, or the CF Market Mall Radar record. Hosted builds try the operator’s map inside a sandboxed frame. The operator can disallow embedding and may require its own connection. A direct map link is always available for the Primaris mall directories. The standalone build uses the packaged outlines and unit index without internet access. Floor tabs can also display a published PDF in the hosted viewer. Original plan PDFs and operator store pages can always be opened at their source. Keep approved operator hosts in the Vercel frame policy. Omni does not collect notes, search queries or signed-in details through those frames.

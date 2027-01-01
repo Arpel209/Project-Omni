@@ -1,0 +1,1095 @@
+{
+  "pmz-dufferin-mall": {
+    "operator": "https://dufferinmall.ca/map/",
+    "levels": [
+      {
+        "id": "ground",
+        "label": "Ground",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=2",
+        "date": "2023-03-02",
+        "extent": [
+          700,
+          365
+        ],
+        "base": [
+          [
+            "outline",
+            "70,48 430,39 621,64 659,187 592,322 412,327 348,270 170,269 94,196"
+          ],
+          [
+            "hall",
+            "166,75 375,73 416,112 421,196 476,244 593,256 620,236 624,268 477,270 406,219 390,130 361,107 151,106"
+          ],
+          [
+            "hall",
+            "399,197 316,199 279,223 202,217 195,188 302,190 317,169 394,166"
+          ]
+        ],
+        "units": [
+          [
+            "0450",
+            "Walmart",
+            143211,
+            "Anchor",
+            "84,117 194,110 279,118 285,174 263,194 182,193 167,213 99,194"
+          ],
+          [
+            "0611",
+            "No Frills",
+            58806,
+            "Anchor",
+            "361,272 421,251 473,277 549,284 544,320 412,328 374,309"
+          ],
+          [
+            "0405",
+            "Toys R Us",
+            25439,
+            "Anchor",
+            "247,223 319,214 357,230 348,269 251,266"
+          ],
+          [
+            "0340",
+            "Winners",
+            21522,
+            "Anchor",
+            "62,54 160,43 175,72 154,107 74,111"
+          ],
+          [
+            "0295",
+            "H&M",
+            20461,
+            "Fashion",
+            "531,92 606,72 621,125 614,160 563,170 535,146"
+          ],
+          [
+            "0366",
+            "LCBO",
+            6955,
+            "Retail",
+            "560,293 586,286 602,313 568,318"
+          ],
+          [
+            "0368",
+            "The Beer Store",
+            6402,
+            "Retail",
+            "587,286 614,277 626,306 602,313"
+          ],
+          [
+            "0010",
+            "Mark’s",
+            8541,
+            "Fashion",
+            null
+          ],
+          [
+            "0060",
+            "Gap Factory Store",
+            8917,
+            "Fashion",
+            null
+          ],
+          [
+            "0245",
+            "Carter’s / OshKosh",
+            3570,
+            "Fashion",
+            null
+          ],
+          [
+            "0560",
+            "Champs Sports",
+            5584,
+            "Fashion",
+            null
+          ],
+          [
+            "0250",
+            "Michael Hill",
+            859,
+            "Jewellery",
+            null
+          ],
+          [
+            "0375",
+            "Showcase",
+            1277,
+            "Retail",
+            null
+          ],
+          [
+            "0370",
+            "Chelsea",
+            1222,
+            "Retail",
+            null
+          ],
+          [
+            "0070",
+            "Arri Sweets",
+            292,
+            "Food court",
+            null
+          ],
+          [
+            "0072",
+            "New York Fries",
+            286,
+            "Food court",
+            null
+          ],
+          [
+            "0074",
+            "Subway",
+            503,
+            "Food court",
+            null
+          ],
+          [
+            "0076",
+            "Villa Madina",
+            511,
+            "Food court",
+            null
+          ],
+          [
+            "0078",
+            "Pizza Pizza",
+            480,
+            "Food court",
+            null
+          ],
+          [
+            "0086",
+            "Shanghai 360",
+            395,
+            "Food court",
+            null
+          ],
+          [
+            "0090",
+            "Thai Express",
+            386,
+            "Food court",
+            null
+          ],
+          [
+            "0095",
+            "The Jerk King",
+            342,
+            "Food court",
+            null
+          ],
+          [
+            "0100",
+            "Jimmy the Greek",
+            389,
+            "Food court",
+            null
+          ],
+          [
+            "0105",
+            "Manchu Wok",
+            370,
+            "Food court",
+            null
+          ],
+          [
+            "0110",
+            "KFC",
+            424,
+            "Food court",
+            null
+          ],
+          [
+            "0112",
+            "A&W",
+            406,
+            "Food court",
+            null
+          ],
+          [
+            "0116",
+            "Popeyes",
+            431,
+            "Food court",
+            null
+          ],
+          [
+            "0129",
+            "Real Fruit Bubble Tea",
+            367,
+            "Food court",
+            null
+          ],
+          [
+            "K1",
+            "Cultures",
+            200,
+            "Kiosk",
+            null
+          ],
+          [
+            "4033",
+            "Fido",
+            150,
+            "Kiosk",
+            null
+          ],
+          [
+            "4031",
+            "WirelessWave",
+            200,
+            "Kiosk",
+            null
+          ],
+          [
+            "4042",
+            "TBooth",
+            200,
+            "Kiosk",
+            null
+          ],
+          [
+            "4070",
+            "MobilinQ",
+            150,
+            "Kiosk",
+            null
+          ],
+          [
+            "4016",
+            "Mac’s Sushi",
+            200,
+            "Kiosk",
+            null
+          ]
+        ]
+      },
+      {
+        "id": "office",
+        "label": "Office",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=2",
+        "date": "2023-03-02"
+      },
+      {
+        "id": "lower",
+        "label": "Lower retail",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=2",
+        "date": "2023-03-02",
+        "extent": [
+          360,
+          218
+        ],
+        "base": [
+          [
+            "outline",
+            "27,34 328,29 336,181 35,191"
+          ],
+          [
+            "hall",
+            "105,36 151,35 147,115 186,119 183,151 110,150"
+          ]
+        ],
+        "units": [
+          [
+            "8000",
+            "Marshalls",
+            30486,
+            "Anchor",
+            "27,34 105,35 112,151 147,151 144,186 35,191"
+          ]
+        ]
+      },
+      {
+        "id": "second",
+        "label": "Second level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=3",
+        "date": "2023-03-02",
+        "extent": [
+          600,
+          330
+        ],
+        "base": [
+          [
+            "outline",
+            "45,45 463,31 536,70 552,178 503,281 336,281 290,239 126,245 56,166"
+          ]
+        ],
+        "units": [
+          [
+            "219",
+            "Dufferin Employment & Social Services",
+            27689,
+            "Office",
+            "369,239 445,206 478,247 465,277 373,278"
+          ]
+        ]
+      },
+      {
+        "id": "p1",
+        "label": "P1",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=4",
+        "date": "2023-03-02",
+        "extent": [
+          600,
+          325
+        ],
+        "base": [
+          [
+            "outline",
+            "70,56 436,44 491,75 523,165 505,239 422,298 138,297 87,238"
+          ],
+          [
+            "hall",
+            "116,113 291,101 319,116 338,220 418,254 480,206 496,225 432,277 316,252 293,149 119,153"
+          ]
+        ],
+        "units": [
+          [
+            "0180",
+            "Urban Planet",
+            13321,
+            "Retail · P1 portion",
+            "274,62 340,58 363,101 352,124 310,115 280,107"
+          ],
+          [
+            "8000",
+            "Marshalls",
+            null,
+            "Anchor space",
+            "416,70 476,77 505,151 486,189 436,192 402,142"
+          ],
+          [
+            "9000",
+            "Dollarama",
+            11977,
+            "Retail",
+            "361,74 410,72 419,149 392,181 359,154"
+          ],
+          [
+            "0450",
+            "Walmart",
+            null,
+            "Basement shown on plan",
+            null
+          ]
+        ]
+      },
+      {
+        "id": "p2",
+        "label": "P2",
+        "source": "https://www.primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=5",
+        "date": "2023-03-02",
+        "extent": [
+          600,
+          285
+        ],
+        "base": [
+          [
+            "outline",
+            "116,39 444,40 482,93 499,220 454,254 157,249 93,203 95,90"
+          ],
+          [
+            "hall",
+            "117,62 426,59 461,98 480,217 449,235 168,229 117,194 115,106"
+          ]
+        ],
+        "units": []
+      }
+    ],
+    "contacts": {
+      "hm": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-h-m/",
+        null
+      ],
+      "walmart": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-wal-mart/",
+        "416-537-2561"
+      ],
+      "nofrills": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-no-frills/",
+        null
+      ],
+      "subway": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-subway/",
+        "416-583-0000"
+      ],
+      "marshalls": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-marshalls/",
+        "416-516-7290"
+      ],
+      "winners": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-winners/",
+        "416-534-9774"
+      ],
+      "fido": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-fido/",
+        "416-534-5347"
+      ],
+      "lcbo": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-lcbo/",
+        "416-531-6074"
+      ],
+      "dollarama": [
+        "https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-dollarama/",
+        "416-538-2558"
+      ],
+      "sephora": [
+        "https://dufferinmall.ca/stores/sephora/",
+        null
+      ]
+    }
+  },
+  "pmz-conestoga-mall": {
+    "operator": "https://conestogamall.com/map/"
+  },
+  "pmz-devonshire-mall": {
+    "operator": "https://devonshiremall.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/51/original/02_-_Feb_2023_-_Devonshire_Mall_Fact_Sheet.pdf#page=2"
+      }
+    ]
+  },
+  "pmz-halifax-shopping": {
+    "operator": "https://halifaxshoppingcentre.com/map/",
+    "levels": [
+      {
+        "id": "l1",
+        "label": "Level 1 proposal",
+        "source": "https://cwmarketing.ca/AssetServices/Halifax%20Shopping%20Centre.pdf#page=1"
+      },
+      {
+        "id": "l2",
+        "label": "Level 2 proposal",
+        "source": "https://cwmarketing.ca/AssetServices/Halifax%20Shopping%20Centre.pdf#page=2"
+      },
+      {
+        "id": "l3",
+        "label": "Level 3 proposal",
+        "source": "https://cwmarketing.ca/AssetServices/Halifax%20Shopping%20Centre.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-highstreet-shopping": {
+    "operator": "https://highstreetfv.com/map/",
+    "levels": [
+      {
+        "id": "l2",
+        "label": "Second level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/50/original/02_-_Feb_2023_-_Highstreet_Fact_Sheet.pdf#page=3"
+      },
+      {
+        "id": "detail",
+        "label": "Additional leasing sheet",
+        "source": "https://www.primarisreit.com/system/fact_sheets/50/original/02_-_Feb_2023_-_Highstreet_Fact_Sheet.pdf#page=4"
+      }
+    ]
+  },
+  "pmz-kildonan-place": {
+    "operator": "https://kildonanplace.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/36/original/02_-_Feb_2023_-_Kildonan_Place_Fact_Sheet.pdf#page=2"
+      }
+    ]
+  },
+  "pmz-lansdowne-place": {
+    "operator": "https://lansdowneplace.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/47/original/02_-_Feb_2023_-_Lansdowne_Place_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "upper",
+        "label": "Upper level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/47/original/02_-_Feb_2023_-_Lansdowne_Place_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-les-galeries": {
+    "operator": "https://galeriesdelacapitale.com/map/",
+    "levels": [
+      {
+        "id": "tour",
+        "label": "Property tour plan",
+        "source": "https://s205.q4cdn.com/303814843/files/doc_presentations/2025/09/GDLC-Property-Tour-Presentation-Website.pdf#page=46"
+      }
+    ]
+  },
+  "pmz-lime-ridge": {
+    "operator": "https://limeridgemall.ca/map/",
+    "levels": [
+      {
+        "id": "l1",
+        "label": "Level 1",
+        "source": "https://assets.cadillacfairview.com/m/7e02aba1f46425a/original/CF-Lime-Ridge-Floor-Plan.pdf#page=1",
+        "date": "2023-12-04",
+        "units": [
+          [
+            "2000",
+            "Hudson’s Bay",
+            66528,
+            "Historical anchor",
+            null
+          ],
+          [
+            "0413B",
+            "Old Navy",
+            20187,
+            "Fashion",
+            null
+          ],
+          [
+            "0409",
+            "Urban Planet",
+            10949,
+            "Fashion",
+            null
+          ],
+          [
+            "0411",
+            "Eddie Bauer",
+            6245,
+            "Fashion",
+            null
+          ],
+          [
+            "0412",
+            "Bell",
+            3229,
+            "Retail",
+            null
+          ],
+          [
+            "0442",
+            "Future Tech",
+            742,
+            "Retail",
+            null
+          ]
+        ]
+      },
+      {
+        "id": "l2",
+        "label": "Level 2",
+        "source": "https://assets.cadillacfairview.com/m/7e02aba1f46425a/original/CF-Lime-Ridge-Floor-Plan.pdf#page=2",
+        "date": "2023-11-02",
+        "units": [
+          [
+            "2000",
+            "Hudson’s Bay",
+            66529,
+            "Historical anchor",
+            null
+          ],
+          [
+            "1000A",
+            "Vacant",
+            78764,
+            "Vacant on plan",
+            null
+          ],
+          [
+            "0515A",
+            "Sport Chek",
+            25404,
+            "Anchor",
+            null
+          ],
+          [
+            "0409",
+            "Urban Planet",
+            15473,
+            "Fashion",
+            null
+          ],
+          [
+            "0514A",
+            "Cinnabon",
+            1095,
+            "Food",
+            null
+          ],
+          [
+            "0221B",
+            "Michael Hill Jeweller",
+            1193,
+            "Jewellery",
+            null
+          ],
+          [
+            "0219",
+            "Sephora",
+            5247,
+            "Beauty",
+            null
+          ],
+          [
+            "0224",
+            "MAC",
+            843,
+            "Beauty",
+            null
+          ],
+          [
+            "0223C",
+            "Lids",
+            615,
+            "Fashion",
+            null
+          ],
+          [
+            "0223B",
+            "Booster Juice",
+            587,
+            "Food",
+            null
+          ],
+          [
+            "0210C",
+            "Own Your Elegance",
+            952,
+            "Fashion",
+            null
+          ],
+          [
+            "0210B",
+            "Anna Bella",
+            1479,
+            "Fashion",
+            null
+          ]
+        ]
+      }
+    ]
+  },
+  "pmz-medicine-hat": {
+    "operator": "https://medicinehatmall.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/14/original/02_-_Feb_2023_-_Medicine_Hat_Mall_Fact_Sheet.pdf#page=2"
+      }
+    ]
+  },
+  "pmz-new-sudbury": {
+    "operator": "https://newsudburycentre.ca/map/",
+    "levels": [
+      {
+        "id": "l1",
+        "label": "Level 1",
+        "source": "https://www.primarisreit.com/system/fact_sheets/49/original/02_-_Feb_2023_-_New_Sudbury_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "l2",
+        "label": "Level 2",
+        "source": "https://www.primarisreit.com/system/fact_sheets/49/original/02_-_Feb_2023_-_New_Sudbury_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-orchard-park": {
+    "operator": "https://orchardparkshopping.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/11/original/02_-_Feb_2023_-_Orchard_Park_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "site",
+        "label": "Site plan",
+        "source": "https://www.primarisreit.com/system/fact_sheets/11/original/02_-_Feb_2023_-_Orchard_Park_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-oshawa-centre": {
+    "operator": "https://oshawacentre.com/map/"
+  },
+  "pmz-park-place": {
+    "operator": "https://parkplacemall.ca/map/"
+  },
+  "pmz-peter-pond": {
+    "operator": "https://peterpondmall.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/19/original/02_-_Feb_2023_-_Peter_Pond_Mall_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "upper",
+        "label": "Upper level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/19/original/02_-_Feb_2023_-_Peter_Pond_Mall_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-place-dorleans": {
+    "operator": "https://placedorleans.com/map/",
+    "levels": [
+      {
+        "id": "lower",
+        "label": "Lower level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/12/original/02_-_Feb_2023_-_Place_D%27Orleans_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "upper",
+        "label": "Upper level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/12/original/02_-_Feb_2023_-_Place_D%27Orleans_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-place-du": {
+    "operator": "https://placeduroyaume.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level plan",
+        "source": "https://www.primarisreit.com/system/fact_sheets/1/original/02_-_Feb_2023_-_Place_du_Royaume_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "site",
+        "label": "Site plan",
+        "source": "https://www.primarisreit.com/system/fact_sheets/1/original/02_-_Feb_2023_-_Place_du_Royaume_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-promenades-st-bruno": {
+    "operator": "https://lespromenadesstbruno.ca/map/",
+    "levels": [
+      {
+        "id": "l1",
+        "label": "Level 1",
+        "source": "https://assets.cadillacfairview.com/m/5e62530dbbaa929f/original/CF-Promenades-St-Bruno-Floor-Plan.pdf#page=1"
+      },
+      {
+        "id": "l2",
+        "label": "Level 2",
+        "source": "https://assets.cadillacfairview.com/m/5e62530dbbaa929f/original/CF-Promenades-St-Bruno-Floor-Plan.pdf#page=2"
+      }
+    ]
+  },
+  "pmz-quinte-mall": {
+    "operator": "https://quintemall.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/48/original/02_-_Feb_2023_-_Quinte_Mall_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "detail",
+        "label": "Additional plan",
+        "source": "https://www.primarisreit.com/system/fact_sheets/48/original/02_-_Feb_2023_-_Quinte_Mall_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-regent-mall": {
+    "operator": "https://regentmall.ca/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/2/original/02_-_Feb_2023_-_Regent_Mall_Fact_Sheet.pdf#page=2"
+      }
+    ]
+  },
+  "pmz-southgate-shopping": {
+    "operator": "https://southgatecentre.com/map/"
+  },
+  "pmz-stone-road": {
+    "operator": "https://stoneroadmall.ca/map/",
+    "levels": [
+      {
+        "id": "ground",
+        "label": "Ground level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/10/original/02_-_Feb_2023_-_Stone_Road_Mall_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "lower",
+        "label": "Lower level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/10/original/02_-_Feb_2023_-_Stone_Road_Mall_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "upper",
+        "label": "Upper level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/10/original/02_-_Feb_2023_-_Stone_Road_Mall_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "site",
+        "label": "Site plan",
+        "source": "https://www.primarisreit.com/system/fact_sheets/10/original/02_-_Feb_2023_-_Stone_Road_Mall_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-sunridge-mall": {
+    "operator": "https://sunridgeshopping.com/map/"
+  },
+  "pmz-upper-canada": {
+    "operator": "https://uppercanadamall.com/map/"
+  },
+  "pmz-cataraqui": {
+    "operator": "https://cataraquicentre.ca/map/",
+    "levels": [
+      {
+        "id": "lower",
+        "label": "Lower level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/5/original/02_-_Feb_2023_-_Cataraqui_Centre_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "upper",
+        "label": "Upper level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/5/original/02_-_Feb_2023_-_Cataraqui_Centre_Fact_Sheet.pdf#page=3"
+      }
+    ]
+  },
+  "pmz-grant": {
+    "operator": "https://grantparkshoppingcentre.com/map/",
+    "levels": [
+      {
+        "id": "main",
+        "label": "Main level",
+        "source": "https://www.primarisreit.com/system/fact_sheets/17/original/02_-_Feb_2023_-_Grant_Park_Fact_Sheet.pdf#page=2"
+      },
+      {
+        "id": "mezz",
+        "label": "Mezzanine",
+        "source": "https://www.primarisreit.com/system/fact_sheets/17/original/02_-_Feb_2023_-_Grant_Park_Fact_Sheet.pdf#page=2"
+      }
+    ]
+  },
+  "cf-market-mall-calgary-ab": {
+    "levels": [
+      {
+        "id": "l1",
+        "label": "Level 1",
+        "source": "https://assets.cadillacfairview.com/m/783b2cb818337f50/original/MKTOP00_LEASINGPLAN.pdf#page=1",
+        "date": "2026-12-18",
+        "extent": [
+          725,
+          345
+        ],
+        "base": [
+          [
+            "outline",
+            "65,225 100,189 144,175 174,78 245,58 302,88 337,45 443,67 481,103 640,129 686,178 672,224 627,254 568,225 520,271 475,237 438,285 373,248 322,291 261,250 200,309 144,278 92,282"
+          ],
+          [
+            "hall",
+            "115,235 180,212 226,155 280,161 338,181 392,159 434,175 483,199 532,179 584,197 659,179 663,206 585,222 532,201 480,226 428,196 380,187 341,208 275,190 230,187 185,243 122,259"
+          ]
+        ],
+        "units": [
+          [
+            "Y002A",
+            "Unknown on plan",
+            101000,
+            "Anchor space",
+            "335,45 437,65 457,98 432,130 353,113 326,85"
+          ],
+          [
+            "C001",
+            "Safeway",
+            49325,
+            "Anchor",
+            "96,190 144,177 168,202 142,230 111,240 82,219"
+          ],
+          [
+            "D001A",
+            "Decathlon",
+            30684,
+            "Retail",
+            "205,77 248,58 291,84 277,118 233,114 196,104"
+          ],
+          [
+            "R022A",
+            "Sport Chek",
+            46899,
+            "Anchor",
+            "347,191 389,178 432,195 428,236 402,252 369,242 342,226"
+          ],
+          [
+            "R028A",
+            "Apple",
+            8808,
+            "Retail",
+            null
+          ],
+          [
+            "W150",
+            "Zara",
+            11662,
+            "Fashion",
+            "285,124 320,120 351,136 342,174 307,169 280,153"
+          ],
+          [
+            "W170",
+            "Marshalls",
+            1633,
+            "Entry level area",
+            null
+          ],
+          [
+            "W160",
+            "Sporting Life",
+            39622,
+            "Anchor",
+            "250,197 279,192 315,204 320,246 288,266 255,241"
+          ],
+          [
+            "Z025A",
+            "Fido",
+            203,
+            "Kiosk",
+            null
+          ],
+          [
+            "Z015",
+            "WirelessWave",
+            183,
+            "Kiosk",
+            null
+          ],
+          [
+            "Z020A",
+            "Virgin Plus",
+            150,
+            "Kiosk",
+            null
+          ],
+          [
+            "Z006B",
+            "Market Mall Lottery Centre",
+            35,
+            "Kiosk",
+            null
+          ],
+          [
+            "G004",
+            "Kurves Brow Bar",
+            373,
+            "Service",
+            null
+          ],
+          [
+            "Z033",
+            "WOW! mobile boutique",
+            150,
+            "Kiosk",
+            null
+          ],
+          [
+            "D004A",
+            "Best Buy Express",
+            2118,
+            "Retail",
+            null
+          ],
+          [
+            "D002",
+            "Tim Hortons",
+            1508,
+            "Food",
+            null
+          ],
+          [
+            "R036",
+            "Zwilling J. A. Henckels",
+            1387,
+            "Retail",
+            null
+          ],
+          [
+            "R034",
+            "Zavier Jewellers",
+            791,
+            "Retail",
+            null
+          ],
+          [
+            "R033",
+            "Bell",
+            1153,
+            "Retail",
+            null
+          ],
+          [
+            "R026A",
+            "Arc’teryx",
+            4200,
+            "Fashion",
+            null
+          ],
+          [
+            "R024",
+            "SoftMoc",
+            5113,
+            "Fashion",
+            null
+          ],
+          [
+            "D015",
+            "Vacant",
+            9973,
+            "Vacant on plan",
+            null
+          ]
+        ]
+      },
+      {
+        "id": "l2",
+        "label": "Level 2",
+        "source": "https://assets.cadillacfairview.com/m/783b2cb818337f50/original/MKTOP00_LEASINGPLAN.pdf#page=2",
+        "date": "2025-07-29",
+        "extent": [
+          725,
+          345
+        ],
+        "base": [
+          [
+            "outline",
+            "65,225 100,189 144,175 174,78 245,58 302,88 337,45 443,67 481,103 640,129 686,178 672,224 627,254 568,225 520,271 475,237 438,285 373,248 322,291 261,250 200,309 144,278 92,282"
+          ]
+        ],
+        "units": [
+          [
+            "Y002A",
+            "Unknown on plan",
+            99000,
+            "Anchor space",
+            "335,45 437,65 457,98 432,130 353,113 326,85"
+          ],
+          [
+            "W170",
+            "Marshalls",
+            31518,
+            "Anchor",
+            "242,92 282,104 283,137 247,149 225,125"
+          ],
+          [
+            "W150",
+            "Zara",
+            18701,
+            "Fashion",
+            "285,124 320,120 351,136 342,174 307,169 280,153"
+          ],
+          [
+            "R022A",
+            "Sport Chek",
+            11804,
+            "Retail",
+            "366,213 404,205 426,222 421,246 386,248 368,238"
+          ]
+        ]
+      }
+    ]
+  }
+}

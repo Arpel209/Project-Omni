@@ -17,9 +17,9 @@ const notes={
 let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
-const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar','News']
+const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar','News','Floor plans']
 const mainTabs=[0,15,14,13]
-const navGroups=[['Properties',[1,2,12,5]],['Research',[7,9,8,3]],['Analysis',[6,10,4,11]]]
+const navGroups=[['Properties',[1,2,16,12,5]],['Research',[7,9,8,3]],['Analysis',[6,10,4,11]]]
 function renderNavigation(tab){
  const item=i=>`<button ${i===tab?'class="active" aria-current="page"':''} onclick="show(${i})">${navNames[i]}</button>`
  const secondary=!mainTabs.includes(tab)
@@ -42,7 +42,7 @@ for(const type of ['pointerdown','focusin'])document.addEventListener?.(type,e=>
 function show(tab=0){
  const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
  renderNavigation(tab)
- $('view').innerHTML=(tab===0||tab===15?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage][tab]()
+ $('view').innerHTML=(tab===0||tab===15?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
@@ -102,6 +102,7 @@ function profile(){
  <small>Cash NOI ÷ cap rate. Excludes separate land, debt and ownership adjustments.</small></details></section>`:'<section><h2>Valuation coverage</h2>Property NOI is unavailable in the selected tables. No estimate has been substituted.</section>'}</div>
  ${psf?`<section><h2>Same-store productivity</h2>${[[2026,psf],[2025,old]].filter(r=>r[1]!=null).map(([y,v])=>line(y,price(v)+'/ft²')+`<div class="bar"><div style="width:${100*v/Math.max(psf,old)}%"></div></div>`).join('')}
  <small>${old?diff(psf,old)+' YoY':'No prior comparison'} · twelve months to August 31 · CRU means commercial retail unit</small></section>`:''}
+ ${floorPlanButton(a.id)}
  ${propertyEvidence(a.id)}
  ${retailContext(a.city.slice(-2),{462:"Montréal",535:"Toronto",825:"Calgary"}[regionFor[a.id]],a.id==="pmz-upper-canada"?null:[sales,prior])}
  ${dossier()}

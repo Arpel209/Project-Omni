@@ -382,3 +382,37 @@ nav button.active:hover{color:var(--ink)}
 .lease-plan-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .lease-plan-table th, .lease-plan-table td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .lease-plan-table :is(th,td):last-child { text-align: right; white-space: nowrap; }
+
+.floor-heading { align-items: end; gap: 12px; }
+.floor-heading label { display: grid; gap: 5px; max-width: 100%; }
+.floor-workspace { display: grid; grid-template-columns: minmax(0,2fr) minmax(240px,1fr); gap: 20px; }
+.floor-canvas,.floor-inspector { min-width: 0; }
+.floor-levels [aria-pressed="true"],.floor-store-list [aria-pressed="true"] { background: var(--signal); color: var(--panel); }
+.floor-levels { gap: 6px; }
+.floor-levels button,.floor-map-tools button { font-size: 13px; min-height: 42px; padding: 6px 10px; }
+.floor-source,.floor-caption { font-size: 13px; }
+.floor-map-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.floor-map-tools output { min-width: 4ch; text-align: center; font-variant-numeric: tabular-nums; }
+.floor-map-scroll { overflow: auto; max-height: 66vh; background: var(--surface); border: 1px solid var(--rule); }
+.floor-map-scroll svg { display: block; max-width: none; }
+.floor-outline { fill: var(--track); stroke: var(--muted); }
+.floor-hall { fill: var(--paper); stroke: var(--rule); }
+.floor-unit { cursor: pointer; }
+.floor-unit polygon { fill: var(--map-land); stroke: var(--ink); stroke-width: 1.2; }
+.floor-unit:is(:hover,:focus,[aria-pressed="true"]) polygon { fill: var(--signal); stroke: var(--focus); stroke-width: 3; }
+.floor-unit text { fill: var(--ink); font: 10px var(--type); pointer-events: none; }
+.floor-unit:is(:hover,:focus,[aria-pressed="true"]) text { fill: var(--panel); }
+.floor-inspector label { display: block; font-size: 13px; margin-top: 14px; font-weight: bold; }
+.floor-inspector #floorSearch { width: 100%; margin-top: 5px; }
+.floor-store-detail { padding: 12px; background: var(--surface); border: 1px solid var(--rule); overflow-wrap: anywhere; }
+.floor-store-detail h3,.floor-store-detail p:last-child { margin-top: 0; }
+.floor-store-list { max-height: 50vh; overflow: auto; }
+.floor-store-list button { text-align: left; min-height: 44px; }
+.floor-store-list button small { display: block; }
+.floor-store-list [aria-pressed="true"] small { color: inherit; }
+.operator-map iframe { width: 100%; min-height: 520px; max-height: 78vh; border: 1px solid var(--rule); }
+@media(max-width:760px){
+ .floor-heading { display: grid; }
+ .floor-workspace { grid-template-columns: minmax(0,1fr); gap: 12px; }
+ .operator-map iframe { min-height: 440px; }
+}

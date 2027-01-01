@@ -118,6 +118,37 @@ with sync_playwright() as p:
         page.reload()
         navigate('Notes')
         assert page.input_value('#memo')=='check'
+        page.route('**/map/',lambda route: route.fulfill(status=200,body='Operator map fixture'))
+        navigate('Floor plans')
+        assert page.get_by_label('Choose a mall for floor plans').locator('option').count()==27
+        page.get_by_role('button',name='Walmart · suite 0450',exact=True).press('Enter')
+        assert '143,211 ft²' in page.inner_text('#floor-store-name')
+        assert '416-537-2561' in page.inner_text('#floor-store-name')
+        assert page.get_by_role('button',name='Walmart · suite 0450',exact=True).get_attribute('aria-pressed')=='true'
+        page.get_by_role('button',name='Zoom in').click()
+        assert page.locator('#nativeFloor').get_attribute('width')=='150%'
+        page.get_by_role('button',name='P1',exact=True).click()
+        assert page.locator('#nativeFloor').get_attribute('width')=='100%'
+        page.get_by_label('Find a store or suite').fill('0074')
+        page.locator('#floorResults').get_by_role('button',name='Subway',exact=False).click()
+        assert '503 ft²' in page.inner_text('#floor-store-name')
+        assert page.get_by_role('button',name='Ground',exact=True).get_attribute('aria-pressed')=='true'
+        page.get_by_label('Find a store or suite').fill('unmatchable-store-123')
+        assert 'No matching stores' in page.inner_text('#floorResults')
+        page.get_by_label('Choose a mall for floor plans').select_option('cf-market-mall-calgary-ab')
+        page.get_by_role('button',name='Level 2',exact=True).click()
+        page.get_by_role('button',name='Zara · suite W150',exact=True).press('Enter')
+        assert '18,701 ft²' in page.inner_text('#floor-store-name')
+        page.get_by_role('button',name='Same suite on Level 1 →').click()
+        assert '11,662 ft²' in page.inner_text('#floor-store-name')
+        page.get_by_label('Choose a mall for floor plans').select_option('pmz-conestoga-mall')
+        assert page.get_by_role('link',name='Open the operator map in a new tab',exact=False).get_attribute('href')=='https://conestogamall.com/map/'
+        operator=page.get_by_title('Operator’s interactive mall map')
+        assert operator.count()==(0 if page.url.startswith('file:') else 1)
+        page.get_by_label('Find a store or suite').fill('apple')
+        page.locator('#floorResults').get_by_role('button',name='Apple',exact=False).click()
+        assert 'area are unverified' in page.inner_text('#floor-store-name')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for tab in ['Company','Radar','Insights','NAV','Map','Watch','Tenants','People','Filings','Forecast','Health','Sources','Portfolio','Asset','Notes']:
             navigate(tab)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab

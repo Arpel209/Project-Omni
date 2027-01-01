@@ -74,7 +74,8 @@
           "date": "March 2, 2023",
           "source": "https://primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=2",
           "rows": [
-            ["0295", "Walmart", "Ground plan · anchor", null],
+            ["0450", "Walmart", "Ground plan · anchor", 143211],
+            ["0295", "H&M", "Ground plan", 20461],
             ["0340", "Winners", "Ground plan · anchor", null],
             ["0405", "Toys R Us", "Ground plan · historical anchor", null],
             ["0611", "No Frills", "Ground plan · anchor", null],

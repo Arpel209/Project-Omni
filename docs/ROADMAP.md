@@ -32,3 +32,7 @@ Delivered ten Q3 2026 property profiles, side-by-side historical productivity ba
 # Public property and market data
 
 Pilot Dufferin and CF Market Mall with dated planning records, published local demographics, site and parcel references and unit-level leasing plans. Add central-bank benchmarks to Forecast and period-matched provincial or metropolitan retail growth to property research. Verify both pilot pages offline, both reference terms and spread calculations, full 24-month input coverage, failed-refresh preservation and mobile layouts. The change covers the reviewed public-data snapshot, its collector, the affected property and Forecast views and release checks. Bulk 2021 Census radius values await available source files.
+
+# Mall floor plan explorer
+
+Provide a mall picker for the 26 directory-tracked mall properties and CF Market Mall, floor controls for dated plan sheets, accessible zoom and store selection for traced geometry, and a store inspector with unit evidence and directory links. Verify published floor labels and suite values, mobile and desktop selection, and offline directory and plan behavior. Dufferin and CF Market Mall have selected in-app outlines. Expand them and other mall geometries only where source drawings can support premise-level accuracy.
