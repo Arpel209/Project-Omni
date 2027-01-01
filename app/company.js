@@ -90,6 +90,7 @@ function company(){
  ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
  <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
  ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
+ ${peers()}
  ${footprint()}
  <details><summary>Company facts and guidance · Q3 2026</summary>
  ${line('Investment property','$5.24B')+line('NAV per unit','$21.52')+line('Unencumbered assets','$4.9B')+line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}

@@ -95,25 +95,71 @@ function dealMath(index,p,area=targets[index][2]){
  const ffo=(1.96*base.units+noi-loan*cost/100)/(base.units+units)
  return {noi,value,price,loan,units,ffo,nav:(base.net+value-loan)/(base.units+units),ltv:(2165+loan)/(base.properties+value)*100}
 }
-function dealView(area){
- const d=dealMath(dealIndex,purchase,area)
+function dealView(area,terms=purchase){
+ const d=dealMath(dealIndex,terms,area)
  return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,1.96))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>1.96?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
 }
 function deals(){
  const [name,city,area,sales,date,id]=targets[dealIndex],a=assets.find(a=>a.id===id)
  return '<h2>Acquisition screen</h2><button class="jump" onclick="launch(0)">Compare Primaris acquisition criteria →</button><div class="chips">'+targets.map(([n],i)=>'<button class="'+(i===dealIndex?'chosen':'')+'" onclick="dealIndex='+i+';inspect(3)">'+n+'</button>').join('')+'</div><p>'+city+' · '+fmt(area)+' ft² · '+price(sales)+' sales / ft² · '+sourceLink(researchLinks[4+dealIndex],'Cadillac Fairview · '+date)+'</p><p>Market overlap with '+assetButton(a)+' · '+price(a.sales[1])+' / ft² in Aug 2026. Different measurement dates and definitions. Historical examples only. Current ownership, encumbrances and willingness to sell are unverified.</p><div class="grid"><section><details class="editModel"><summary>Adjust deal assumptions</summary>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1]],'dealView')+'</details></section><section id="dealView">'+dealView()+'</section></div><details><summary>Deal mechanics and limits</summary><p>Buy 100%. Area × assumed NOI per foot ÷ cap rate gives value. Bid premium affects financing. Issue units for remaining consideration. Add NOI less interest to 2027 midpoint FFO on 150.285M units. NAV adds fair value less new debt to September net assets. Leverage is gross principal over investment property, separate from covenant ratios. Excludes transaction costs, development, taxes and synergies.</p>'+sourceLink(sources[0][0],'PMZ base figures')+'</details>'
 }
+// One reporting quarter. Each peer observation carries its own definition.
 const peerRows=[
- ['Primaris',series[3437][7],delta(series[3450][7],series[3450][3]),'Committed · diluted FFO',sources[0][0]],
- ['RioCan',98.9,5.1,'Retail committed · core FFO',researchLinks[0]],
- ['First Capital',96.9,9.2,'Total portfolio · operating FFO',researchLinks[1]],
- ['Choice Properties',97.8,2.2,'Total portfolio · diluted FFO',researchLinks[2]],
- ['SmartCentres',98.2,delta(.54,.59),'In-place and committed · FFO from rounded units',researchLinks[3]]
+ ['Primaris',series[3437][7],delta(series[3450][7],series[3450][3]),'Committed · total portfolio','Diluted FFO',sources[0][0]],
+ ['RioCan',98.9,5.1,'Committed · retail only','Core FFO',researchLinks[0]],
+ ['First Capital',96.9,9.2,'Total portfolio','Operating FFO',researchLinks[1]],
+ ['Choice Properties',97.8,2.2,'Total portfolio','Diluted FFO',researchLinks[2]],
+ ['SmartCentres',98.2,delta(.54,.59),'In-place and committed · total portfolio','FFO growth from rounded per-unit figures',researchLinks[3]]
 ]
-let peerMetric=1
+const usMallPeers=[
+ ['Simon Property Group','https://investors.simon.com/financials/quarterly-results'],
+ ['Macerich','https://investing.macerich.com/financial-information/quarterly-results']
+]
+function peerSnapshot(){
+ const [pmz,...others]=peerRows
+ const lo=Math.min(...others.map(row=>row[1])),hi=Math.max(...others.map(row=>row[1]))
+ const comparison=pmz[1]<lo?'below all four':pmz[1]>hi?'above all four':'within the range of the four'
+ const rio=peerRows[1],choice=peerRows[3]
+ const growthGap=pp(pmz[2]-choice[2])
+ return `<p>Primaris reported ${pmz[1]}% committed occupancy, ${comparison} Canadian reference figures.
+ RioCan’s retail-only committed occupancy gives a retail comparison (${pp(pmz[1]-rio[1])} for PMZ).
+ Grocery-anchored, mixed and enclosed-mall portfolios have different vacancy profiles.</p>
+ <p>Primaris grew diluted FFO per unit ${pct(pmz[2])} year over year. The growth gap to Choice’s reported diluted FFO per unit was ${growthGap}. Check FFO adjustments, financing and new units before attributing the gap to property operations.</p>
+ <div class="comparisonScroll" role="region" aria-label="Canadian REIT metrics" tabindex="0"><table class="comparisonTable">
+ <thead><tr><th scope="col">REIT and source</th><th scope="col">Occupancy</th><th scope="col">FFO per unit growth</th></tr></thead>
+ <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div>`
+}
+function pmzPeerTrend(){
+ const keys=[3437,3450,3455,3451]
+ const comparablePeriods=['2024Q3','2025Q3','2026Q3']
+ const observed=(key,quarter)=>{
+  const i=quarters.indexOf(quarter)
+  return i<0?'—':display(key,early[key].concat(series[key])[i])
+ }
+ return `<h3>Primaris · three September quarters</h3><div class="comparisonScroll" role="region" aria-label="Primaris historical metrics" tabindex="0">
+ <table class="comparisonTable"><thead><tr><th scope="col">Metric</th>${comparablePeriods.map(q=>'<th scope="col">'+q.slice(0,4)+'</th>').join('')}</tr></thead>
+ <tbody>${keys.map(key=>`<tr><th scope="row">${metrics[key][0]}</th>${comparablePeriods.map(q=>'<td>'+observed(key,q)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+ <p>Figures are as reported. Portfolio purchases, sales and new units can affect the trend. ${sourceLink(sources[0][0],'Primaris MD&A · operating and financing history')}</p>`
+}
 function peers(){
- const k=peerMetric,sorted=peerRows.slice().sort((a,b)=>b[k]-a[k]),others=sorted.filter(r=>r!==peerRows[0]),mid=(others[1][k]+others[2][k])/2
- return '<h2>Q3 2026 peer comparison</h2><div class="chips">'+['Occupancy','FFO / unit growth'].map((s,i)=>'<button class="'+(k===i+1?'chosen':'')+'" onclick="peerMetric='+(i+1)+';inspect(4)">'+s+'</button>').join('')+'</div><b>'+pp(peerRows[0][k]-mid)+'</b><p>Primaris versus the four-peer median of '+mid.toFixed(1)+'%. '+(k===1?'Retail-only and mixed portfolios have different vacancy profiles.':'Year over year. Core, operating and reported FFO have different adjustments.')+'</p>'+sorted.map(r=>line(sourceLink(r[4],r[0])+'<small>'+r[3]+'</small><i class="intelBar" style="width:'+Math.abs(r[k])*(k===1?1:10)+'%;background:'+(r===peerRows[0]?'#ff532b':'#202833')+'"></i>',k===1?r[k]+'%':pct(r[k]))).join('')+'<small>Bars show magnitude. Use signed values for direction. Peer figures are reviewed snapshots. No inference about relative valuation without aligned prices and earnings.</small>'
+ const pmzSource=sourceLink(sources[0][0],'Primaris Q3 MD&A')
+ const priceToFfo=series[3460][7]/((1.83+1.88)/2)
+ return `<section id="peerScorecard"><h2>Primaris vs. other REITs</h2><small>Canadian retail references · Q3 2026</small>
+ ${peerSnapshot()}
+ <details><summary>Three-year trends and financing capacity</summary>${pmzPeerTrend()}
+ <h3>Underwriting reference · September 2026</h3>
+ ${line('PMZ liquidity / next calendar year maturities','$873.2M / $346.8M')}
+ ${line('PMZ renewal rent spread','+12.7%')}
+ ${line('PMZ same-property cash NOI growth','+3.1%')}
+ <p>Liquidity includes available borrowing capacity and can change. Compare peer liquidity, debt schedules, renewal spreads, sales per ft² and same-property NOI only after checking periods, portfolio scope and covenant definitions. No aligned peer series is in this review. ${pmzSource}</p></details>
+ <details><summary>Valuation and distribution coverage</summary>
+ ${line('PMZ price / FY2026 FFO guidance midpoint',priceToFfo.toFixed(1)+'×')}
+ ${line('September 30, 2026 close',dollars(series[3460][7])+' CAD')}
+ ${line('PMZ reported Q3 FFO payout',display(3451,series[3451][7]))}
+ <p>Quarter-end price uses full-year 2026 guidance of $1.83–$1.88. The payout ratio is quarterly. Peer multiples require aligned closing prices and guidance on the same date. Enterprise value and comparable cash NOI are needed before comparing implied cap rates. ${pmzSource}</p></details>
+ <details><summary>U.S. mall operating benchmarks</summary>
+ <p>Use these issuers for enclosed-mall operating comparisons. Match sales reporting cutoffs, tenant size exclusions and occupancy scope. Keep U.S. dollars and reporting definitions separate from Canadian valuation comparisons.</p>
+ ${usMallPeers.map(([name,url])=>line(sourceLink(url,name),'Aligned figures pending review')).join('')}</details></section>`
 }
 function valuationContext(){
  const seriesNAV=early[3459].concat(series[3459]),history=early[3460].concat(series[3460]).map((v,i)=>delta(v,seriesNAV[i]))

@@ -47,3 +47,77 @@ function strategyProfile(r){
  '<p>'+links.map((n,i)=>sourceLink(dealSources[n],['Property','Supporting evidence','Transit'][i])).join(' · ')+'</p><small>'+sourceLink(mandateURL,'Mandate')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801','Regional population')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046702','Jobs · 3 months to Nov 2026')+'</small>'+
  '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+peers.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
 }
+
+// Append reviewed entries with their source and review date. Preserve earlier observations.
+const acquisitionReviews={
+ 'southcentre-mall-calgary-ab':{
+  scope:'Test a full mall purchase. Check the legal owner and confirm which retail parcels, parking rights and Walmart obligations would transfer.',
+  economics:'Request trailing NOI, occupancy, tenant sales concentration, landlord work and pre-opening cash costs. Underwrite the 2028 anchor separately until rent commencement and capital commitments are known.',
+  buyers:[
+   ['KingSett Capital','Its reported half-interest purchase at CF Market Mall provides a Calgary enclosed-mall precedent. Check investment mandate and appetite for a controlling interest.',refs.e3],
+   ['Westcliff','Its Kingsway purchase provides an Alberta enclosed-mall precedent. Verify transaction capacity and any interest in Calgary.',refs.b2]
+  ],
+  reviews:[['2026-12-31','Baseline','Walmart announced a 2028 opening. Verify lease economics and landlord commitments before adding income to the model. The review has no verified sale mandate.',refs.d1]],
+  up:'A property-specific sale mandate and a funded anchor plan with verified stabilized NOI.',
+  down:'Landlord costs or weak rent economics erode the post-opening yield, or the sale perimeter excludes key operating rights.'
+ },
+ 'hillcrest-mall-richmond-hill-on':{
+  scope:'Test both owners selling together and a single-owner stake sale. Verify exact interests, consent rights, any right of first refusal, management fees and capital-call terms.',
+  economics:'Verify CRU sales definitions, occupancy, anchor lease expiries and NOI at share. Compare shopper origins and tenant overlap with Upper Canada before assuming a broader footprint.',
+  buyers:[
+   ['Montez','The existing co-owner is a candidate for consolidation. Verify its stake and rights. Ownership alone does not establish willingness to buy.',refs.c1],
+   ['KingSett Capital','The Cadillac Fairview half-interest deals provide a precedent for buying institutional stakes in Canadian malls. Confirm compatibility with governing rights at Hillcrest.',refs.e3]
+  ],
+  reviews:[['2026-12-31','Baseline','Public owner context names Oxford and Montez. The review has no verified transfer rights, seller mandate or stake for sale.',refs.c1]],
+  up:'A defined stake with governance and operating rights that justify the purchase price.',
+  down:'A partner purchase right or capital-call exposure leaves PMZ paying for cash flow with limited influence or exit options.'
+ },
+ 'cf-polo-park-winnipeg-mb':{
+  scope:'Price the existing retail interest separately from the nearby redevelopment land. Verify legal parcel boundaries, easements and who controls future work.',
+  economics:'Reconcile the September 2025 productivity disclosure to the reporting tenant set. Obtain trailing annual CRU sales and NOI, occupancy, anchor expiries and standalone capital needs.',
+  buyers:[
+   ['KingSett Capital','Its other CF partnership transactions show a precedent for a non-controlling stake. Confirm whether CF would offer similar rights in Winnipeg.',refs.e3],
+   ['Leyad','The reported St. Vital acquisition is evidence of local operating exposure. Test purchase capacity and competitive overlap for a second major mall.',refs.c4]
+  ],
+  reviews:[['2026-12-31','Baseline','Reporting on a nearby 16-acre land offering warrants checking the mall perimeter and access rights. The review has no verified sale mandate for the mall.',dealSources[6]]],
+  up:'A defined mall perimeter with operating control, verified annual sales above the PMZ hurdle and a workable standalone capital plan.',
+  down:'Land or access rights are tied to another transaction, or a passive stake offers little control over material capital work.'
+ },
+ 'scarborough-town-centre-scarborough-on':{
+  scope:'Test a co-investment or partial stake. Confirm seller identity, management rights and separation of the retail interest from surrounding expansion rights.',
+  economics:'The leasing evidence gives annual CRU sales of $322M with the period unconfirmed. Verify the reporting period, leased occupancy, anchor exposure and retail-only NOI before estimating value.',
+  buyers:[
+   ['KingSett Capital','Prior half-interest deals with Cadillac Fairview establish a Canadian mall stake precedent. Verify availability of a comparable structure.',refs.e3],
+   ['Existing co-owner','Check whether a co-owner can consolidate ownership and whether transfer rights constrain outside buyers.',refs.e4]
+  ],
+  reviews:[['2026-12-31','Baseline','Reported Oxford and AIMCo ownership provides two parties to research. The retail perimeter and willingness to sell remain open.',refs.e4]],
+  up:'A clearly defined retail interest with rights to operate or jointly govern the mall.',
+  down:'An oversized equity requirement or material transit and development obligations outside the underwriting.'
+ },
+ 'bayshore-shopping-centre-ottawa-on':{
+  scope:'Check the current legal owner, stake available, parking structure obligations and transit easements. Verify whether redevelopment rights would transfer.',
+  economics:'Prior stake pricing offers a historical transaction reference. Obtain current NOI, occupancy, anchor lease exposure and annual CRU sales before using it as a valuation anchor.',
+  buyers:[
+   ['Westcliff','The Kingsway transaction establishes an enclosed-mall precedent. Confirm whether it would consider the Ottawa market and this ticket size.',refs.b2]
+  ],
+  reviews:[['2026-12-31','Baseline','An earlier stake transaction provides pricing context. The review has no confirmed new mandate or current appraisal.',refs.c2]],
+  up:'A new seller mandate supported by current mall-level income and a funded capital plan.',
+  down:'Current income or structural capital needs imply a materially lower value than the historical transaction context.'
+ }
+}
+function diligenceBrief(r){
+ const review=acquisitionReviews[r.id]
+ if(!review)return ''
+ const refsForOwner=r.record?.[4]||[]
+ return `<div class="diligenceBrief"><h3>Due diligence brief</h3>
+ ${line('Reported ownership context',cleanHTML(r.record[0]))}
+ <p>${refsForOwner.map((id,index)=>sourceLink(refs[id],index?'Supporting source '+index:'Ownership context')).join(' · ')}</p>
+ <h4>Deal structure</h4><p>${review.scope}</p>
+ <h4>Income, tenants and capital</h4><p>${review.economics}</p>
+ <details><summary>Who else could buy?</summary><p>These are buyer hypotheses based on ownership or past transactions. Bid interest is unverified.</p>
+ ${review.buyers.map(([name,reason,url])=>`<p><strong>${name}</strong> · ${reason} ${sourceLink(url,'Evidence')}</p>`).join('')}
+ <button type="button" onclick="inspect(4)">Compare PMZ with listed REITs →</button></details>
+ <details><summary>Thesis tracker · ${review.reviews.at(-1)[0]}</summary>
+ <p><strong>Move up</strong> · ${review.up}</p><p><strong>Move down</strong> · ${review.down}</p>
+ ${review.reviews.slice().reverse().map(([date,status,observation,url])=>`<p><small>${date} · ${status}</small><br>${observation} ${sourceLink(url,'Source')}</p>`).join('')}</details></div>`
+}

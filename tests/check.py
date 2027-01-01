@@ -49,6 +49,8 @@ with sync_playwright() as p:
             navigate(tab)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),tab
             if tab in ('Map','NAV','Company','Watch'):page.screenshot(path=f'/tmp/{tab}{width}.png')
+            if tab=='Company':
+                assert page.locator('#peerScorecard').count()==1
             if tab=='Tenants':
                 page.fill('[aria-label="Search brands"]','sephora')
                 page.locator('.brand summary').first.click()
@@ -116,8 +118,13 @@ with sync_playwright() as p:
                 page.locator('input').last.fill('10')
                 assert before!=page.inner_text('#dealView')
             if tab==4:
-                page.get_by_text('FFO / unit growth',exact=True).click()
-                assert 'SmartCentres' in page.inner_text('#view')
+                scorecard=page.locator('#peerScorecard')
+                assert 'SmartCentres' in scorecard.inner_text()
+                scorecard.get_by_text('Three-year trends and financing capacity',exact=True).click()
+                assert '2024' in scorecard.inner_text()
+                scorecard.get_by_text('U.S. mall operating benchmarks',exact=True).click()
+                assert 'Aligned figures pending review' in scorecard.inner_text()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for index in range(5):
             page.evaluate(f'launch({index})')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),index
@@ -132,6 +139,14 @@ with sync_playwright() as p:
                 page.locator('#dossier input').last.fill('15')
                 assert page.inner_text('#underwriting')!=initial
                 page.locator('#dossier input').last.fill('0')
+                assert 'Check the scenario inputs' in page.inner_text('#underwriting')
+                page.locator('#dossier input').last.fill('50')
+                assert 'Check the scenario inputs' not in page.inner_text('#underwriting')
+                page.get_by_text('Who else could buy?',exact=True).click()
+                assert 'KingSett Capital' in page.inner_text('#dossier')
+                page.locator('#dossier').get_by_text('Thesis tracker',exact=False).click()
+                assert 'Walmart announced' in page.inner_text('#dossier')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if index==1:
                 page.select_option('[aria-label="Research property"]','pmz-dufferin-mall')
                 assert page.locator('.brand').count()>0

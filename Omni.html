@@ -211,6 +211,11 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .firms button{width:100%;background:transparent;text-align:left;color:inherit;grid-template-columns:48% 1fr auto;border:0}
 .firms button i{height:10px;background:var(--signal)}
 .firms button:hover span{text-decoration:underline}
+
+.comparisonScroll{overflow-x:auto;margin:.75rem 0}
+.comparisonTable{width:100%;border-collapse:collapse;text-align:left}
+.comparisonTable th,.comparisonTable td{padding:.55rem .4rem;border-bottom:1px solid #deded9;vertical-align:top;overflow-wrap:anywhere}
+.comparisonTable small{display:block;margin-top:.2rem}
 </style>
 <header><strong><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><path fill="#ff5934" d="M0 26 10 0h6L6 26zm10 0L20 0h6L16 26zm10 0L30 0h5L26 26z"/></svg>OMNI</strong><span>CANADIAN RETAIL　/　TSX</span><b>PMZ.UN　 CAD</b></header>
 <main><nav id=tabs></nav><div id=view></div></main>
@@ -451,6 +456,7 @@ function company(){
  ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
  <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
  ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
+ ${peers()}
  ${footprint()}
  <details><summary>Company facts and guidance · Q3 2026</summary>
  ${line('Investment property','$5.24B')+line('NAV per unit','$21.52')+line('Unencumbered assets','$4.9B')+line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}
@@ -935,25 +941,71 @@ function dealMath(index,p,area=targets[index][2]){
  const ffo=(1.96*base.units+noi-loan*cost/100)/(base.units+units)
  return {noi,value,price,loan,units,ffo,nav:(base.net+value-loan)/(base.units+units),ltv:(2165+loan)/(base.properties+value)*100}
 }
-function dealView(area){
- const d=dealMath(dealIndex,purchase,area)
+function dealView(area,terms=purchase){
+ const d=dealMath(dealIndex,terms,area)
  return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,1.96))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>1.96?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
 }
 function deals(){
  const [name,city,area,sales,date,id]=targets[dealIndex],a=assets.find(a=>a.id===id)
  return '<h2>Acquisition screen</h2><button class="jump" onclick="launch(0)">Compare Primaris acquisition criteria →</button><div class="chips">'+targets.map(([n],i)=>'<button class="'+(i===dealIndex?'chosen':'')+'" onclick="dealIndex='+i+';inspect(3)">'+n+'</button>').join('')+'</div><p>'+city+' · '+fmt(area)+' ft² · '+price(sales)+' sales / ft² · '+sourceLink(researchLinks[4+dealIndex],'Cadillac Fairview · '+date)+'</p><p>Market overlap with '+assetButton(a)+' · '+price(a.sales[1])+' / ft² in Aug 2026. Different measurement dates and definitions. Historical examples only. Current ownership, encumbrances and willingness to sell are unverified.</p><div class="grid"><section><details class="editModel"><summary>Adjust deal assumptions</summary>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1]],'dealView')+'</details></section><section id="dealView">'+dealView()+'</section></div><details><summary>Deal mechanics and limits</summary><p>Buy 100%. Area × assumed NOI per foot ÷ cap rate gives value. Bid premium affects financing. Issue units for remaining consideration. Add NOI less interest to 2027 midpoint FFO on 150.285M units. NAV adds fair value less new debt to September net assets. Leverage is gross principal over investment property, separate from covenant ratios. Excludes transaction costs, development, taxes and synergies.</p>'+sourceLink(sources[0][0],'PMZ base figures')+'</details>'
 }
+// One reporting quarter. Each peer observation carries its own definition.
 const peerRows=[
- ['Primaris',series[3437][7],delta(series[3450][7],series[3450][3]),'Committed · diluted FFO',sources[0][0]],
- ['RioCan',98.9,5.1,'Retail committed · core FFO',researchLinks[0]],
- ['First Capital',96.9,9.2,'Total portfolio · operating FFO',researchLinks[1]],
- ['Choice Properties',97.8,2.2,'Total portfolio · diluted FFO',researchLinks[2]],
- ['SmartCentres',98.2,delta(.54,.59),'In-place and committed · FFO from rounded units',researchLinks[3]]
+ ['Primaris',series[3437][7],delta(series[3450][7],series[3450][3]),'Committed · total portfolio','Diluted FFO',sources[0][0]],
+ ['RioCan',98.9,5.1,'Committed · retail only','Core FFO',researchLinks[0]],
+ ['First Capital',96.9,9.2,'Total portfolio','Operating FFO',researchLinks[1]],
+ ['Choice Properties',97.8,2.2,'Total portfolio','Diluted FFO',researchLinks[2]],
+ ['SmartCentres',98.2,delta(.54,.59),'In-place and committed · total portfolio','FFO growth from rounded per-unit figures',researchLinks[3]]
 ]
-let peerMetric=1
+const usMallPeers=[
+ ['Simon Property Group','https://investors.simon.com/financials/quarterly-results'],
+ ['Macerich','https://investing.macerich.com/financial-information/quarterly-results']
+]
+function peerSnapshot(){
+ const [pmz,...others]=peerRows
+ const lo=Math.min(...others.map(row=>row[1])),hi=Math.max(...others.map(row=>row[1]))
+ const comparison=pmz[1]<lo?'below all four':pmz[1]>hi?'above all four':'within the range of the four'
+ const rio=peerRows[1],choice=peerRows[3]
+ const growthGap=pp(pmz[2]-choice[2])
+ return `<p>Primaris reported ${pmz[1]}% committed occupancy, ${comparison} Canadian reference figures.
+ RioCan’s retail-only committed occupancy gives a retail comparison (${pp(pmz[1]-rio[1])} for PMZ).
+ Grocery-anchored, mixed and enclosed-mall portfolios have different vacancy profiles.</p>
+ <p>Primaris grew diluted FFO per unit ${pct(pmz[2])} year over year. The growth gap to Choice’s reported diluted FFO per unit was ${growthGap}. Check FFO adjustments, financing and new units before attributing the gap to property operations.</p>
+ <div class="comparisonScroll" role="region" aria-label="Canadian REIT metrics" tabindex="0"><table class="comparisonTable">
+ <thead><tr><th scope="col">REIT and source</th><th scope="col">Occupancy</th><th scope="col">FFO per unit growth</th></tr></thead>
+ <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div>`
+}
+function pmzPeerTrend(){
+ const keys=[3437,3450,3455,3451]
+ const comparablePeriods=['2024Q3','2025Q3','2026Q3']
+ const observed=(key,quarter)=>{
+  const i=quarters.indexOf(quarter)
+  return i<0?'—':display(key,early[key].concat(series[key])[i])
+ }
+ return `<h3>Primaris · three September quarters</h3><div class="comparisonScroll" role="region" aria-label="Primaris historical metrics" tabindex="0">
+ <table class="comparisonTable"><thead><tr><th scope="col">Metric</th>${comparablePeriods.map(q=>'<th scope="col">'+q.slice(0,4)+'</th>').join('')}</tr></thead>
+ <tbody>${keys.map(key=>`<tr><th scope="row">${metrics[key][0]}</th>${comparablePeriods.map(q=>'<td>'+observed(key,q)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+ <p>Figures are as reported. Portfolio purchases, sales and new units can affect the trend. ${sourceLink(sources[0][0],'Primaris MD&A · operating and financing history')}</p>`
+}
 function peers(){
- const k=peerMetric,sorted=peerRows.slice().sort((a,b)=>b[k]-a[k]),others=sorted.filter(r=>r!==peerRows[0]),mid=(others[1][k]+others[2][k])/2
- return '<h2>Q3 2026 peer comparison</h2><div class="chips">'+['Occupancy','FFO / unit growth'].map((s,i)=>'<button class="'+(k===i+1?'chosen':'')+'" onclick="peerMetric='+(i+1)+';inspect(4)">'+s+'</button>').join('')+'</div><b>'+pp(peerRows[0][k]-mid)+'</b><p>Primaris versus the four-peer median of '+mid.toFixed(1)+'%. '+(k===1?'Retail-only and mixed portfolios have different vacancy profiles.':'Year over year. Core, operating and reported FFO have different adjustments.')+'</p>'+sorted.map(r=>line(sourceLink(r[4],r[0])+'<small>'+r[3]+'</small><i class="intelBar" style="width:'+Math.abs(r[k])*(k===1?1:10)+'%;background:'+(r===peerRows[0]?'#ff532b':'#202833')+'"></i>',k===1?r[k]+'%':pct(r[k]))).join('')+'<small>Bars show magnitude. Use signed values for direction. Peer figures are reviewed snapshots. No inference about relative valuation without aligned prices and earnings.</small>'
+ const pmzSource=sourceLink(sources[0][0],'Primaris Q3 MD&A')
+ const priceToFfo=series[3460][7]/((1.83+1.88)/2)
+ return `<section id="peerScorecard"><h2>Primaris vs. other REITs</h2><small>Canadian retail references · Q3 2026</small>
+ ${peerSnapshot()}
+ <details><summary>Three-year trends and financing capacity</summary>${pmzPeerTrend()}
+ <h3>Underwriting reference · September 2026</h3>
+ ${line('PMZ liquidity / next calendar year maturities','$873.2M / $346.8M')}
+ ${line('PMZ renewal rent spread','+12.7%')}
+ ${line('PMZ same-property cash NOI growth','+3.1%')}
+ <p>Liquidity includes available borrowing capacity and can change. Compare peer liquidity, debt schedules, renewal spreads, sales per ft² and same-property NOI only after checking periods, portfolio scope and covenant definitions. No aligned peer series is in this review. ${pmzSource}</p></details>
+ <details><summary>Valuation and distribution coverage</summary>
+ ${line('PMZ price / FY2026 FFO guidance midpoint',priceToFfo.toFixed(1)+'×')}
+ ${line('September 30, 2026 close',dollars(series[3460][7])+' CAD')}
+ ${line('PMZ reported Q3 FFO payout',display(3451,series[3451][7]))}
+ <p>Quarter-end price uses full-year 2026 guidance of $1.83–$1.88. The payout ratio is quarterly. Peer multiples require aligned closing prices and guidance on the same date. Enterprise value and comparable cash NOI are needed before comparing implied cap rates. ${pmzSource}</p></details>
+ <details><summary>U.S. mall operating benchmarks</summary>
+ <p>Use these issuers for enclosed-mall operating comparisons. Match sales reporting cutoffs, tenant size exclusions and occupancy scope. Keep U.S. dollars and reporting definitions separate from Canadian valuation comparisons.</p>
+ ${usMallPeers.map(([name,url])=>line(sourceLink(url,name),'Aligned figures pending review')).join('')}</details></section>`
 }
 function valuationContext(){
  const seriesNAV=early[3459].concat(series[3459]),history=early[3460].concat(series[3460]).map((v,i)=>delta(v,seriesNAV[i]))
@@ -1026,12 +1078,41 @@ function news(r){
  if(!f)return '<small>Outside the automated news screen.</small>'
  return '<details><summary>'+f[2].length+' unverified news leads · '+(f[0]===f[1]?'checked '+f[0]:'failed '+f[0])+'</summary><p>Match names, geography and transaction type before relying on a headline. Last successful request '+(f[1]||'unknown')+'.</p>'+f[2].map(([date,found,type,title,url])=>'<p><small>'+date+' · '+type+' · first seen '+found+'</small>'+sourceLink(url,title)+'</p>').join('')+'</details>'
 }
-function underwriting(){return dealView(rival().area)}
+// Scenario inputs persist across Radar candidates for side-by-side research.
+const radarPurchase=[...purchase,100]
+const radarFundingFields=[
+ ['Annual NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],
+ ['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],
+ ['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1],['Interest acquired (%)',1,100,1]
+]
+function updateRadarUnderwriting(form){
+ const inputs=Array.from(form.querySelectorAll('input'))
+ if(inputs.some(input=>!input.value||!input.validity.valid)){
+  $('underwriting').textContent='Check the scenario inputs and permitted ranges.'
+  return
+ }
+ radarPurchase.splice(0,radarPurchase.length,...inputs.map(input=>input.valueAsNumber))
+ $('underwriting').innerHTML=underwriting()
+}
+function underwriting(){
+ const area=rival().area
+ const stake=radarPurchase[6]
+ return dealView(area*stake/100,radarPurchase)
+}
+function radarDealControls(r){
+ if(!r.area)return ''
+ return `<details><summary>Underwrite a full or partial interest</summary>
+ <p>Illustrative scenario. Uses a pro rata share of ${fmt(r.area)} ft² and assumes cash flow and value scale with that share. A stake may carry different governance, accounting, debt and capital obligations. The model assumes all remaining funding comes from issuing units. Excludes deal costs, capital work and synergies.</p>
+ <form onsubmit="return false" oninput="updateRadarUnderwriting(this)">
+ ${radarFundingFields.map(([label,min,max,step],i)=>`<label class="line">${label}<input required type="number" min="${min}" max="${max}" step="${step}" value="${radarPurchase[i]}"></label>`).join('')}</form>
+ <div id="underwriting" aria-live="polite">${underwriting()}</div>
+ <p>${sourceLink(sources[0][0],'PMZ balance sheet and base units')} · ${sourceLink(sources[2][0],'FY2027 FFO guidance')}</p></details>`
+}
 function screenDeals(){
  const r=rival(),record=r.record,links=record?.[4]||[]
  const sizeSource={'CF Polo Park':researchLinks[5],'CF Market Mall':researchLinks[6],'Fairview Park':researchLinks[4],'CF Shops At Don Mills':refs.don}[r.name]||refs.size
  const hits=Object.values(signals).flatMap(f=>f[2]).length
- return '<em>31 DEC 2026　/　6–12 month watch</em><p>'+rivals.length+' external retail centres · '+Object.keys(signals).length+' monitored for news · '+hits+' leads. No verified Primaris bid in this review.</p>'+dealChart()+signalInbox()+'<div class="grid"><section><h2>Research priority</h2><select aria-label="Radar filter" onchange="radarMode=this.value;refreshScreen()">'+options({review:'Seller watch',all:'All external centres',alerts:'News matches',closed:'Recent ownership changes'},radarMode)+'</select> <input type="search" style="width:100%;margin-top:8px" aria-label="Search all centres" placeholder="Find any property or owner" value="'+cleanHTML(filterRadar)+'" oninput="filterRadar=this.value;radarMode=filterRadar?\'all\':\'review\';this.previousElementSibling.value=radarMode;refreshScreen()"><div id="shortlist">'+rivalList()+'</div></section><section id="dossier"><em>'+r.province+' · '+(r.signal<0?'Parked':r.score+' priority points')+'</em><h2>'+cleanHTML(r.name)+'</h2>'+strategyProfile(r)+'<details><summary>Research priority breakdown</summary>'+line('Size screen / evidence overlay',r.fit+' / '+r.signal)+line('Scale · directory · format',r.scale+' + '+r.depth+' + '+(r.fit-r.scale-r.depth))+'</details><h3>Seller and asset record</h3>'+line('Reported area',r.area?fmt(r.area)+' ft²':'Unverified')+line('Directory labels',r.brands.size)+line('Owner or process',cleanHTML(record?.[0]||'Unverified'))+'<p>'+(record?.[2]||'No reviewed seller evidence. Confirm title, ownership structure, mortgage dates and marketing mandate.')+'</p><strong>What could block it</strong><p>'+(record?.[3]||'Missing sale evidence and unverified capital needs.')+'</p>'+links.map((k,i)=>sourceLink(refs[k],'Evidence '+(i+1))).join(' · ')+'<p>'+sourceLink(dirURL(r),'Directory')+' · '+sourceLink('https://www.google.com/search?q='+encodeURIComponent('"'+r.name+'" sale broker refinancing mortgage Canada'),'Check news')+(r.area?' · '+sourceLink(sizeSource,'Area source'):'')+'</p>'+news(r)+catalysts(r)+(r.area?'<details><summary>Underwrite a full purchase</summary><p>Hypothetical NOI, funding and premium. Uses September NAV and 2027 FFO midpoint. No capital work or fees included.</p>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Cap rate (%)',2,15,.1],['Debt (%)',0,100,1],['Interest (%)',0,20,.1],['Issue price ($)',1,100,.01],['Premium (%)',-50,50,1]],'underwriting')+'<div id="underwriting">'+underwriting()+'</div></details>':'')+'</section></div>'+methodology()
+ return '<em>31 DEC 2026　/　6–12 month watch</em><p>'+rivals.length+' external retail centres · '+Object.keys(signals).length+' monitored for news · '+hits+' leads. No verified Primaris bid in this review.</p>'+dealChart()+signalInbox()+'<div class="grid"><section><h2>Research priority</h2><select aria-label="Radar filter" onchange="radarMode=this.value;refreshScreen()">'+options({review:'Seller watch',all:'All external centres',alerts:'News matches',closed:'Recent ownership changes'},radarMode)+'</select> <input type="search" style="width:100%;margin-top:8px" aria-label="Search all centres" placeholder="Find any property or owner" value="'+cleanHTML(filterRadar)+'" oninput="filterRadar=this.value;radarMode=filterRadar?\'all\':\'review\';this.previousElementSibling.value=radarMode;refreshScreen()"><div id="shortlist">'+rivalList()+'</div></section><section id="dossier"><em>'+r.province+' · '+(r.signal<0?'Parked':r.score+' priority points')+'</em><h2>'+cleanHTML(r.name)+'</h2>'+diligenceBrief(r)+strategyProfile(r)+'<details><summary>Research priority breakdown</summary>'+line('Size screen / evidence overlay',r.fit+' / '+r.signal)+line('Scale · directory · format',r.scale+' + '+r.depth+' + '+(r.fit-r.scale-r.depth))+'</details><h3>Seller and asset record</h3>'+line('Reported area',r.area?fmt(r.area)+' ft²':'Unverified')+line('Directory labels',r.brands.size)+line('Owner or process',cleanHTML(record?.[0]||'Unverified'))+'<p>'+(record?.[2]||'No reviewed seller evidence. Confirm title, ownership structure, mortgage dates and marketing mandate.')+'</p><strong>What could block it</strong><p>'+(record?.[3]||'Missing sale evidence and unverified capital needs.')+'</p>'+links.map((k,i)=>sourceLink(refs[k],'Evidence '+(i+1))).join(' · ')+'<p>'+sourceLink(dirURL(r),'Directory')+' · '+sourceLink('https://www.google.com/search?q='+encodeURIComponent('"'+r.name+'" sale broker refinancing mortgage Canada'),'Check news')+(r.area?' · '+sourceLink(sizeSource,'Area source'):'')+'</p>'+news(r)+catalysts(r)+radarDealControls(r)+'</section></div>'+methodology()
 }
 function refreshScreen(){$('shortlist').innerHTML=rivalList()}
 function methodology(){
@@ -1171,6 +1252,80 @@ function strategyProfile(r){
  row('Excess land',land||'Check site coverage, parcel ownership and parking covenants.',land?'Context':'Open')+
  '<p>'+links.map((n,i)=>sourceLink(dealSources[n],['Property','Supporting evidence','Transit'][i])).join(' · ')+'</p><small>'+sourceLink(mandateURL,'Mandate')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801','Regional population')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046702','Jobs · 3 months to Nov 2026')+'</small>'+
  '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+peers.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
+}
+
+// Append reviewed entries with their source and review date. Preserve earlier observations.
+const acquisitionReviews={
+ 'southcentre-mall-calgary-ab':{
+  scope:'Test a full mall purchase. Check the legal owner and confirm which retail parcels, parking rights and Walmart obligations would transfer.',
+  economics:'Request trailing NOI, occupancy, tenant sales concentration, landlord work and pre-opening cash costs. Underwrite the 2028 anchor separately until rent commencement and capital commitments are known.',
+  buyers:[
+   ['KingSett Capital','Its reported half-interest purchase at CF Market Mall provides a Calgary enclosed-mall precedent. Check investment mandate and appetite for a controlling interest.',refs.e3],
+   ['Westcliff','Its Kingsway purchase provides an Alberta enclosed-mall precedent. Verify transaction capacity and any interest in Calgary.',refs.b2]
+  ],
+  reviews:[['2026-12-31','Baseline','Walmart announced a 2028 opening. Verify lease economics and landlord commitments before adding income to the model. The review has no verified sale mandate.',refs.d1]],
+  up:'A property-specific sale mandate and a funded anchor plan with verified stabilized NOI.',
+  down:'Landlord costs or weak rent economics erode the post-opening yield, or the sale perimeter excludes key operating rights.'
+ },
+ 'hillcrest-mall-richmond-hill-on':{
+  scope:'Test both owners selling together and a single-owner stake sale. Verify exact interests, consent rights, any right of first refusal, management fees and capital-call terms.',
+  economics:'Verify CRU sales definitions, occupancy, anchor lease expiries and NOI at share. Compare shopper origins and tenant overlap with Upper Canada before assuming a broader footprint.',
+  buyers:[
+   ['Montez','The existing co-owner is a candidate for consolidation. Verify its stake and rights. Ownership alone does not establish willingness to buy.',refs.c1],
+   ['KingSett Capital','The Cadillac Fairview half-interest deals provide a precedent for buying institutional stakes in Canadian malls. Confirm compatibility with governing rights at Hillcrest.',refs.e3]
+  ],
+  reviews:[['2026-12-31','Baseline','Public owner context names Oxford and Montez. The review has no verified transfer rights, seller mandate or stake for sale.',refs.c1]],
+  up:'A defined stake with governance and operating rights that justify the purchase price.',
+  down:'A partner purchase right or capital-call exposure leaves PMZ paying for cash flow with limited influence or exit options.'
+ },
+ 'cf-polo-park-winnipeg-mb':{
+  scope:'Price the existing retail interest separately from the nearby redevelopment land. Verify legal parcel boundaries, easements and who controls future work.',
+  economics:'Reconcile the September 2025 productivity disclosure to the reporting tenant set. Obtain trailing annual CRU sales and NOI, occupancy, anchor expiries and standalone capital needs.',
+  buyers:[
+   ['KingSett Capital','Its other CF partnership transactions show a precedent for a non-controlling stake. Confirm whether CF would offer similar rights in Winnipeg.',refs.e3],
+   ['Leyad','The reported St. Vital acquisition is evidence of local operating exposure. Test purchase capacity and competitive overlap for a second major mall.',refs.c4]
+  ],
+  reviews:[['2026-12-31','Baseline','Reporting on a nearby 16-acre land offering warrants checking the mall perimeter and access rights. The review has no verified sale mandate for the mall.',dealSources[6]]],
+  up:'A defined mall perimeter with operating control, verified annual sales above the PMZ hurdle and a workable standalone capital plan.',
+  down:'Land or access rights are tied to another transaction, or a passive stake offers little control over material capital work.'
+ },
+ 'scarborough-town-centre-scarborough-on':{
+  scope:'Test a co-investment or partial stake. Confirm seller identity, management rights and separation of the retail interest from surrounding expansion rights.',
+  economics:'The leasing evidence gives annual CRU sales of $322M with the period unconfirmed. Verify the reporting period, leased occupancy, anchor exposure and retail-only NOI before estimating value.',
+  buyers:[
+   ['KingSett Capital','Prior half-interest deals with Cadillac Fairview establish a Canadian mall stake precedent. Verify availability of a comparable structure.',refs.e3],
+   ['Existing co-owner','Check whether a co-owner can consolidate ownership and whether transfer rights constrain outside buyers.',refs.e4]
+  ],
+  reviews:[['2026-12-31','Baseline','Reported Oxford and AIMCo ownership provides two parties to research. The retail perimeter and willingness to sell remain open.',refs.e4]],
+  up:'A clearly defined retail interest with rights to operate or jointly govern the mall.',
+  down:'An oversized equity requirement or material transit and development obligations outside the underwriting.'
+ },
+ 'bayshore-shopping-centre-ottawa-on':{
+  scope:'Check the current legal owner, stake available, parking structure obligations and transit easements. Verify whether redevelopment rights would transfer.',
+  economics:'Prior stake pricing offers a historical transaction reference. Obtain current NOI, occupancy, anchor lease exposure and annual CRU sales before using it as a valuation anchor.',
+  buyers:[
+   ['Westcliff','The Kingsway transaction establishes an enclosed-mall precedent. Confirm whether it would consider the Ottawa market and this ticket size.',refs.b2]
+  ],
+  reviews:[['2026-12-31','Baseline','An earlier stake transaction provides pricing context. The review has no confirmed new mandate or current appraisal.',refs.c2]],
+  up:'A new seller mandate supported by current mall-level income and a funded capital plan.',
+  down:'Current income or structural capital needs imply a materially lower value than the historical transaction context.'
+ }
+}
+function diligenceBrief(r){
+ const review=acquisitionReviews[r.id]
+ if(!review)return ''
+ const refsForOwner=r.record?.[4]||[]
+ return `<div class="diligenceBrief"><h3>Due diligence brief</h3>
+ ${line('Reported ownership context',cleanHTML(r.record[0]))}
+ <p>${refsForOwner.map((id,index)=>sourceLink(refs[id],index?'Supporting source '+index:'Ownership context')).join(' · ')}</p>
+ <h4>Deal structure</h4><p>${review.scope}</p>
+ <h4>Income, tenants and capital</h4><p>${review.economics}</p>
+ <details><summary>Who else could buy?</summary><p>These are buyer hypotheses based on ownership or past transactions. Bid interest is unverified.</p>
+ ${review.buyers.map(([name,reason,url])=>`<p><strong>${name}</strong> · ${reason} ${sourceLink(url,'Evidence')}</p>`).join('')}
+ <button type="button" onclick="inspect(4)">Compare PMZ with listed REITs →</button></details>
+ <details><summary>Thesis tracker · ${review.reviews.at(-1)[0]}</summary>
+ <p><strong>Move up</strong> · ${review.up}</p><p><strong>Move down</strong> · ${review.down}</p>
+ ${review.reviews.slice().reverse().map(([date,status,observation,url])=>`<p><small>${date} · ${status}</small><br>${observation} ${sourceLink(url,'Source')}</p>`).join('')}</details></div>`
 }
 </script><script>const $=id=>document.getElementById(id)
 const fmt=n=>n.toLocaleString('en-CA')

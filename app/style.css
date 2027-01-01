@@ -211,3 +211,8 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .firms button{width:100%;background:transparent;text-align:left;color:inherit;grid-template-columns:48% 1fr auto;border:0}
 .firms button i{height:10px;background:var(--signal)}
 .firms button:hover span{text-decoration:underline}
+
+.comparisonScroll{overflow-x:auto;margin:.75rem 0}
+.comparisonTable{width:100%;border-collapse:collapse;text-align:left}
+.comparisonTable th,.comparisonTable td{padding:.55rem .4rem;border-bottom:1px solid #deded9;vertical-align:top;overflow-wrap:anywhere}
+.comparisonTable small{display:block;margin-top:.2rem}

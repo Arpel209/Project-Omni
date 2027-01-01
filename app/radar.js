@@ -54,12 +54,41 @@ function news(r){
  if(!f)return '<small>Outside the automated news screen.</small>'
  return '<details><summary>'+f[2].length+' unverified news leads · '+(f[0]===f[1]?'checked '+f[0]:'failed '+f[0])+'</summary><p>Match names, geography and transaction type before relying on a headline. Last successful request '+(f[1]||'unknown')+'.</p>'+f[2].map(([date,found,type,title,url])=>'<p><small>'+date+' · '+type+' · first seen '+found+'</small>'+sourceLink(url,title)+'</p>').join('')+'</details>'
 }
-function underwriting(){return dealView(rival().area)}
+// Scenario inputs persist across Radar candidates for side-by-side research.
+const radarPurchase=[...purchase,100]
+const radarFundingFields=[
+ ['Annual NOI / ft² ($)',1,150,.5],['Valuation cap (%)',2,15,.1],
+ ['Debt funding (%)',0,100,1],['Borrowing rate (%)',0,20,.1],
+ ['Unit issue price ($)',1,100,.01],['Bid premium (%)',-50,50,1],['Interest acquired (%)',1,100,1]
+]
+function updateRadarUnderwriting(form){
+ const inputs=Array.from(form.querySelectorAll('input'))
+ if(inputs.some(input=>!input.value||!input.validity.valid)){
+  $('underwriting').textContent='Check the scenario inputs and permitted ranges.'
+  return
+ }
+ radarPurchase.splice(0,radarPurchase.length,...inputs.map(input=>input.valueAsNumber))
+ $('underwriting').innerHTML=underwriting()
+}
+function underwriting(){
+ const area=rival().area
+ const stake=radarPurchase[6]
+ return dealView(area*stake/100,radarPurchase)
+}
+function radarDealControls(r){
+ if(!r.area)return ''
+ return `<details><summary>Underwrite a full or partial interest</summary>
+ <p>Illustrative scenario. Uses a pro rata share of ${fmt(r.area)} ft² and assumes cash flow and value scale with that share. A stake may carry different governance, accounting, debt and capital obligations. The model assumes all remaining funding comes from issuing units. Excludes deal costs, capital work and synergies.</p>
+ <form onsubmit="return false" oninput="updateRadarUnderwriting(this)">
+ ${radarFundingFields.map(([label,min,max,step],i)=>`<label class="line">${label}<input required type="number" min="${min}" max="${max}" step="${step}" value="${radarPurchase[i]}"></label>`).join('')}</form>
+ <div id="underwriting" aria-live="polite">${underwriting()}</div>
+ <p>${sourceLink(sources[0][0],'PMZ balance sheet and base units')} · ${sourceLink(sources[2][0],'FY2027 FFO guidance')}</p></details>`
+}
 function screenDeals(){
  const r=rival(),record=r.record,links=record?.[4]||[]
  const sizeSource={'CF Polo Park':researchLinks[5],'CF Market Mall':researchLinks[6],'Fairview Park':researchLinks[4],'CF Shops At Don Mills':refs.don}[r.name]||refs.size
  const hits=Object.values(signals).flatMap(f=>f[2]).length
- return '<em>31 DEC 2026　/　6–12 month watch</em><p>'+rivals.length+' external retail centres · '+Object.keys(signals).length+' monitored for news · '+hits+' leads. No verified Primaris bid in this review.</p>'+dealChart()+signalInbox()+'<div class="grid"><section><h2>Research priority</h2><select aria-label="Radar filter" onchange="radarMode=this.value;refreshScreen()">'+options({review:'Seller watch',all:'All external centres',alerts:'News matches',closed:'Recent ownership changes'},radarMode)+'</select> <input type="search" style="width:100%;margin-top:8px" aria-label="Search all centres" placeholder="Find any property or owner" value="'+cleanHTML(filterRadar)+'" oninput="filterRadar=this.value;radarMode=filterRadar?\'all\':\'review\';this.previousElementSibling.value=radarMode;refreshScreen()"><div id="shortlist">'+rivalList()+'</div></section><section id="dossier"><em>'+r.province+' · '+(r.signal<0?'Parked':r.score+' priority points')+'</em><h2>'+cleanHTML(r.name)+'</h2>'+strategyProfile(r)+'<details><summary>Research priority breakdown</summary>'+line('Size screen / evidence overlay',r.fit+' / '+r.signal)+line('Scale · directory · format',r.scale+' + '+r.depth+' + '+(r.fit-r.scale-r.depth))+'</details><h3>Seller and asset record</h3>'+line('Reported area',r.area?fmt(r.area)+' ft²':'Unverified')+line('Directory labels',r.brands.size)+line('Owner or process',cleanHTML(record?.[0]||'Unverified'))+'<p>'+(record?.[2]||'No reviewed seller evidence. Confirm title, ownership structure, mortgage dates and marketing mandate.')+'</p><strong>What could block it</strong><p>'+(record?.[3]||'Missing sale evidence and unverified capital needs.')+'</p>'+links.map((k,i)=>sourceLink(refs[k],'Evidence '+(i+1))).join(' · ')+'<p>'+sourceLink(dirURL(r),'Directory')+' · '+sourceLink('https://www.google.com/search?q='+encodeURIComponent('"'+r.name+'" sale broker refinancing mortgage Canada'),'Check news')+(r.area?' · '+sourceLink(sizeSource,'Area source'):'')+'</p>'+news(r)+catalysts(r)+(r.area?'<details><summary>Underwrite a full purchase</summary><p>Hypothetical NOI, funding and premium. Uses September NAV and 2027 FFO midpoint. No capital work or fees included.</p>'+controls('purchase',purchase,[['NOI / ft² ($)',1,150,.5],['Cap rate (%)',2,15,.1],['Debt (%)',0,100,1],['Interest (%)',0,20,.1],['Issue price ($)',1,100,.01],['Premium (%)',-50,50,1]],'underwriting')+'<div id="underwriting">'+underwriting()+'</div></details>':'')+'</section></div>'+methodology()
+ return '<em>31 DEC 2026　/　6–12 month watch</em><p>'+rivals.length+' external retail centres · '+Object.keys(signals).length+' monitored for news · '+hits+' leads. No verified Primaris bid in this review.</p>'+dealChart()+signalInbox()+'<div class="grid"><section><h2>Research priority</h2><select aria-label="Radar filter" onchange="radarMode=this.value;refreshScreen()">'+options({review:'Seller watch',all:'All external centres',alerts:'News matches',closed:'Recent ownership changes'},radarMode)+'</select> <input type="search" style="width:100%;margin-top:8px" aria-label="Search all centres" placeholder="Find any property or owner" value="'+cleanHTML(filterRadar)+'" oninput="filterRadar=this.value;radarMode=filterRadar?\'all\':\'review\';this.previousElementSibling.value=radarMode;refreshScreen()"><div id="shortlist">'+rivalList()+'</div></section><section id="dossier"><em>'+r.province+' · '+(r.signal<0?'Parked':r.score+' priority points')+'</em><h2>'+cleanHTML(r.name)+'</h2>'+diligenceBrief(r)+strategyProfile(r)+'<details><summary>Research priority breakdown</summary>'+line('Size screen / evidence overlay',r.fit+' / '+r.signal)+line('Scale · directory · format',r.scale+' + '+r.depth+' + '+(r.fit-r.scale-r.depth))+'</details><h3>Seller and asset record</h3>'+line('Reported area',r.area?fmt(r.area)+' ft²':'Unverified')+line('Directory labels',r.brands.size)+line('Owner or process',cleanHTML(record?.[0]||'Unverified'))+'<p>'+(record?.[2]||'No reviewed seller evidence. Confirm title, ownership structure, mortgage dates and marketing mandate.')+'</p><strong>What could block it</strong><p>'+(record?.[3]||'Missing sale evidence and unverified capital needs.')+'</p>'+links.map((k,i)=>sourceLink(refs[k],'Evidence '+(i+1))).join(' · ')+'<p>'+sourceLink(dirURL(r),'Directory')+' · '+sourceLink('https://www.google.com/search?q='+encodeURIComponent('"'+r.name+'" sale broker refinancing mortgage Canada'),'Check news')+(r.area?' · '+sourceLink(sizeSource,'Area source'):'')+'</p>'+news(r)+catalysts(r)+radarDealControls(r)+'</section></div>'+methodology()
 }
 function refreshScreen(){$('shortlist').innerHTML=rivalList()}
 function methodology(){
