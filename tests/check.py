@@ -22,7 +22,7 @@ with sync_playwright() as p:
             assert page.locator('#tabs').evaluate('el=>el.scrollWidth<=el.clientWidth')
             assert page.get_attribute('#moreTabs','aria-expanded')=='false'
         page.goto((root/'Omni.html').as_uri())
-        assert page.locator("#view input").count()==0
+        assert page.locator("#view input:visible").count()==0
         assert 'CAD $24.28' in page.inner_text('#companyQuote')
         assert page.locator('#companyQuote time').get_attribute('datetime')=='2026-12-31'
         frame=page.get_by_title('PMZ.UN delayed TSX quote')
@@ -37,6 +37,22 @@ with sync_playwright() as p:
             assert 'CAD $24.28' in page.inner_text('#companyQuote')
             page.evaluate("delete navigator.onLine;window.dispatchEvent(new Event('online'))")
             assert frame.count()==1
+        assert 'Indicated distribution yield' in page.inner_text('#investorPriceMetrics')
+        assert '3.83%' in page.inner_text('#investorPriceMetrics')
+        assert '12.4×' in page.inner_text('#investorPriceMetrics')
+        assert 'Saved close · Dec 31, 2026' in page.inner_text('#investorPriceBasis')
+        page.get_by_text('Recalculate with a newer price',exact=True).click()
+        price_form=page.get_by_role('form',name='Enter a unit price')
+        price_form.get_by_role('spinbutton',name='Unit price (CAD)').fill('20')
+        price_form.get_by_role('button',name='Calculate',exact=True).click()
+        assert '4.65%' in page.inner_text('#investorPriceMetrics')
+        assert 'Based on your entered price' in page.inner_text('#investorPriceBasis')
+        price_form.get_by_role('spinbutton',name='Unit price (CAD)').fill('0')
+        price_form.get_by_role('button',name='Calculate',exact=True).click()
+        assert '4.65%' in page.inner_text('#investorPriceMetrics')
+        price_form.get_by_role('button',name='Use saved close').click()
+        assert '3.83%' in page.inner_text('#investorPriceMetrics')
+        page.get_by_text('Recalculate with a newer price',exact=True).click()
         assert page.locator(".answer").inner_text()=="+5.6%"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.locator('#chart select').select_option('3442')

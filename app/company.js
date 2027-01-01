@@ -81,13 +81,83 @@ function refreshCompanyQuote(){
 window.addEventListener?.('online',refreshCompanyQuote)
 window.addEventListener?.('offline',refreshCompanyQuote)
 
+// Annualized from the last reported quarterly distribution and the Q3 release's announced increase.
+const distributionIncrease=5.7
+const indicatedDistribution=+(series[3446].at(-1)*4*(1+distributionIncrease/100)).toFixed(2)
+const forwardFfoGuidance=[1.93,1.99]
+const companyMaturities=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
+let investorPrice=null
+
+function investorStats(price){
+ const ffo=series[3450].at(-1),affo=series[3453].at(-1),paid=series[3446].at(-1)
+ const nav=series[3459].at(-1)
+ const [low,high]=forwardFfoGuidance
+ const valid=Number.isFinite(price)&&price>=.01&&price<=100000
+ return {
+  yield:valid?100*indicatedDistribution/price:null,
+  forwardMultiple:valid?price/((low+high)/2):null,
+  navPremium:valid?delta(price,nav):null,
+  nav,ffo,affo,payout:100*paid/affo,
+  maturities:companyMaturities.slice(0,3).reduce((total,[,amount])=>total+amount,0)
+ }
+}
+
+function investorPriceMetrics(){
+ const price=investorPrice??savedCompanyClose.price,d=investorStats(price)
+ return `<div class="investorYield">
+ <span>Indicated distribution yield</span><b>${d.yield.toFixed(2)}%</b>
+ <small>$${indicatedDistribution.toFixed(2)} annualized / $${price.toFixed(2)} per unit</small></div>
+ <div class="investorQuoteMetrics">
+ <div><span>2027 P/FFO</span><b>${d.forwardMultiple.toFixed(1)}×</b><small>Guidance midpoint</small></div>
+ <div><span>Price vs. NAV</span><b>${pct(d.navPremium)}</b><small>$${d.nav.toFixed(2)} NAV / unit · Sep 2026</small></div>
+ </div>`
+}
+
+function updateInvestorPrice(form){
+ const field=form.elements.unitPrice
+ if(field.value==='')investorPrice=null
+ else if(field.validity.valid&&Number.isFinite(field.valueAsNumber))investorPrice=field.valueAsNumber
+ else return
+ $('investorPriceMetrics').innerHTML=investorPriceMetrics()
+ $('investorPriceBasis').textContent=investorPrice===null?'Saved close · '+savedCompanyClose.label:'Based on your entered price'
+}
+function resetInvestorPrice(form){
+ form.elements.unitPrice.value=''
+ updateInvestorPrice(form)
+}
+function investorOverview(){
+ const d=investorStats(savedCompanyClose.price)
+ return `<section class="investorOverview" aria-label="Investor overview">
+ <div class="investorSummary">
+ <div class="row investorHeading"><h2>Investor overview</h2><small id="investorPriceBasis">${investorPrice===null?'Saved close · '+savedCompanyClose.label:'Based on your entered price'}</small></div>
+ <div id="investorPriceMetrics" class="investorPriceMetrics" aria-live="polite">${investorPriceMetrics()}</div>
+ <details class="investorPriceControl"><summary>Recalculate with a newer price</summary>
+ <form aria-label="Enter a unit price" onsubmit="updateInvestorPrice(this);return false">
+ <label>Unit price (CAD) <input name="unitPrice" type="number" min="0.01" max="100000" step="any" placeholder="${savedCompanyClose.price.toFixed(2)}" value="${investorPrice??''}"></label>
+ <button type="submit">Calculate</button> <button type="button" onclick="resetInvestorPrice(this.form)">Use saved close</button>
+ </form>
+ <small>The quote widget updates separately. Yield annualizes the Q3 distribution with the announced ${distributionIncrease}% increase, rounded to $${indicatedDistribution.toFixed(2)}. ${sourceLink(sources[2][0],'Issuer guidance and distribution update')}</small></details>
+ </div>
+ <div class="investorFundamentals">
+ <button type="button" onclick="readMetric(3453)"><span>Q3 AFFO per unit</span><b>${display(3453,d.affo)}</b><small>${pct(delta(d.affo,series[3453][3]))} year over year · explore history →</small></button>
+ <button type="button" onclick="readMetric(3451)"><span>Q3 distribution / AFFO</span><b>${d.payout.toFixed(1)}%</b><small>${series[3451].at(-1).toFixed(1)}% of FFO · explore FFO payout →</small></button>
+ <button type="button" onclick="$('companyDebt').scrollIntoView({block:'start'})"><span>Debt due 2027–29</span><b>${moneyM(d.maturities)}</b><small>${series[3455].at(-1).toFixed(1)}× net debt / EBITDA · see maturities →</small></button>
+ </div>
+ <aside class="investorQuotePanel"><h3>PMZ.UN market quote</h3><div id="companyQuote">${companyQuote()}</div></aside>
+ <div class="investorLinks"><button class="jump" onclick="show(9)">Historical price and filings →</button>
+ <button class="jump" onclick="inspect(4)">Compare REIT peers →</button>
+ ${sourceLink('https://finance.yahoo.com/quote/PMZ-UN.TO/','Yahoo Finance')}
+ ${sourceLink(companyQuotePage,'TradingView chart')}
+ ${sourceLink('https://money.tmx.com/quote/PMZ.UN','TMX quote')}</div></section>`
+}
+
 function company(){
  const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
  const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
  const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
  const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
- const debts=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
- return `<div class="mast companyMast"><h1>Primaris REIT</h1><div id="companyQuote">${companyQuote()}</div></div>
+ return `<div class="mast companyMast"><h1>Primaris REIT</h1></div>
+ ${investorOverview()}
  ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">
  <section class="leadStory">
@@ -121,8 +191,8 @@ function company(){
  <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
  <section><em>06　/　Source updates</em><h2>What changed?</h2>
  <button class="jump" onclick="show(15)">Browse recent news →</button>${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
- <div class="edition"><section id="chart">${historyPanel()}</section><section><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
- ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
+ <div class="edition"><section id="chart">${historyPanel()}</section><section id="companyDebt"><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
+ ${companyMaturities.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
  <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
  ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
  ${peers()}

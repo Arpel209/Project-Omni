@@ -416,3 +416,37 @@ nav button.active:hover{color:var(--ink)}
  .floor-workspace { grid-template-columns: minmax(0,1fr); gap: 12px; }
  .operator-map iframe { min-height: 440px; }
 }
+
+.investorOverview{margin:12px 0 22px;border-top:3px solid var(--signal);padding:0;background:var(--surface)}
+.investorSummary{padding:clamp(14px,2.5vw,24px)}
+.investorHeading{align-items:baseline;margin-bottom:10px}
+.investorHeading h2{margin:0}
+.investorPriceMetrics{display:grid;grid-template-columns:1fr 1.4fr;gap:24px;align-items:end}
+.investorQuoteMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.investorYield span,.investorQuoteMetrics span,.investorFundamentals span{display:block;font-weight:650}
+.investorYield b{font-size:clamp(42px,6.2vw,76px);line-height:1.05;color:var(--accent-text);letter-spacing:-.075em}
+.investorQuoteMetrics b,.investorFundamentals b{font-size:clamp(23px,3.2vw,36px);font-weight:700;line-height:1.15}
+.investorPriceControl{padding:0;border:0;margin-top:5px}
+.investorPriceControl summary{padding:10px 0}
+.investorPriceControl form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:3px 0 10px}
+.investorFundamentals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule)}
+.investorFundamentals button{text-align:left;border:0;padding:14px;min-width:0}
+.investorFundamentals button + button{border-left:1px solid var(--rule)}
+.investorLinks{display:flex;align-items:baseline;gap:8px 15px;flex-wrap:wrap;padding:0 14px 9px;font-size:13px}
+#companyDebt{scroll-margin-top:72px}
+@media(max-width:580px){
+ .investorPriceMetrics{grid-template-columns:minmax(0,1fr);gap:12px}
+ .investorHeading{gap:3px}
+ .investorHeading small{font-size:12px}
+ .investorFundamentals button{padding:10px 7px;font-size:12px}
+ .investorFundamentals small{font-size:11px}
+ .investorFundamentals b{font-size:clamp(17px,6vw,24px)}
+}
+.investorOverview{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,28%);align-items:start}
+.investorQuotePanel{grid-area:1 / 2;padding:clamp(12px,2vw,20px);border-left:1px solid var(--rule)}
+.investorQuotePanel h3{font-size:14px;margin:0 0 8px}
+.investorFundamentals,.investorLinks{grid-column:1 / -1}
+@media(max-width:760px){
+ .investorOverview{display:block}
+ .investorQuotePanel{border-left:0;border-bottom:1px solid var(--rule)}
+}
