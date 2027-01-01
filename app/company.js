@@ -47,13 +47,47 @@ function readMetric(k){
  $('chart').innerHTML=historyPanel()
  $('chart').scrollIntoView({block:'start'})
 }
+const savedCompanyClose={
+ price:24.28,
+ date:'2026-12-31',
+ label:'Dec 31, 2026',
+ source:'https://stockanalysis.com/quote/tsx/PMZ.UN/history/'
+}
+const companyQuotePage='https://www.tradingview.com/symbols/TSX-PMZ.UN/'
+const companyQuoteOrigin='https://www.tradingview-widget.com'
+
+function companyQuote(){
+ const online=/^https?:$/.test(window.location?.protocol||'')&&window.navigator?.onLine!==false
+ const saved=savedCompanyClose
+ const close=`<a class="savedClose" href="${saved.source}" target="_blank" rel="noopener noreferrer">
+ <strong>CAD $${saved.price.toFixed(2)}</strong> <small>Saved close · <time datetime="${saved.date}">${saved.label}</time></small></a>`
+ if(!online)return close
+ const config=encodeURIComponent(JSON.stringify({
+  symbol:'TSX:PMZ.UN',width:'100%',colorTheme:activeTheme==='dark'?'dark':'light',
+  isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'
+ }))
+ return `<iframe title="PMZ.UN delayed TSX quote" referrerpolicy="no-referrer"
+ sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+ src="${companyQuoteOrigin}/embed-widget/single-quote/?locale=en#${config}" width="304" height="126"></iframe>
+ <div class="quoteSources"><a href="${companyQuotePage}" target="_blank" rel="noopener noreferrer">TradingView · Delayed TSX quote</a>
+ ${close}</div>`
+}
+
+function refreshCompanyQuote(){
+ const quote=$('companyQuote')
+ if(quote?.isConnected)quote.innerHTML=companyQuote()
+}
+
+window.addEventListener?.('online',refreshCompanyQuote)
+window.addEventListener?.('offline',refreshCompanyQuote)
+
 function company(){
  const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
  const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
  const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
  const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
  const debts=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
- return `<div class="mast"><h1>Primaris REIT</h1><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">PMZ.UN on TMX ↗</a></div>
+ return `<div class="mast companyMast"><h1>Primaris REIT</h1><div id="companyQuote">${companyQuote()}</div></div>
  ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">
  <section class="leadStory">

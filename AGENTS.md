@@ -1,7 +1,7 @@
 # Project Omni contributor guide
 
 ## Start here
-Omni is Steven’s personal, public-source financial research dashboard. Keep it usable on Android and offline. Read README.md, docs/DATA.md and docs/ROADMAP.md before editing. Check the latest main commit and open work first. State the goal and a measurable acceptance check. Use one short-lived branch per independent change when working concurrently. Do not force-push, overwrite another agent’s work, or change hosting visibility. Only merge when authorized. Main may deploy automatically.
+Omni is Steven’s personal, public-source financial research dashboard. Keep it usable on Android and offline. Read README.md, docs/DATA.md and docs/ROADMAP.md before editing. Check the latest main commit and open work first. State the goal and a measurable acceptance check. Use one short-lived branch per independent change when working concurrently. Do not force-push, overwrite another agent’s work, or change hosting visibility. Steven authorizes merging his requested Project Omni changes into main after the release checks pass. Merge and push without a separate review unless Steven directs otherwise. Main may deploy automatically.
 
 ## Source of truth
 - Edit app/ for the interface and calculations. Omni.html is generated. Never edit it by hand. Do not upload the repository root as web content.

@@ -12,6 +12,7 @@ try{activeTheme=applyTheme(localStorage.getItem(themeStorageKey))}catch{applyThe
 
 function chooseTheme(value){
  activeTheme=applyTheme(value)
+ refreshCompanyQuote()
  try{localStorage.setItem(themeStorageKey,activeTheme)}catch{/* The current page can still use the selection. */}
 }
 </script><style>*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#162f32;font:15px/1.5 system-ui}header,nav,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}header{background:#102e32;color:white;padding:16px max(5%,calc(50% - 530px));font:12px monospace}strong{font:bold 22px Georgia}main{max-width:1100px;padding:0 20px 60px;margin:auto}nav{justify-content:start;border-bottom:1px solid #ccd6d3;margin-bottom:26px;gap:20px}button,input,select{font:inherit;color:inherit;background:white;padding:10px;border:1px solid #ccd6d3;border-radius:8px;max-width:100%;cursor:pointer}nav button{border-radius:0;border:0;padding:16px 0;background:none;border-bottom:3px solid transparent}nav .active{color:#087362;border-color:#087362;font-weight:650}h1{font:normal clamp(32px,5vw,48px) Georgia;margin:6px 0;letter-spacing:-1px}h2{font:normal 24px Georgia;margin:0 0 14px}small,p{color:#526c6a}small{font-size:13px;display:block}em{font:bold 11px monospace;text-transform:uppercase;letter-spacing:1px;color:#19695d}.grid,.stats{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:18px 0}.stats{grid-template-columns:repeat(4,1fr)}section{background:white;border:1px solid var(--rule);padding:20px;border-radius:14px;min-width:0}b{display:block;font-size:26px;letter-spacing:-1px;font-weight:550}.dark{background:#123e40;color:white}.dark small{color:#b1dbcc}.dark b{font:40px Georgia;margin:15px 0}.line{width:100%;text-align:left;border:0;border-bottom:1px solid #dde4df;border-radius:0;padding:12px 0}.line:hover{background:#eff7f2}.bar{height:12px;background:#e8efea;border-radius:4px;overflow:hidden;margin:7px 0 15px}.bar div{height:100%;background:#168471}.bar.old div{background:#91a8aa}input[type=range]{width:100%;accent-color:#efbf75;padding:10px 0}a{color:#08695b;text-decoration:none}.row{flex-wrap:wrap}.down{color:var(--down)}.up{color:var(--up)}.line div{flex:1}.line span{text-align:right}.line strong{font:600 16px system-ui}textarea{width:100%;font:inherit;padding:10px}
@@ -135,7 +136,13 @@ nav button{font-size:14px;padding:13px 0 10px}
 #dossier>h2{margin-top:8px;font-size:30px}
 #dossier section{margin-top:18px}
 #shortlist button{padding-right:7px}
-.quoteLink{display:inline-block;font:700 13px var(--type);padding:10px 0;border-bottom:2px solid var(--signal);color:var(--ink)}
+#companyQuote { width: min(100%,304px); }
+#companyQuote iframe { display: block; width: 100%; border: 0; }
+.quoteSources { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.quoteSources > a { font-size: 12px; }
+.savedClose { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; color: var(--ink); }
+.savedClose strong { font-variant-numeric: tabular-nums; }
+.quoteSources .savedClose small { font-size: 11px; }
 
 .edition{display:grid;grid-template-columns:1.12fr 1fr;gap:32px;margin:26px 0 34px}
 .edition h2{margin:9px 0 12px;font-size:clamp(24px,2.5vw,35px);line-height:1.06}
@@ -177,7 +184,11 @@ div.swing{grid-template-columns:44px 1fr 78px}
 .edition>section+section{margin-top:0!important}
 .newsline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;text-align:left;border:0;border-block:1px solid var(--rule);width:100%;font-size:14px;padding:11px 0;margin-top:12px}
 .newsline small{font:700 12px var(--type);color:var(--accent-text)}
-@media(max-width:760px){.newsline{gap:4px;font-size:13px}.mast:has(.quoteLink){display:flex;align-items:center;gap:6px}.mast:has(.quoteLink) h1{font-size:32px}.quoteLink{font-size:11px}}
+@media(max-width:760px){
+ .newsline{gap:4px;font-size:13px}
+ .companyMast{display:block}
+ .companyMast h1{font-size:32px}
+}
 
 /* The same links form either a full row or a compact disclosure. */
 #tabs{gap:0;z-index:10}
@@ -598,13 +609,47 @@ function readMetric(k){
  $('chart').innerHTML=historyPanel()
  $('chart').scrollIntoView({block:'start'})
 }
+const savedCompanyClose={
+ price:24.28,
+ date:'2026-12-31',
+ label:'Dec 31, 2026',
+ source:'https://stockanalysis.com/quote/tsx/PMZ.UN/history/'
+}
+const companyQuotePage='https://www.tradingview.com/symbols/TSX-PMZ.UN/'
+const companyQuoteOrigin='https://www.tradingview-widget.com'
+
+function companyQuote(){
+ const online=/^https?:$/.test(window.location?.protocol||'')&&window.navigator?.onLine!==false
+ const saved=savedCompanyClose
+ const close=`<a class="savedClose" href="${saved.source}" target="_blank" rel="noopener noreferrer">
+ <strong>CAD $${saved.price.toFixed(2)}</strong> <small>Saved close · <time datetime="${saved.date}">${saved.label}</time></small></a>`
+ if(!online)return close
+ const config=encodeURIComponent(JSON.stringify({
+  symbol:'TSX:PMZ.UN',width:'100%',colorTheme:activeTheme==='dark'?'dark':'light',
+  isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'
+ }))
+ return `<iframe title="PMZ.UN delayed TSX quote" referrerpolicy="no-referrer"
+ sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+ src="${companyQuoteOrigin}/embed-widget/single-quote/?locale=en#${config}" width="304" height="126"></iframe>
+ <div class="quoteSources"><a href="${companyQuotePage}" target="_blank" rel="noopener noreferrer">TradingView · Delayed TSX quote</a>
+ ${close}</div>`
+}
+
+function refreshCompanyQuote(){
+ const quote=$('companyQuote')
+ if(quote?.isConnected)quote.innerHTML=companyQuote()
+}
+
+window.addEventListener?.('online',refreshCompanyQuote)
+window.addEventListener?.('offline',refreshCompanyQuote)
+
 function company(){
  const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
  const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
  const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
  const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
  const debts=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
- return `<div class="mast"><h1>Primaris REIT</h1><a class="quoteLink" target="_blank" rel="noopener noreferrer" href="https://money.tmx.com/quote/PMZ.UN">PMZ.UN on TMX ↗</a></div>
+ return `<div class="mast companyMast"><h1>Primaris REIT</h1><div id="companyQuote">${companyQuote()}</div></div>
  ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">
  <section class="leadStory">

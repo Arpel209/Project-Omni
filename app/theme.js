@@ -12,5 +12,6 @@ try{activeTheme=applyTheme(localStorage.getItem(themeStorageKey))}catch{applyThe
 
 function chooseTheme(value){
  activeTheme=applyTheme(value)
+ refreshCompanyQuote()
  try{localStorage.setItem(themeStorageKey,activeTheme)}catch{/* The current page can still use the selection. */}
 }

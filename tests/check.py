@@ -1,6 +1,8 @@
+import json
 import os
 from pathlib import Path
 import sqlite3
+from urllib.parse import unquote, urlsplit
 from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 sqlite3.connect(':memory:').executescript((root/'database/schema.sql').read_text())
@@ -10,6 +12,7 @@ with sync_playwright() as p:
         page=browser.new_page(viewport={'width':width,'height':800})
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
+        page.route('https://www.tradingview-widget.com/**',lambda route: route.abort())
         def navigate(name):
             dest=page.locator('nav').get_by_role('button',name=name,exact=True,include_hidden=True)
             if not dest.is_visible():
@@ -20,6 +23,20 @@ with sync_playwright() as p:
             assert page.get_attribute('#moreTabs','aria-expanded')=='false'
         page.goto((root/'Omni.html').as_uri())
         assert page.locator("#view input").count()==0
+        assert 'CAD $24.28' in page.inner_text('#companyQuote')
+        assert page.locator('#companyQuote time').get_attribute('datetime')=='2026-12-31'
+        frame=page.get_by_title('PMZ.UN delayed TSX quote')
+        if page.url.startswith('file:'):
+            assert frame.count()==0
+        else:
+            source=urlsplit(frame.get_attribute('src'))
+            assert source.hostname=='www.tradingview-widget.com'
+            assert json.loads(unquote(source.fragment))['symbol']=='TSX:PMZ.UN'
+            page.evaluate("Object.defineProperty(navigator,'onLine',{configurable:true,value:false});window.dispatchEvent(new Event('offline'))")
+            assert frame.count()==0
+            assert 'CAD $24.28' in page.inner_text('#companyQuote')
+            page.evaluate("delete navigator.onLine;window.dispatchEvent(new Event('online'))")
+            assert frame.count()==1
         assert page.locator(".answer").inner_text()=="+5.6%"
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.locator('#chart select').select_option('3442')
