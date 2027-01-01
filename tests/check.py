@@ -77,6 +77,16 @@ with sync_playwright() as p:
         page.locator('input').fill('5')
         assert page.inner_text('#value')=='$382.0M'
         assert '-3.33%' in page.inner_text('body')
+        assert page.get_by_text('Council adopted amended directions', exact=True).is_visible()
+        page.get_by_text('Retail sales benchmark', exact=True).click()
+        retail=page.locator('.public-evidence[open]').filter(has_text='Retail sales benchmark')
+        assert '12-month retail sales change' in retail.inner_text()
+        assert 'Toronto' in retail.inner_text()
+        page.get_by_text('Site and parcel map', exact=True).click()
+        assert page.locator('.site-evidence-map svg path').count()==4
+        page.get_by_text('Dated leasing plans', exact=True).click()
+        assert page.get_by_role('rowheader',name='0074').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         for i in range(30):
             page.select_option('#view select',index=i)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -105,6 +115,14 @@ with sync_playwright() as p:
                 assert page.locator('.brand strong').first.inner_text()=='20'
                 page.fill('[aria-label="Search brands"]','nomatchesever')
                 assert 'No matching names' in page.inner_text('#rankings')
+            if tab=='Radar':
+                page.get_by_label('Search all centres').fill('CF Market Mall')
+                page.locator('#shortlist button').first.click()
+                assert page.get_by_text('Planning Commission recommendation',exact=True).is_visible()
+                page.get_by_text('Dated leasing plans',exact=True).click()
+                assert page.get_by_role('heading',name='Changes in plan labels').is_visible()
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.get_by_label('Search all centres').fill('')
             if tab=='People':
                 assert page.locator('#roster button').count()==30
                 page.locator('#roster button').first.click()
@@ -119,7 +137,13 @@ with sync_playwright() as p:
                 assert page.locator("#roster button").count()>1
                 page.evaluate("needle='';person(-1)")
             if tab=='Forecast':
+                _, five, ten = page.evaluate('publicData.bonds.rows.at(-1)')
+                assert f'5.00% · {round((5-five)*100):+d} bps' in page.inner_text('#refinanceSpreads')
+                page.get_by_label('Refinancing benchmark term').select_option('2')
+                assert f'5.00% · {round((5-ten)*100):+d} bps' in page.inner_text('#refinanceSpreads')
                 page.locator('.editModel summary').first.click()
+                page.locator('input').nth(3).fill('6')
+                assert f'6.00% · {round((6-ten)*100):+d} bps' in page.inner_text('#refinanceSpreads')
                 value=page.inner_text('#bridge b:first-of-type')
                 page.locator('input').nth(1).fill('5')
                 assert value!=page.inner_text('#bridge b:first-of-type')

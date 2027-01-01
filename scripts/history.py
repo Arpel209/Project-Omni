@@ -58,7 +58,7 @@ def pack(x):
     return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c').replace('>',r'\u003e').replace('&',r'\u0026')
 def publish():
     q=imports()
-    for name in ('reports','pages','directories','rosters','competition','signals','language'):
+    for name in ('reports','pages','directories','rosters','competition','signals','language','publicData'):
         q[name]=json.loads((root/'database'/(name+'.json')).read_text())
     timeline={}
     for pid,k,d,v,src,grade in db.execute("SELECT property_id,metric,period_end,value,source,evidence FROM observation ORDER BY period_end,metric"):
