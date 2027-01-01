@@ -25,6 +25,35 @@ with sync_playwright() as p:
         page.locator('#chart select').select_option('3442')
         page.locator('.plot button').nth(6).click()
         assert '-13.68M' in page.inner_text('#readout')
+        theme=page.get_by_role('combobox',name='Theme',exact=True)
+        assert theme.locator('option').count()==4
+        market=page.locator('body').evaluate('el=>getComputedStyle(el).backgroundColor')
+        palettes={market}
+        for choice in ('dark','retro','newsprint'):
+            theme.select_option(choice)
+            assert page.locator('html').get_attribute('data-theme')==choice
+            palettes.add(page.locator('body').evaluate('el=>getComputedStyle(el).backgroundColor'))
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert len(palettes)==4
+        theme.select_option('retro')
+        page.reload()
+        assert theme.input_value()=='retro'
+        assert page.locator('html').get_attribute('data-theme')=='retro'
+        navigate('News')
+        assert page.get_by_role('heading',name='News',exact=True).is_visible()
+        assert page.locator('.headlineLead a').count()==1
+        assert page.locator('.headlineLead a').get_attribute('href').startswith('https://')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.screenshot(path=f'/tmp/OmniNewsRetro{width}.png')
+        news=page.get_by_role('group',name='Filter news')
+        news.get_by_role('button',name='Primaris',exact=True).click()
+        assert news.get_by_role('button',name='Primaris',exact=True).get_attribute('aria-pressed')=='true'
+        assert page.locator('.headline p').count()>0
+        assert all('Issuer release' in text or 'issuer release' in text for text in page.locator('.headline p').all_text_contents())
+        news.get_by_role('button',name='Deals',exact=True).click()
+        assert page.locator('.headlineLead').count()==1
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        theme.select_option('market')
         navigate('Asset')
         assert page.inner_text('#value')=='$318.3M'
         page.locator('.editModel summary').first.click()
@@ -32,7 +61,7 @@ with sync_playwright() as p:
         assert page.inner_text('#value')=='$382.0M'
         assert '-3.33%' in page.inner_text('body')
         for i in range(30):
-            page.select_option('select',index=i)
+            page.select_option('#view select',index=i)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         navigate('Portfolio')
         assert page.locator('#list button').count()==30
@@ -78,7 +107,7 @@ with sync_playwright() as p:
                 page.locator('input').nth(1).fill('5')
                 assert value!=page.inner_text('#bridge b:first-of-type')
             if tab=='Filings':
-                page.locator('select').first.select_option('0')
+                page.locator('#view select').first.select_option('0')
                 assert '2022Q1' in page.inner_text('body')
             if tab=='NAV':
                 page.locator('.editModel summary').first.click()
@@ -89,7 +118,7 @@ with sync_playwright() as p:
                 assert page.inner_text('#summary b')==old
             if tab=='Map':
                 page.get_by_text('Ontario',exact=True).click()
-                page.select_option('select','psf')
+                page.select_option('#view select','psf')
                 page.locator('svg g').first.click()
                 page.get_by_text('Clear selection').click()
             if tab=='Watch':

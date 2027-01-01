@@ -20,7 +20,7 @@ function historyPanel(){
  const values=series[trend], max=Math.max(...values),min=Math.min(0,...values)
  const pos=v=>100*(v-min)/(max-min)
  return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
- <div class="plot">${values.map((v,i)=>`<button aria-label="${periods[i]} ${display(trend,v)}" onclick="flash(${i})"><span style="height:${Math.abs(pos(v)-pos(0))}%;bottom:${pos(Math.min(v,0))}%;background:${v<0?'#ac5634':i===7?'#fa4921':'#202833'}"></span><small>${periods[i].replace(' ','<br>')}</small></button>`).join('')}</div>
+ <div class="plot">${values.map((v,i)=>`<button aria-label="${periods[i]} ${display(trend,v)}" onclick="flash(${i})"><span style="height:${Math.abs(pos(v)-pos(0))}%;bottom:${pos(Math.min(v,0))}%;background:${v<0?'var(--down)':i===7?'var(--signal)':'var(--ink)'}"></span><small>${periods[i].replace(' ','<br>')}</small></button>`).join('')}</div>
  <div id="readout">${reading(7)}</div><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
 }
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
@@ -36,9 +36,9 @@ function occupancyPlot(){
  const x=i=>14+40*i,y=v=>12+(97-v)*9
  const points=key=>series[key].map((v,i)=>x(i)+','+y(v))
  return `<svg viewBox="0 0 350 155" role="img" aria-label="Committed and in-place occupancy over eight quarters">
- ${[86,90,94].map(t=>`<path d="M14 ${y(t)}H298" stroke="#d4d3cb"/><text x="310" y="${y(t)+4}">${t}%</text>`).join('')}
- <polygon points="${points(3437).concat(points(3436).reverse()).join(' ')}" fill="#f6d9c9"/>
- ${[3437,3436].map((k,i)=>`<polyline fill="none" stroke="${i?'#182230':'#db4719'}" stroke-width="2.8" points="${points(k).join(' ')}"/><circle cx="294" cy="${y(series[k][7])}" r="4" fill="${i?'#182230':'#db4719'}"/>`).join('')}
+ ${[86,90,94].map(t=>`<path d="M14 ${y(t)}H298" stroke="var(--rule)"/><text x="310" y="${y(t)+4}">${t}%</text>`).join('')}
+ <polygon points="${points(3437).concat(points(3436).reverse()).join(' ')}" fill="var(--chart-band)"/>
+ ${[3437,3436].map((k,i)=>`<polyline fill="none" stroke="${i?'var(--ink)':'var(--accent-text)'}" stroke-width="2.8" points="${points(k).join(' ')}"/><circle cx="294" cy="${y(series[k][7])}" r="4" fill="${i?'var(--ink)':'var(--accent-text)'}"/>`).join('')}
  <text x="14" y="145">Q4 24</text><text x="153" y="145">Q4 25</text><text x="262" y="145">Q3 26</text></svg>`
 }
 function readMetric(k){
@@ -79,13 +79,13 @@ function company(){
  <button class="jump" onclick="show(9)">Compare filings →</button></section>
  <section><em>04　/　Portfolio</em><h2>Which malls gained ground?</h2>
  <p>Same-store sales productivity rose at ${rows.filter(r=>r[1]>0).length} of ${rows.length} comparable malls in the year to August 2026. The gap between the strongest and weakest was ${(best[1]-worst[1]).toFixed(1)} points.</p>
- ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:#d24922':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
+ ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:var(--down)':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
  <button class="jump" onclick="scoreBy='growth';inspect(0)">Rank every comparable mall →</button></section></div>
  <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Ranked for seller research. Compare annual CRU sales with the $100M hurdle. No verified Primaris bids in this review.</p>
  ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small><small>${dealSummary(r)}</small></div>→</button>`).join('')}
  <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
  <section><em>06　/　Source updates</em><h2>What changed?</h2>
- ${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
+ <button class="jump" onclick="show(15)">Browse recent news →</button>${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
  <div class="edition"><section id="chart">${historyPanel()}</section><section><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
  ${debts.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
  <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>

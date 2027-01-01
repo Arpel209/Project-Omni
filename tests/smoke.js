@@ -132,3 +132,21 @@ const halfDeal=run('dealMath(0,radarPurchase,500000)')
 assert.equal(halfDeal.noi,12.5)
 assert.ok(Math.abs(halfDeal.loan-12.5/0.07*0.6)<1e-9)
 assert.ok(Math.abs(halfDeal.ffo-((1.96*150.285+12.5-halfDeal.loan*0.05)/(150.285+(halfDeal.price-halfDeal.loan)/22.2)))<1e-9)
+
+assert.equal(run("applyTheme('invalid')"),'market')
+assert.equal(run("newsUrl('javascript:alert(1)',true)"),'')
+assert.equal(run("newsUrl('https://news.google.com.evil.example/rss/articles/a',false)"),'')
+assert.equal(run("newsUrl('https://news.google.com/rss/articles/a',false)"),'https://news.google.com/rss/articles/a')
+const sampleNews=run(`newsSnapshot(['2026-12-31','2026-12-31',[
+ ['https://investors.primarisreit.com/recent','2026-12-10','Recent update'],
+ ['https://investors.primarisreit.com/duplicate','2026-12-08','Recent update'],
+ ['https://investors.primarisreit.com/old','2026-06-01','Old update'],
+ ['https://investors.primarisreit.com/future','2027-01-03','Undated snapshot update']
+]],{a:['2026-12-30','2026-12-30',[
+ ['2026-12-30','2026-12-30','Capital event','Mall refinancing','https://news.google.com/rss/articles/a']
+]]},[{id:'a',name:'Example Mall'}])`)
+assert.equal(sampleNews.asOf,'2026-12-31')
+assert.equal(sampleNews.stories.length,2)
+assert.equal(sampleNews.stories[0].topic,'capital')
+assert.equal(sampleNews.stories[1].title,'Recent update')
+assert.equal(run('newsSnapshot(null,{},[]).stories.length'),0)
