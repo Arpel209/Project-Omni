@@ -8,7 +8,7 @@ const metrics={
  3438:['Total assets','m'],3439:['Liabilities','m'],3434:['Property count','']
 }
 const periods=['Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26']
-let trend=3450
+let trend=3450,trendPoint=7
 function display(k,v){
  const unit=metrics[k][1]
  if(unit==='M')return '$'+(v/1000).toFixed(2)+'M'
@@ -19,12 +19,12 @@ function display(k,v){
 function historyPanel(){
  const values=series[trend], max=Math.max(...values),min=Math.min(0,...values)
  const pos=v=>100*(v-min)/(max-min)
- return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
+ return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;trendPoint=7;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
  <div class="plot">${values.map((v,i)=>`<button aria-label="${periods[i]} ${display(trend,v)}" onclick="flash(${i})"><span style="height:${Math.abs(pos(v)-pos(0))}%;bottom:${pos(Math.min(v,0))}%;background:${v<0?'var(--down)':i===7?'var(--signal)':'var(--ink)'}"></span><small>${periods[i].replace(' ','<br>')}</small></button>`).join('')}</div>
- <div id="readout">${reading(7)}</div><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
+ <div id="readout">${reading(trendPoint)}</div><button class="jump" onclick="openFilingTrend(trend,quarters.length-series[trend].length+trendPoint)">Explore all quarters →</button><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
 }
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
-function flash(i){$('readout').innerHTML=reading(i)}
+function flash(i){trendPoint=i;$('readout').innerHTML=reading(i)}
 function operatingReadout(){
  const growth=k=>delta(series[k][7],series[k][3])
  const occupied=series[3436],signed=series[3437]
@@ -43,6 +43,7 @@ function occupancyPlot(){
 }
 function readMetric(k){
  trend=k
+ trendPoint=7
  $('chart').innerHTML=historyPanel()
  $('chart').scrollIntoView({block:'start'})
 }

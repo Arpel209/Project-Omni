@@ -46,6 +46,7 @@ function show(tab=0){
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
+ if(tab===9)positionFilingTrend()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
  if(tab===15)renderNews()

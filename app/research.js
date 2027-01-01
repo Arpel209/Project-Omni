@@ -35,7 +35,15 @@ function dossier(){
  const rows=Object.entries({occupancy:'In-place occupancy',cash_noi:'Gross cash NOI',productivity:'Productivity',sales:'Retail sales'}).map(([k,title])=>{
  const h=history[k]
  if(!h)return line(title,'Unavailable')
- return `<details><summary>${title} · ${h.length} observations</summary>${[...h].reverse().map(([d,v,s,g])=>line(d+' <a href="'+sources[s][0]+'" target="_blank" rel="noopener">↗</a>',(g==='forecast'?'Est. ':'')+({occupancy:v+'%',cash_noi:'$'+v+'M',productivity:price(v)+'/ft²',sales:'$'+(v/1000).toFixed(3)+'M'})[k])).join('')}</details>`
+ const max=Math.max(...h.map(([,value])=>Math.abs(value)),.001)
+ return `<details><summary>${title} · ${h.length} observations</summary>
+ <div class="metricBars">
+ ${[...h].reverse().map(([date,value,source,grade])=>{
+  const label={occupancy:value+'%',cash_noi:'$'+value+'M',productivity:price(value)+'/ft²',sales:'$'+(value/1000).toFixed(3)+'M'}[k]
+  return `<div class="metricBar ${grade==='forecast'?'estimatedBar':''}">${sourceLink(sources[source][0],date)}
+  ${h.length>1?signedBar(value,max,false):'<span></span>'}
+  <strong>${grade==='forecast'?'Est. ':''}${label}</strong></div>`
+ }).join('')}</div></details>`
  }).join('')
  return `<div class="grid"><section><em>Document history</em><h2>Reported metrics</h2>${rows}<small>Sales and NOI use rolling years. Nearby periods overlap. Select a metric to inspect dates and evidence.</small></section>
  <section><em>Site file</em><h2>${locations[a.id][4]}</h2>

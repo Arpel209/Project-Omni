@@ -97,16 +97,17 @@ const targets=[
  ['CF Polo Park','Winnipeg',1094230,1149,'May 2025','pmz-kildonan-place'],
  ['CF Market Mall','Calgary',919430,1048,'Sep 2024','pmz-sunridge-mall']
 ]
+const dealBaseFfo=1.96
 function dealMath(index,p,area=targets[index][2]){
  const [rent,cap,debt,cost,issue,premium]=p
  const noi=area*rent/1e6,value=noi*100/cap,price=value*(1+premium/100)
  const loan=price*debt/100,units=(price-loan)/issue
- const ffo=(1.96*base.units+noi-loan*cost/100)/(base.units+units)
+ const ffo=(dealBaseFfo*base.units+noi-loan*cost/100)/(base.units+units)
  return {noi,value,price,loan,units,ffo,nav:(base.net+value-loan)/(base.units+units),ltv:(2165+loan)/(base.properties+value)*100}
 }
 function dealView(area,terms=purchase){
  const d=dealMath(dealIndex,terms,area)
- return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,1.96))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>1.96?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
+ return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,dealBaseFfo))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>dealBaseFfo?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
 }
 function deals(){
  const [name,city,area,sales,date,id]=targets[dealIndex],a=assets.find(a=>a.id===id)
@@ -124,6 +125,43 @@ const usMallPeers=[
  ['Simon Property Group','https://investors.simon.com/financials/quarterly-results'],
  ['Macerich','https://investing.macerich.com/financial-information/quarterly-results']
 ]
+let peerChartMetric='occupancy',peerFocus=0
+function signedBar(value,extent,diverging=true){
+ const width=(diverging?50:100)*Math.abs(value)/extent
+ const start=diverging?(value<0?50-width:50):0
+ return `<span class="metricTrack ${diverging?'signedTrack':''}" aria-hidden="true"><i class="${value<0?'negative':''}" style="left:${start}%;width:${width}%"></i></span>`
+}
+function peerChart(){
+ const occupancy=peerChartMetric==='occupancy'
+ const index=occupancy?1:2
+ const extent=occupancy?100:Math.max(...peerRows.map(row=>Math.abs(row[index])),1)
+ const valueText=value=>occupancy?value.toFixed(1)+'%':pct(value)
+ return `<div class="metricBars" role="group" aria-label="${occupancy?'Reported occupancy by REIT':'Annual FFO per unit growth by REIT'}">
+ ${peerRows.map((row,i)=>`<button type="button" class="metricBar ${i===0?'referenceBar':''}"
+ aria-pressed="${i===peerFocus}" onclick="pickPeer(${i},this)">
+ <span>${row[0]}</span>${signedBar(row[index],extent,!occupancy)}<strong>${valueText(row[index])}</strong></button>`).join('')}
+ </div>`
+}
+function peerChartDetail(){
+ const [name,occupancy,growth,occBasis,ffoBasis,url]=peerRows[peerFocus]
+ const occupied=peerChartMetric==='occupancy'
+ const value=occupied?occupancy.toFixed(1)+'%':pct(growth)
+ const basis=occupied?occBasis:ffoBasis
+ const gap=occupied?occupancy-peerRows[0][1]:growth-peerRows[0][2]
+ return `<div class="row"><h3>${name} · ${value}</h3>${sourceLink(url,'Source')}</div>
+ <p>${basis}${peerFocus?' · '+pp(gap)+' vs. the published Primaris figure':''}</p>`
+}
+function changePeerMetric(metric){
+ peerChartMetric=metric
+ $('peerBars').innerHTML=peerChart()
+ $('peerReadout').innerHTML=peerChartDetail()
+}
+function pickPeer(index,button){
+ peerFocus=index
+ $('peerBars').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false')
+ button.setAttribute('aria-pressed','true')
+ $('peerReadout').innerHTML=peerChartDetail()
+}
 function peerSnapshot(){
  const [pmz,...others]=peerRows
  const lo=Math.min(...others.map(row=>row[1])),hi=Math.max(...others.map(row=>row[1]))
@@ -134,9 +172,13 @@ function peerSnapshot(){
  RioCan’s retail-only committed occupancy gives a retail comparison (${pp(pmz[1]-rio[1])} for PMZ).
  Grocery-anchored, mixed and enclosed-mall portfolios have different vacancy profiles.</p>
  <p>Primaris grew diluted FFO per unit ${pct(pmz[2])} year over year. The growth gap to Choice’s reported diluted FFO per unit was ${growthGap}. Check FFO adjustments, financing and new units before attributing the gap to property operations.</p>
+ <label>Metric <select aria-label="REIT comparison metric" onchange="changePeerMetric(this.value)">
+ ${options({occupancy:'Reported occupancy',growth:'FFO per unit growth'},peerChartMetric)}</select></label>
+ <div id="peerBars">${peerChart()}</div><div id="peerReadout" class="drillReadout" aria-live="polite">${peerChartDetail()}</div>
+ <details><summary>All peer figures and reporting definitions</summary>
  <div class="comparisonScroll" role="region" aria-label="Canadian REIT metrics" tabindex="0"><table class="comparisonTable">
  <thead><tr><th scope="col">REIT and source</th><th scope="col">Occupancy</th><th scope="col">FFO per unit growth</th></tr></thead>
- <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div>`
+ <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div></details>`
 }
 function pmzPeerTrend(){
  const keys=[3437,3450,3455,3451]

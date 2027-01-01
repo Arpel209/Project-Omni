@@ -308,3 +308,52 @@ nav button.active:hover{color:var(--ink)}
  .headerTools b{display:none}
  .themeControl select,.newsFilters button{min-height:44px}
 }
+
+/* Interactive evidence */
+#filingTrend,#filingComparison{scroll-margin-top:65px}
+.quarterScroll{position:relative;max-width:100%;overflow-x:auto;padding:5px 5px 9px}
+.quarterMarks{
+ position:relative;display:grid;grid-template-columns:repeat(19,minmax(40px,1fr));
+ gap:3px;min-width:814px;padding-bottom:33px
+}
+.quarterMarks:before{
+ content:"";position:absolute;top:var(--zero);left:0;right:0;border-top:1px solid var(--rule);
+ pointer-events:none
+}
+.quarterMarks button{
+ position:relative;height:126px;padding:0;border:0;border-radius:0;background:transparent
+}
+.quarterMarks button:hover,.quarterMarks button[aria-pressed="true"]{background:var(--hover)}
+.quarterMarks button i{
+ position:absolute;top:var(--bar-top);height:max(2px,var(--bar-height));left:20%;width:60%;
+ background:var(--muted);pointer-events:none
+}
+.quarterMarks button i.negative,.metricTrack i.negative{background:var(--down)}
+.quarterMarks button[aria-pressed="true"] i{background:var(--signal)}
+.quarterMarks button small{position:absolute;top:100%;inset-inline:0;font:11px/1.35 var(--type);padding-top:4px}
+.quarterMarks button[aria-pressed="true"] small{color:var(--accent-text);font-weight:700}
+.drillReadout{border-left:3px solid var(--signal);padding:8px 12px;background:var(--surface);margin:10px 0}
+.drillReadout h3,.drillReadout p{margin:4px 0}
+.drillReadout .chips{margin:8px 0 0}
+.metricBars{display:grid;gap:2px;margin-top:10px}
+.metricBar{
+ display:grid;align-items:center;width:100%;text-align:left;
+ grid-template-columns:minmax(90px,1fr) minmax(30px,2fr) minmax(50px,auto);
+ gap:8px;border:0;border-bottom:1px solid var(--rule);padding:8px 4px
+}
+.metricBar strong{font:700 14px/1.2 var(--type);text-align:right;overflow-wrap:normal}
+.metricBar strong small{font-size:11px;font-weight:400}
+.metricBar[aria-pressed="true"]{background:var(--hover)}
+.metricBar>span:first-child{overflow-wrap:anywhere}
+.metricTrack{display:block;position:relative;height:9px;background:var(--track)}
+.metricTrack i{position:absolute;display:block;height:100%;background:var(--muted)}
+.metricTrack.signedTrack:after{content:"";position:absolute;left:50%;height:15px;top:-3px;border-left:1px solid var(--ink)}
+.metricBar.referenceBar .metricTrack i{background:var(--accent-text)}
+.metricBar.estimatedBar .metricTrack i{background:repeating-linear-gradient(45deg,var(--down) 0 3px,var(--track) 3px 6px)}
+.rateSensitivity{margin-top:20px;border-top:1px solid var(--rule)}
+.rateSensitivity h3{margin-bottom:0}
+@media(max-width:540px){
+ .metricBar{gap:6px;font-size:13px}
+ .metricBar strong{font-size:12px}
+ #dossier .metricBar{grid-template-columns:minmax(58px,auto) minmax(36px,1fr) minmax(64px,auto)}
+}

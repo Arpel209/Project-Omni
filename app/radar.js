@@ -71,10 +71,30 @@ function updateRadarUnderwriting(form){
  radarPurchase.splice(0,radarPurchase.length,...inputs.map(input=>input.valueAsNumber))
  $('underwriting').innerHTML=underwriting()
 }
+function borrowingScenarios(area,terms){
+ const current=terms[3]
+ const candidates=[Math.max(0,current-1),current,Math.min(20,current+1)]
+ return [...new Set(candidates.map(value=>+value.toFixed(2)))].map(rate=>{
+  const adjusted=[...terms]
+  adjusted[3]=rate
+  const {ffo}=dealMath(dealIndex,adjusted,area)
+  return {rate,ffo,change:ffo-dealBaseFfo}
+ })
+}
+function borrowingSensitivity(area,terms){
+ const cases=borrowingScenarios(area,terms)
+ const extent=Math.max(...cases.map(row=>Math.abs(row.change)),.001)
+ return `<div class="rateSensitivity"><h3>Borrowing rate sensitivity</h3>
+ <p>Changes to annual FFO per unit versus the ${dollars(dealBaseFfo)} no-deal midpoint. Other inputs stay fixed.</p>
+ <div class="metricBars" role="group" aria-label="Illustrative FFO change by borrowing rate">
+ ${cases.map(({rate,ffo,change})=>`<div class="metricBar ${rate===terms[3]?'referenceBar':''}">
+ <span>${rate.toFixed(1)}%${rate===terms[3]?'<small>Current rate</small>':''}</span>
+ ${signedBar(change,extent)}<strong>${change>=0?'+':'−'}$${Math.abs(change).toFixed(3)}<small> $${ffo.toFixed(3)} FFO</small></strong></div>`).join('')}
+ </div></div>`
+}
 function underwriting(){
- const area=rival().area
- const stake=radarPurchase[6]
- return dealView(area*stake/100,radarPurchase)
+ const area=rival().area*radarPurchase[6]/100
+ return dealView(area,radarPurchase)+borrowingSensitivity(area,radarPurchase)
 }
 function radarDealControls(r){
  if(!r.area)return ''

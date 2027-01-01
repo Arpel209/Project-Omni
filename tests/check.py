@@ -25,6 +25,20 @@ with sync_playwright() as p:
         page.locator('#chart select').select_option('3442')
         page.locator('.plot button').nth(6).click()
         assert '-13.68M' in page.inner_text('#readout')
+        page.get_by_role('button',name='Explore all quarters →').click()
+        assert page.locator('#filingPlot button').count()==19
+        assert '2026Q2' in page.inner_text('#filingPick')
+        page.get_by_role('combobox',name='Filing chart metric').select_option('3437')
+        first=page.locator('#filingPlot button').first
+        first.click()
+        assert first.get_attribute('aria-pressed')=='true'
+        assert '2022Q1' in page.inner_text('#filingPick')
+        assert 'Earlier quarter unavailable' in page.inner_text('#filingPick')
+        assert page.locator('#filingPick a').get_attribute('href').startswith('https://')
+        page.get_by_role('button',name='Use as From quarter').click()
+        assert page.locator('#filingFrom').input_value()=='0'
+        assert page.locator('#filingComparisonBody a').first.inner_text()=='2022Q1 ↗'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         theme=page.get_by_role('combobox',name='Theme',exact=True)
         assert theme.locator('option').count()==4
         market=page.locator('body').evaluate('el=>getComputedStyle(el).backgroundColor')
@@ -56,6 +70,9 @@ with sync_playwright() as p:
         theme.select_option('market')
         navigate('Asset')
         assert page.inner_text('#value')=='$318.3M'
+        observed=page.get_by_text('In-place occupancy ·',exact=False).first
+        observed.click()
+        assert observed.locator('..').locator('a').count()>1
         page.locator('.editModel summary').first.click()
         page.locator('input').fill('5')
         assert page.inner_text('#value')=='$382.0M'
@@ -107,7 +124,7 @@ with sync_playwright() as p:
                 page.locator('input').nth(1).fill('5')
                 assert value!=page.inner_text('#bridge b:first-of-type')
             if tab=='Filings':
-                page.locator('#view select').first.select_option('0')
+                page.locator('#filingFrom').select_option('0')
                 assert '2022Q1' in page.inner_text('body')
             if tab=='NAV':
                 page.locator('.editModel summary').first.click()
@@ -149,6 +166,11 @@ with sync_playwright() as p:
             if tab==4:
                 scorecard=page.locator('#peerScorecard')
                 assert 'SmartCentres' in scorecard.inner_text()
+                scorecard.get_by_role('combobox',name='REIT comparison metric').select_option('growth')
+                scorecard.get_by_role('button',name='Choice Properties',exact=False).click()
+                assert 'Choice Properties' in page.inner_text('#peerReadout')
+                assert 'Diluted FFO' in page.inner_text('#peerReadout')
+                assert page.locator('#peerReadout a').get_attribute('href').startswith('https://')
                 scorecard.get_by_text('Three-year trends and financing capacity',exact=True).click()
                 assert '2024' in scorecard.inner_text()
                 scorecard.get_by_text('U.S. mall operating benchmarks',exact=True).click()
@@ -165,6 +187,10 @@ with sync_playwright() as p:
                 page.locator('#shortlist button').first.click()
                 page.locator('#dossier summary').last.click()
                 initial=page.inner_text('#underwriting')
+                assert page.locator('.rateSensitivity .metricBar').count()==3
+                page.get_by_role('spinbutton',name='Borrowing rate (%)',exact=True).fill('20')
+                assert page.locator('.rateSensitivity .metricBar').count()==2
+                assert '20.0%' in page.inner_text('.rateSensitivity')
                 page.locator('#dossier input').last.fill('15')
                 assert page.inner_text('#underwriting')!=initial
                 page.locator('#dossier input').last.fill('0')

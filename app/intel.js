@@ -112,10 +112,79 @@ function comparison(){
   return '<details><summary>'+name+'　'+(delta>0?'+':'')+(metrics[k][1]==='%'?delta+' pp':display(k,delta))+'</summary>'+line(a,display(k,x))+line(b,display(k,y))+'<button onclick="trend='+k+';show(0)">Recent chart</button></details>'
  }).join('')+'<h2>Locate disclosures</h2><p>PDF page links by keyword. Document length and type vary. Partial indexes can miss mentions.</p>'+['Bay space','Outlook','Transactions','Refinancing','Legal','Development'].map(t=>'<details><summary>'+t+'</summary>'+line(a,evidence(a,t))+line(b,evidence(b,t))+'</details>').join('')
 }
+let filingMetric=3450,filingPoint=quarters.length-1
+
+function filingSeries(){
+ return early[filingMetric].concat(series[filingMetric])
+}
+function filingPointDetail(values=filingSeries()){
+ const quarter=quarters[filingPoint],value=values[filingPoint],previous=values[filingPoint-1]
+ const change=Number.isFinite(previous)?+(value-previous).toFixed(4):null
+ const changeText=change===null?'Earlier quarter unavailable':
+  (change>0?'+':'')+(metrics[filingMetric][1]==='%'?change+' pp':display(filingMetric,change))
+ return `<div class="row"><h3>${quarter} · ${display(filingMetric,value)}</h3>${quarterLink(quarter)}</div>
+ <p>${metrics[filingMetric][0]} · Change from prior quarter: ${changeText}</p>
+ <div class="chips"><button onclick="setFilingEndpoint('from')">Use as From quarter</button>
+ <button onclick="setFilingEndpoint('to')">Use as To quarter</button></div>`
+}
+function filingMarks(){
+ const values=filingSeries()
+ const low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1
+ const zero=100*high/span
+ return `<div class="quarterMarks" style="--zero:${1.26*zero}px">
+ ${values.map((v,i)=>`<button type="button" aria-pressed="${i===filingPoint}" aria-label="${quarters[i]} · ${display(filingMetric,v)}"
+ onclick="selectFilingPoint(${i},this)"><i style="--bar-top:${100*(high-Math.max(v,0))/span}%;--bar-height:${100*Math.abs(v)/span}%" class="${v<0?'negative':''}"></i>
+ <small>${quarters[i].slice(2,4)}<br>${quarters[i].slice(4)}</small></button>`).join('')}
+ </div>`
+}
+function filingTrend(){
+ const labels=Object.fromEntries(Object.entries(metrics).map(([key,[label]])=>[key,label]))
+ return `<section id="filingTrend"><h2>19-quarter trend</h2>
+ <label>Metric <select aria-label="Filing chart metric" onchange="changeFilingMetric(+this.value)">${options(labels,String(filingMetric))}</select></label>
+ <p>Select a quarter to see its filing and use it in the comparison below. Swipe across earlier years on small screens.</p>
+ <div id="filingPlot" class="quarterScroll" role="region" aria-label="Quarterly metric chart" tabindex="0">${filingMarks()}</div>
+ <div id="filingPick" class="drillReadout" aria-live="polite">${filingPointDetail()}</div></section>`
+}
+function changeFilingMetric(metric){
+ filingMetric=metric
+ const plot=$('filingPlot'),left=plot.scrollLeft
+ plot.innerHTML=filingMarks()
+ plot.scrollLeft=left
+ $('filingPick').innerHTML=filingPointDetail()
+}
+function positionFilingTrend(){
+ const plot=$('filingPlot'),button=plot.querySelector?.('[aria-pressed="true"]')
+ if(button)plot.scrollLeft=button.offsetLeft-plot.clientWidth/2
+}
+function selectFilingPoint(index,button){
+ filingPoint=index
+ $('filingPlot').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false')
+ button.setAttribute('aria-pressed','true')
+ $('filingPick').innerHTML=filingPointDetail()
+}
+function openFilingTrend(metric,index=quarters.length-1){
+ filingMetric=metric
+ filingPoint=index
+ show(9)
+ $('filingTrend').scrollIntoView({block:'start'})
+ $('filingTrend').querySelector('select').focus({preventScroll:true})
+}
+function setFilingEndpoint(endpoint){
+ if(endpoint==='from')fromQ=filingPoint
+ else toQ=filingPoint
+ refreshFilingComparison()
+ $('filingComparison').scrollIntoView({block:'start'})
+ $(endpoint==='from'?'filingFrom':'filingTo').focus({preventScroll:true})
+}
+function refreshFilingComparison(){
+ $('filingFrom').value=String(fromQ)
+ $('filingTo').value=String(toQ)
+ $('filingComparisonBody').innerHTML=comparison()
+}
 function filings(){
  const choices=Object.fromEntries(quarters.map((q,i)=>[i,q]))
  const ytd=series[3450].slice(5,8).reduce((s,v)=>s+v,0)
- return '<h1>Filing comparison</h1><details><summary>Historical unit price vs NAV · Q1 2022 – Q3 2026</summary>'+marketStrip()+'</details><p>19 quarters · 20 measures · CAD. Reviewed tables from '+quarterLink('2023Q4')+' (PDF 83), '+quarterLink('2024Q4')+' (96) and '+quarterLink('2026Q3')+' (§11). Historical definitions can change.</p><section><h2>2026 guidance check</h2>'+line('Annual FFO / unit','$1.83–1.88')+line('Q1–Q3 sum',dollars(ytd))+line('Implied Q4',dollars(1.83-ytd)+' – '+dollars(1.88-ytd))+'<p>Full-year results pending. Approximation using rounded quarters with different unit counts.</p><button onclick="show(10)">Model 2027–35</button></section><section><label>From <select onchange="fromQ=+this.value;show(9)">'+options(choices,String(fromQ))+'</select></label> <label>To <select onchange="toQ=+this.value;show(9)">'+options(choices,String(toQ))+'</select></label>'+comparison()+'</section><section><h2>Document archive</h2>'+quarters.slice().reverse().map(q=>line(quarterLink(q),!pages[q]?'Index pending':pages[q].partial?'Partial index':'Indexed')).join('')+'<p>Quarterly or annual reports and earnings releases. New issuer announcements require review.</p><button onclick="watch(\'Primaris\')">Check latest announcements</button></section>'
+ return '<h1>Filing comparison</h1><details><summary>Historical unit price vs NAV · Q1 2022 – Q3 2026</summary>'+marketStrip()+'</details><p>19 quarters · 20 measures · CAD. Reviewed tables from '+quarterLink('2023Q4')+' (PDF 83), '+quarterLink('2024Q4')+' (96) and '+quarterLink('2026Q3')+' (§11). Historical definitions can change.</p><section><h2>2026 guidance check</h2>'+line('Annual FFO / unit','$1.83–1.88')+line('Q1–Q3 sum',dollars(ytd))+line('Implied Q4',dollars(1.83-ytd)+' – '+dollars(1.88-ytd))+'<p>Full-year results pending. Approximation using rounded quarters with different unit counts.</p><button onclick="show(10)">Model 2027–35</button></section>'+filingTrend()+'<section id="filingComparison"><h2>Compare two quarters</h2><label>From <select id="filingFrom" onchange="fromQ=+this.value;refreshFilingComparison()">'+options(choices,String(fromQ))+'</select></label> <label>To <select id="filingTo" onchange="toQ=+this.value;refreshFilingComparison()">'+options(choices,String(toQ))+'</select></label><div id="filingComparisonBody">'+comparison()+'</div></section><section><h2>Document archive</h2>'+quarters.slice().reverse().map(q=>line(quarterLink(q),!pages[q]?'Index pending':pages[q].partial?'Partial index':'Indexed')).join('')+'<p>Quarterly or annual reports and earnings releases. New issuer announcements require review.</p><button onclick="watch(\'Primaris\')">Check latest announcements</button></section>'
 }
 function mallKey(a){return ['Dufferin','Devonshire','Conestoga'].find(k=>a.name.startsWith(k))||a.id}
 function statusText(f){

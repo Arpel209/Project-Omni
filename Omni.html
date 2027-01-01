@@ -324,6 +324,55 @@ nav button.active:hover{color:var(--ink)}
  .headerTools b{display:none}
  .themeControl select,.newsFilters button{min-height:44px}
 }
+
+/* Interactive evidence */
+#filingTrend,#filingComparison{scroll-margin-top:65px}
+.quarterScroll{position:relative;max-width:100%;overflow-x:auto;padding:5px 5px 9px}
+.quarterMarks{
+ position:relative;display:grid;grid-template-columns:repeat(19,minmax(40px,1fr));
+ gap:3px;min-width:814px;padding-bottom:33px
+}
+.quarterMarks:before{
+ content:"";position:absolute;top:var(--zero);left:0;right:0;border-top:1px solid var(--rule);
+ pointer-events:none
+}
+.quarterMarks button{
+ position:relative;height:126px;padding:0;border:0;border-radius:0;background:transparent
+}
+.quarterMarks button:hover,.quarterMarks button[aria-pressed="true"]{background:var(--hover)}
+.quarterMarks button i{
+ position:absolute;top:var(--bar-top);height:max(2px,var(--bar-height));left:20%;width:60%;
+ background:var(--muted);pointer-events:none
+}
+.quarterMarks button i.negative,.metricTrack i.negative{background:var(--down)}
+.quarterMarks button[aria-pressed="true"] i{background:var(--signal)}
+.quarterMarks button small{position:absolute;top:100%;inset-inline:0;font:11px/1.35 var(--type);padding-top:4px}
+.quarterMarks button[aria-pressed="true"] small{color:var(--accent-text);font-weight:700}
+.drillReadout{border-left:3px solid var(--signal);padding:8px 12px;background:var(--surface);margin:10px 0}
+.drillReadout h3,.drillReadout p{margin:4px 0}
+.drillReadout .chips{margin:8px 0 0}
+.metricBars{display:grid;gap:2px;margin-top:10px}
+.metricBar{
+ display:grid;align-items:center;width:100%;text-align:left;
+ grid-template-columns:minmax(90px,1fr) minmax(30px,2fr) minmax(50px,auto);
+ gap:8px;border:0;border-bottom:1px solid var(--rule);padding:8px 4px
+}
+.metricBar strong{font:700 14px/1.2 var(--type);text-align:right;overflow-wrap:normal}
+.metricBar strong small{font-size:11px;font-weight:400}
+.metricBar[aria-pressed="true"]{background:var(--hover)}
+.metricBar>span:first-child{overflow-wrap:anywhere}
+.metricTrack{display:block;position:relative;height:9px;background:var(--track)}
+.metricTrack i{position:absolute;display:block;height:100%;background:var(--muted)}
+.metricTrack.signedTrack:after{content:"";position:absolute;left:50%;height:15px;top:-3px;border-left:1px solid var(--ink)}
+.metricBar.referenceBar .metricTrack i{background:var(--accent-text)}
+.metricBar.estimatedBar .metricTrack i{background:repeating-linear-gradient(45deg,var(--down) 0 3px,var(--track) 3px 6px)}
+.rateSensitivity{margin-top:20px;border-top:1px solid var(--rule)}
+.rateSensitivity h3{margin-bottom:0}
+@media(max-width:540px){
+ .metricBar{gap:6px;font-size:13px}
+ .metricBar strong{font-size:12px}
+ #dossier .metricBar{grid-template-columns:minmax(58px,auto) minmax(36px,1fr) minmax(64px,auto)}
+}
 </style>
 <header><strong><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><path fill="#ff5934" d="M0 26 10 0h6L6 26zm10 0L20 0h6L16 26zm10 0L30 0h5L26 26z"/></svg>OMNI</strong><span>CANADIAN RETAIL　/　TSX</span><div class="headerTools"><b>PMZ.UN　 CAD</b><label class="themeControl" for="themeChoice">Theme
 <select id="themeChoice" onchange="chooseTheme(this.value)">
@@ -384,7 +433,15 @@ function dossier(){
  const rows=Object.entries({occupancy:'In-place occupancy',cash_noi:'Gross cash NOI',productivity:'Productivity',sales:'Retail sales'}).map(([k,title])=>{
  const h=history[k]
  if(!h)return line(title,'Unavailable')
- return `<details><summary>${title} · ${h.length} observations</summary>${[...h].reverse().map(([d,v,s,g])=>line(d+' <a href="'+sources[s][0]+'" target="_blank" rel="noopener">↗</a>',(g==='forecast'?'Est. ':'')+({occupancy:v+'%',cash_noi:'$'+v+'M',productivity:price(v)+'/ft²',sales:'$'+(v/1000).toFixed(3)+'M'})[k])).join('')}</details>`
+ const max=Math.max(...h.map(([,value])=>Math.abs(value)),.001)
+ return `<details><summary>${title} · ${h.length} observations</summary>
+ <div class="metricBars">
+ ${[...h].reverse().map(([date,value,source,grade])=>{
+  const label={occupancy:value+'%',cash_noi:'$'+value+'M',productivity:price(value)+'/ft²',sales:'$'+(value/1000).toFixed(3)+'M'}[k]
+  return `<div class="metricBar ${grade==='forecast'?'estimatedBar':''}">${sourceLink(sources[source][0],date)}
+  ${h.length>1?signedBar(value,max,false):'<span></span>'}
+  <strong>${grade==='forecast'?'Est. ':''}${label}</strong></div>`
+ }).join('')}</div></details>`
  }).join('')
  return `<div class="grid"><section><em>Document history</em><h2>Reported metrics</h2>${rows}<small>Sales and NOI use rolling years. Nearby periods overlap. Select a metric to inspect dates and evidence.</small></section>
  <section><em>Site file</em><h2>${locations[a.id][4]}</h2>
@@ -485,7 +542,7 @@ const metrics={
  3438:['Total assets','m'],3439:['Liabilities','m'],3434:['Property count','']
 }
 const periods=['Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26']
-let trend=3450
+let trend=3450,trendPoint=7
 function display(k,v){
  const unit=metrics[k][1]
  if(unit==='M')return '$'+(v/1000).toFixed(2)+'M'
@@ -496,12 +553,12 @@ function display(k,v){
 function historyPanel(){
  const values=series[trend], max=Math.max(...values),min=Math.min(0,...values)
  const pos=v=>100*(v-min)/(max-min)
- return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
+ return `<div class="row"><h2>Eight quarters</h2><select aria-label="Choose financial metric" onchange="trend=+this.value;trendPoint=7;$('chart').innerHTML=historyPanel()">${Object.keys(metrics).map(k=>`<option value="${k}" ${+k===trend?'selected':''}>${metrics[k][0]}</option>`).join('')}</select></div>
  <div class="plot">${values.map((v,i)=>`<button aria-label="${periods[i]} ${display(trend,v)}" onclick="flash(${i})"><span style="height:${Math.abs(pos(v)-pos(0))}%;bottom:${pos(Math.min(v,0))}%;background:${v<0?'var(--down)':i===7?'var(--signal)':'var(--ink)'}"></span><small>${periods[i].replace(' ','<br>')}</small></button>`).join('')}</div>
- <div id="readout">${reading(7)}</div><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
+ <div id="readout">${reading(trendPoint)}</div><button class="jump" onclick="openFilingTrend(trend,quarters.length-series[trend].length+trendPoint)">Explore all quarters →</button><details><summary>All quarterly values</summary>${values.map((v,i)=>line(periods[i],display(trend,v))).reverse().join('')}</details>`
 }
 function reading(i){return line(periods[i]+' · '+metrics[trend][0],display(trend,series[trend][i]))}
-function flash(i){$('readout').innerHTML=reading(i)}
+function flash(i){trendPoint=i;$('readout').innerHTML=reading(i)}
 function operatingReadout(){
  const growth=k=>delta(series[k][7],series[k][3])
  const occupied=series[3436],signed=series[3437]
@@ -520,6 +577,7 @@ function occupancyPlot(){
 }
 function readMetric(k){
  trend=k
+ trendPoint=7
  $('chart').innerHTML=historyPanel()
  $('chart').scrollIntoView({block:'start'})
 }
@@ -700,10 +758,79 @@ function comparison(){
   return '<details><summary>'+name+'　'+(delta>0?'+':'')+(metrics[k][1]==='%'?delta+' pp':display(k,delta))+'</summary>'+line(a,display(k,x))+line(b,display(k,y))+'<button onclick="trend='+k+';show(0)">Recent chart</button></details>'
  }).join('')+'<h2>Locate disclosures</h2><p>PDF page links by keyword. Document length and type vary. Partial indexes can miss mentions.</p>'+['Bay space','Outlook','Transactions','Refinancing','Legal','Development'].map(t=>'<details><summary>'+t+'</summary>'+line(a,evidence(a,t))+line(b,evidence(b,t))+'</details>').join('')
 }
+let filingMetric=3450,filingPoint=quarters.length-1
+
+function filingSeries(){
+ return early[filingMetric].concat(series[filingMetric])
+}
+function filingPointDetail(values=filingSeries()){
+ const quarter=quarters[filingPoint],value=values[filingPoint],previous=values[filingPoint-1]
+ const change=Number.isFinite(previous)?+(value-previous).toFixed(4):null
+ const changeText=change===null?'Earlier quarter unavailable':
+  (change>0?'+':'')+(metrics[filingMetric][1]==='%'?change+' pp':display(filingMetric,change))
+ return `<div class="row"><h3>${quarter} · ${display(filingMetric,value)}</h3>${quarterLink(quarter)}</div>
+ <p>${metrics[filingMetric][0]} · Change from prior quarter: ${changeText}</p>
+ <div class="chips"><button onclick="setFilingEndpoint('from')">Use as From quarter</button>
+ <button onclick="setFilingEndpoint('to')">Use as To quarter</button></div>`
+}
+function filingMarks(){
+ const values=filingSeries()
+ const low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1
+ const zero=100*high/span
+ return `<div class="quarterMarks" style="--zero:${1.26*zero}px">
+ ${values.map((v,i)=>`<button type="button" aria-pressed="${i===filingPoint}" aria-label="${quarters[i]} · ${display(filingMetric,v)}"
+ onclick="selectFilingPoint(${i},this)"><i style="--bar-top:${100*(high-Math.max(v,0))/span}%;--bar-height:${100*Math.abs(v)/span}%" class="${v<0?'negative':''}"></i>
+ <small>${quarters[i].slice(2,4)}<br>${quarters[i].slice(4)}</small></button>`).join('')}
+ </div>`
+}
+function filingTrend(){
+ const labels=Object.fromEntries(Object.entries(metrics).map(([key,[label]])=>[key,label]))
+ return `<section id="filingTrend"><h2>19-quarter trend</h2>
+ <label>Metric <select aria-label="Filing chart metric" onchange="changeFilingMetric(+this.value)">${options(labels,String(filingMetric))}</select></label>
+ <p>Select a quarter to see its filing and use it in the comparison below. Swipe across earlier years on small screens.</p>
+ <div id="filingPlot" class="quarterScroll" role="region" aria-label="Quarterly metric chart" tabindex="0">${filingMarks()}</div>
+ <div id="filingPick" class="drillReadout" aria-live="polite">${filingPointDetail()}</div></section>`
+}
+function changeFilingMetric(metric){
+ filingMetric=metric
+ const plot=$('filingPlot'),left=plot.scrollLeft
+ plot.innerHTML=filingMarks()
+ plot.scrollLeft=left
+ $('filingPick').innerHTML=filingPointDetail()
+}
+function positionFilingTrend(){
+ const plot=$('filingPlot'),button=plot.querySelector?.('[aria-pressed="true"]')
+ if(button)plot.scrollLeft=button.offsetLeft-plot.clientWidth/2
+}
+function selectFilingPoint(index,button){
+ filingPoint=index
+ $('filingPlot').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false')
+ button.setAttribute('aria-pressed','true')
+ $('filingPick').innerHTML=filingPointDetail()
+}
+function openFilingTrend(metric,index=quarters.length-1){
+ filingMetric=metric
+ filingPoint=index
+ show(9)
+ $('filingTrend').scrollIntoView({block:'start'})
+ $('filingTrend').querySelector('select').focus({preventScroll:true})
+}
+function setFilingEndpoint(endpoint){
+ if(endpoint==='from')fromQ=filingPoint
+ else toQ=filingPoint
+ refreshFilingComparison()
+ $('filingComparison').scrollIntoView({block:'start'})
+ $(endpoint==='from'?'filingFrom':'filingTo').focus({preventScroll:true})
+}
+function refreshFilingComparison(){
+ $('filingFrom').value=String(fromQ)
+ $('filingTo').value=String(toQ)
+ $('filingComparisonBody').innerHTML=comparison()
+}
 function filings(){
  const choices=Object.fromEntries(quarters.map((q,i)=>[i,q]))
  const ytd=series[3450].slice(5,8).reduce((s,v)=>s+v,0)
- return '<h1>Filing comparison</h1><details><summary>Historical unit price vs NAV · Q1 2022 – Q3 2026</summary>'+marketStrip()+'</details><p>19 quarters · 20 measures · CAD. Reviewed tables from '+quarterLink('2023Q4')+' (PDF 83), '+quarterLink('2024Q4')+' (96) and '+quarterLink('2026Q3')+' (§11). Historical definitions can change.</p><section><h2>2026 guidance check</h2>'+line('Annual FFO / unit','$1.83–1.88')+line('Q1–Q3 sum',dollars(ytd))+line('Implied Q4',dollars(1.83-ytd)+' – '+dollars(1.88-ytd))+'<p>Full-year results pending. Approximation using rounded quarters with different unit counts.</p><button onclick="show(10)">Model 2027–35</button></section><section><label>From <select onchange="fromQ=+this.value;show(9)">'+options(choices,String(fromQ))+'</select></label> <label>To <select onchange="toQ=+this.value;show(9)">'+options(choices,String(toQ))+'</select></label>'+comparison()+'</section><section><h2>Document archive</h2>'+quarters.slice().reverse().map(q=>line(quarterLink(q),!pages[q]?'Index pending':pages[q].partial?'Partial index':'Indexed')).join('')+'<p>Quarterly or annual reports and earnings releases. New issuer announcements require review.</p><button onclick="watch(\'Primaris\')">Check latest announcements</button></section>'
+ return '<h1>Filing comparison</h1><details><summary>Historical unit price vs NAV · Q1 2022 – Q3 2026</summary>'+marketStrip()+'</details><p>19 quarters · 20 measures · CAD. Reviewed tables from '+quarterLink('2023Q4')+' (PDF 83), '+quarterLink('2024Q4')+' (96) and '+quarterLink('2026Q3')+' (§11). Historical definitions can change.</p><section><h2>2026 guidance check</h2>'+line('Annual FFO / unit','$1.83–1.88')+line('Q1–Q3 sum',dollars(ytd))+line('Implied Q4',dollars(1.83-ytd)+' – '+dollars(1.88-ytd))+'<p>Full-year results pending. Approximation using rounded quarters with different unit counts.</p><button onclick="show(10)">Model 2027–35</button></section>'+filingTrend()+'<section id="filingComparison"><h2>Compare two quarters</h2><label>From <select id="filingFrom" onchange="fromQ=+this.value;refreshFilingComparison()">'+options(choices,String(fromQ))+'</select></label> <label>To <select id="filingTo" onchange="toQ=+this.value;refreshFilingComparison()">'+options(choices,String(toQ))+'</select></label><div id="filingComparisonBody">'+comparison()+'</div></section><section><h2>Document archive</h2>'+quarters.slice().reverse().map(q=>line(quarterLink(q),!pages[q]?'Index pending':pages[q].partial?'Partial index':'Indexed')).join('')+'<p>Quarterly or annual reports and earnings releases. New issuer announcements require review.</p><button onclick="watch(\'Primaris\')">Check latest announcements</button></section>'
 }
 function mallKey(a){return ['Dufferin','Devonshire','Conestoga'].find(k=>a.name.startsWith(k))||a.id}
 function statusText(f){
@@ -1072,16 +1199,17 @@ const targets=[
  ['CF Polo Park','Winnipeg',1094230,1149,'May 2025','pmz-kildonan-place'],
  ['CF Market Mall','Calgary',919430,1048,'Sep 2024','pmz-sunridge-mall']
 ]
+const dealBaseFfo=1.96
 function dealMath(index,p,area=targets[index][2]){
  const [rent,cap,debt,cost,issue,premium]=p
  const noi=area*rent/1e6,value=noi*100/cap,price=value*(1+premium/100)
  const loan=price*debt/100,units=(price-loan)/issue
- const ffo=(1.96*base.units+noi-loan*cost/100)/(base.units+units)
+ const ffo=(dealBaseFfo*base.units+noi-loan*cost/100)/(base.units+units)
  return {noi,value,price,loan,units,ffo,nav:(base.net+value-loan)/(base.units+units),ltv:(2165+loan)/(base.properties+value)*100}
 }
 function dealView(area,terms=purchase){
  const d=dealMath(dealIndex,terms,area)
- return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,1.96))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>1.96?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
+ return '<em>Illustrative price</em><b>'+moneyM(d.price)+'</b>'+line('Annual NOI',moneyM(d.noi))+line('Implied asset value',moneyM(d.value))+line('New debt',moneyM(d.loan))+line('New units',d.units.toFixed(2)+'M')+line('FFO / unit',dollars(d.ffo)+' · '+diff(d.ffo,dealBaseFfo))+line('NAV / unit',dollars(d.nav)+' · '+diff(d.nav,base.net/base.units))+line('Debt / investment property', (2165/base.properties*100).toFixed(1)+'% → '+d.ltv.toFixed(1)+'%')+'<p>'+(d.ffo>dealBaseFfo?'Accretive':'Flat or dilutive')+' to annual FFO under these assumptions.</p>'
 }
 function deals(){
  const [name,city,area,sales,date,id]=targets[dealIndex],a=assets.find(a=>a.id===id)
@@ -1099,6 +1227,43 @@ const usMallPeers=[
  ['Simon Property Group','https://investors.simon.com/financials/quarterly-results'],
  ['Macerich','https://investing.macerich.com/financial-information/quarterly-results']
 ]
+let peerChartMetric='occupancy',peerFocus=0
+function signedBar(value,extent,diverging=true){
+ const width=(diverging?50:100)*Math.abs(value)/extent
+ const start=diverging?(value<0?50-width:50):0
+ return `<span class="metricTrack ${diverging?'signedTrack':''}" aria-hidden="true"><i class="${value<0?'negative':''}" style="left:${start}%;width:${width}%"></i></span>`
+}
+function peerChart(){
+ const occupancy=peerChartMetric==='occupancy'
+ const index=occupancy?1:2
+ const extent=occupancy?100:Math.max(...peerRows.map(row=>Math.abs(row[index])),1)
+ const valueText=value=>occupancy?value.toFixed(1)+'%':pct(value)
+ return `<div class="metricBars" role="group" aria-label="${occupancy?'Reported occupancy by REIT':'Annual FFO per unit growth by REIT'}">
+ ${peerRows.map((row,i)=>`<button type="button" class="metricBar ${i===0?'referenceBar':''}"
+ aria-pressed="${i===peerFocus}" onclick="pickPeer(${i},this)">
+ <span>${row[0]}</span>${signedBar(row[index],extent,!occupancy)}<strong>${valueText(row[index])}</strong></button>`).join('')}
+ </div>`
+}
+function peerChartDetail(){
+ const [name,occupancy,growth,occBasis,ffoBasis,url]=peerRows[peerFocus]
+ const occupied=peerChartMetric==='occupancy'
+ const value=occupied?occupancy.toFixed(1)+'%':pct(growth)
+ const basis=occupied?occBasis:ffoBasis
+ const gap=occupied?occupancy-peerRows[0][1]:growth-peerRows[0][2]
+ return `<div class="row"><h3>${name} · ${value}</h3>${sourceLink(url,'Source')}</div>
+ <p>${basis}${peerFocus?' · '+pp(gap)+' vs. the published Primaris figure':''}</p>`
+}
+function changePeerMetric(metric){
+ peerChartMetric=metric
+ $('peerBars').innerHTML=peerChart()
+ $('peerReadout').innerHTML=peerChartDetail()
+}
+function pickPeer(index,button){
+ peerFocus=index
+ $('peerBars').querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed','false')
+ button.setAttribute('aria-pressed','true')
+ $('peerReadout').innerHTML=peerChartDetail()
+}
 function peerSnapshot(){
  const [pmz,...others]=peerRows
  const lo=Math.min(...others.map(row=>row[1])),hi=Math.max(...others.map(row=>row[1]))
@@ -1109,9 +1274,13 @@ function peerSnapshot(){
  RioCan’s retail-only committed occupancy gives a retail comparison (${pp(pmz[1]-rio[1])} for PMZ).
  Grocery-anchored, mixed and enclosed-mall portfolios have different vacancy profiles.</p>
  <p>Primaris grew diluted FFO per unit ${pct(pmz[2])} year over year. The growth gap to Choice’s reported diluted FFO per unit was ${growthGap}. Check FFO adjustments, financing and new units before attributing the gap to property operations.</p>
+ <label>Metric <select aria-label="REIT comparison metric" onchange="changePeerMetric(this.value)">
+ ${options({occupancy:'Reported occupancy',growth:'FFO per unit growth'},peerChartMetric)}</select></label>
+ <div id="peerBars">${peerChart()}</div><div id="peerReadout" class="drillReadout" aria-live="polite">${peerChartDetail()}</div>
+ <details><summary>All peer figures and reporting definitions</summary>
  <div class="comparisonScroll" role="region" aria-label="Canadian REIT metrics" tabindex="0"><table class="comparisonTable">
  <thead><tr><th scope="col">REIT and source</th><th scope="col">Occupancy</th><th scope="col">FFO per unit growth</th></tr></thead>
- <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div>`
+ <tbody>${peerRows.map(([name,occ,growth,occBasis,ffoBasis,url])=>`<tr><th scope="row">${sourceLink(url,name)}</th><td>${occ}%<small>${occBasis}</small></td><td>${pct(growth)}<small>${ffoBasis}</small></td></tr>`).join('')}</tbody></table></div></details>`
 }
 function pmzPeerTrend(){
  const keys=[3437,3450,3455,3451]
@@ -1233,10 +1402,30 @@ function updateRadarUnderwriting(form){
  radarPurchase.splice(0,radarPurchase.length,...inputs.map(input=>input.valueAsNumber))
  $('underwriting').innerHTML=underwriting()
 }
+function borrowingScenarios(area,terms){
+ const current=terms[3]
+ const candidates=[Math.max(0,current-1),current,Math.min(20,current+1)]
+ return [...new Set(candidates.map(value=>+value.toFixed(2)))].map(rate=>{
+  const adjusted=[...terms]
+  adjusted[3]=rate
+  const {ffo}=dealMath(dealIndex,adjusted,area)
+  return {rate,ffo,change:ffo-dealBaseFfo}
+ })
+}
+function borrowingSensitivity(area,terms){
+ const cases=borrowingScenarios(area,terms)
+ const extent=Math.max(...cases.map(row=>Math.abs(row.change)),.001)
+ return `<div class="rateSensitivity"><h3>Borrowing rate sensitivity</h3>
+ <p>Changes to annual FFO per unit versus the ${dollars(dealBaseFfo)} no-deal midpoint. Other inputs stay fixed.</p>
+ <div class="metricBars" role="group" aria-label="Illustrative FFO change by borrowing rate">
+ ${cases.map(({rate,ffo,change})=>`<div class="metricBar ${rate===terms[3]?'referenceBar':''}">
+ <span>${rate.toFixed(1)}%${rate===terms[3]?'<small>Current rate</small>':''}</span>
+ ${signedBar(change,extent)}<strong>${change>=0?'+':'−'}$${Math.abs(change).toFixed(3)}<small> $${ffo.toFixed(3)} FFO</small></strong></div>`).join('')}
+ </div></div>`
+}
 function underwriting(){
- const area=rival().area
- const stake=radarPurchase[6]
- return dealView(area*stake/100,radarPurchase)
+ const area=rival().area*radarPurchase[6]/100
+ return dealView(area,radarPurchase)+borrowingSensitivity(area,radarPurchase)
 }
 function radarDealControls(r){
  if(!r.area)return ''
@@ -1656,6 +1845,7 @@ function show(tab=0){
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
+ if(tab===9)positionFilingTrend()
  if(tab===1){$('search').value=search;rank()}
  if(tab===4)loadNotes()
  if(tab===15)renderNews()

@@ -34,3 +34,5 @@ Read [financial definitions](docs/DATA.md) before refreshing data. Run python sc
 Market radar → Acquisitions compares mandate criteria, reported sales, regional conditions and portfolio overlap. Tap a shortlisted mall for its due diligence brief, possible buyers, dated thesis tracker and full or partial stake scenarios. The REIT scorecard is available on Company and under Insights → Peers.
 
 People now supports searchable career histories and shared employers. Open an executive profile for historical compensation and ownership where disclosed.
+
+Select **Explore all quarters** on the Company chart to open the full filing trend at the same observation. Use its quarter buttons to inspect the source or set either endpoint of the comparison. Peer bars reveal each REIT’s reporting basis, and Asset history shows source-linked observations. Radar underwriting shows how changing the assumed borrowing rate affects FFO per unit.
