@@ -1,37 +1,112 @@
 {
+ "alpine-centre-kitchener-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
  "bayshore-shopping-centre-ottawa-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "billings-bridge-shopping-centre-ottawa-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "bonnie-doon-shopping-centre-edmonton-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "bower-place-red-deer-ab": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "bramalea-city-centre-brampton-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
+ "brantford-commons-south-brantford-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "cambridge-centre-cambridge-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "carlingwood-shopping-centre-ottawa-on": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-07-15",
+    "2027-01-01",
+    "Site plans",
+    "No plans in works to redevelop Carlingwood Shopping Centre site, mall’s owners say - Ottawa Business Journal",
+    "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBtaTlNLUlFU2lfbXh4N1ZwVWw0QmI0RUFiWnh4TVYtRDZ1U1oxSzFxN2dnQUU1OXNBQUZDTzN5YjlHa2dXb1pRQ0RkLXlmc0txTmpqSWhlaHp1cFJENFE?oc=5"
+   ]
+  ]
+ ],
+ "carrefour-du-nord-saint-jerome-qc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "central-city-surrey-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-09-25",
+    "2027-01-01",
+    "Outcome to verify",
+    "ECan sells central city site to property developer for $3.4m - The Press",
+    "https://news.google.com/rss/articles/CBMinAFBVV95cUxNXzFJLUZtV09YajJrNXQxMzNvdmFwX1dDNTZxalZpelEwZmlTNEU4QnI0RzdwM3RBUElDOXVpYkdNb05HbTA3d3AwRDZiNERXRUFNT0VkOGVXZ3NrdTlkR2lvcWJEdDl0S2lXOExiOFRMLXlIVVNJV25JMHdQdEYyOFBjSlVSczF1eF9jd05LTlpRUHJpTzlEMEpldjk?oc=5"
+   ],
+   [
+    "2026-07-27",
+    "2027-01-01",
+    "Outcome to verify",
+    "$200,000 Powerball Power Play winning ticket sold in Central City - KSNB",
+    "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQN0RuOFJqWS1zN2R1MGUydEZ2eEI1Z09kWUtIUUtuWkhYZklObU5RZXg0UWlWVTlNbzRXRlFpUU04Tkd1SG1hU2ZOQnlOQS1TYnJINnlybXRyWWxhSFFEQ3ZTZUFRY045Rk53dU1ubjRuVGctdzFKaE51aVZvMU5kTUZxVUxNNUdWUk5KS2x2U2U4SE5GQlh1b1hFT0hvYXh5RHRVVC11dS0?oc=5"
+   ],
+   [
+    "2026-03-27",
+    "2027-01-01",
+    "Site plans",
+    "Bengaluru Central City Corporation presents its first budget with eye on redevelopment - Deccan Herald",
+    "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNZFRnNzNLYmIxLWdaeGZscnJOWmJzRF9ELWtWVE1JOExJSzBlUjBQdElsX1VQUGpVNFdBbXBmaElyNUlNSThERnUyd29jVWxoTHE3UmtjVm1qdVdtVFR1N3ZKTm16RWNSX2lyMVo0YWFkV2FIUzZUdmhpcjdvd19aMUZ4aUh2azQwRjRpZkNJVHlUUUtnUjBBLXJTbFNrZFRqWEllLVNNVjdwbkJFcDlrdDJxMDBGTVNvd2hXdEJFNXRrQ0E1UHRmUHlneVlTbWZTVmxHaGwyNGozQ05zUy1MYjZDRQ?oc=5"
+   ]
+  ]
+ ],
  "cf-carrefour-laval-laval-qc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-chinook-centre-calgary-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-fairview-mall-toronto-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-fairview-pointe-claire-pointe-claire-qc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-market-mall-calgary-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-12-16",
@@ -43,8 +118,8 @@
   ]
  ],
  "cf-markville-markham-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-01-16",
@@ -56,9 +131,16 @@
   ]
  ],
  "cf-masonville-place-london-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
+   [
+    "2026-12-23",
+    "2027-01-01",
+    "Site plans",
+    "GoodLife Fitness moving into former Hudson’s Bay at Masonville Place - CTV News",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONUV3bGxTZWVXakVGYXFqdkczZTlkZzFobHVKTmJ4SDhVMjgzM2JFRUJYbTFfcU9UWEpTLU5mRGwxSnVfYVhrLTBGalZTR2FRLTFuSm11RW90dGN2bkVybzlNYmtoMzFHc1FrY3ZYY25tc3ZLTmIxbWNFRjM0T3N4UU85dkpuSWNMd3pPRy10ZWpldmVxMmF0TGtWb1cyTDNFQ3ozR1ZJbWZvQQ?oc=5"
+   ],
    [
     "2026-12-21",
     "2026-12-31",
@@ -69,18 +151,18 @@
   ]
  ],
  "cf-pacific-centre-vancouver-bc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-polo-park-winnipeg-mb": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-richmond-centre-richmond-bc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-11-16",
@@ -99,13 +181,13 @@
   ]
  ],
  "cf-rideau-centre-ottawa-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-sherway-gardens-etobicoke-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-11-02",
@@ -117,33 +199,68 @@
   ]
  ],
  "cf-shops-at-don-mills-toronto-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "cf-toronto-eaton-centre-toronto-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "champlain-square-vancouver-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "cherryhill-village-mall-london-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "cloverdale-mall-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "coquitlam-centre-coquitlam-bc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "core-shopping-centre-calgary-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "cornwall-centre-regina-sk": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "country-hills-village-shopping-centre-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "crossiron-mills-rocky-view-county-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "currents-of-windermere-edmonton-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "dalhousie-station-shopping-centre-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "dixie-outlet-mall-mississauga-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-03-10",
@@ -161,9 +278,14 @@
    ]
   ]
  ],
+ "dorval-crossing-oakville-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
  "edmonton-city-centre-edmonton-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-11-23",
@@ -195,9 +317,19 @@
    ]
   ]
  ],
+ "eglinton-square-shopping-centre-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "elgin-centre-st-thomas-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
  "erin-mills-town-centre-mississauga-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-01-29",
@@ -209,23 +341,127 @@
   ]
  ],
  "fairview-park-kitchener-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "fleetwood-park-village-surrey-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "galeries-le-gardeur-1981-repentigny-qc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "georgetown-market-place-georgetown-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "gerrard-square-shopping-centre-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "grasslands-regina-sk": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-09-09",
+    "2027-01-01",
+    "Outcome to verify",
+    "Wexford farmland with 22-acres of grasslands sells for €380,000 at online auction - Irish Independent",
+    "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdFllVDN6c181YWJCSmUwa2RDRmxqQkZzUnliTXJ3el85M3lFcDVQM3JGVmktc3VOaVJvbS0zNGVqbllBYkxVZXRfczdYeG5Ka25ubjFmOHVobWtuOWNJalExbGJFTFMxYl9RcERjQWZlYXVrM0hBcWR5YTY5LTVraElUbG9VV0Q1SkRqTGlyRkd6NVpfaDJuZ3RpSmJQOTFiY21ZN3d4ZkNJRFd3bTI3TXE4cTlXNjExNHQ3LU9QV1Z1VlAycmVXN3V0WTctNHFVRTl1Mg?oc=5"
+   ]
+  ]
+ ],
+ "hazeldean-mall-kanata-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "heartland-town-centre-mississauga-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "hillcrest-mall-richmond-hill-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "holt-renfrew-centre-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "hylands-centre-london-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "intercity-shopping-centre-thunder-bay-on": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-06-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "VIDEO: Intercity Shopping Centre sold to Montreal-based company - Thunder Bay News - TBNewsWatch.com",
+    "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVzFrLVBpb2lFdi1fMWhYa3NQS056NnFkdmtTdUV0TjA3VHhkSS1LdHN6Y05VeWRURFRIOVk0Z2VhRjFwT0VGaUdBZC1yQ09YRTBnUGt6YTRmM2JaNkVOOHI5dklGM2hNRTlfSzVKdERLRHM3U3hlYkkyQlBPNnFWakZhamJIeVlpQU4tTE5BLS1BTkQydk1jcmFhUU90dHlLZW02czltdlloa1dMRUl3TENOSDQtMFE?oc=5"
+   ],
+   [
+    "2026-06-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "UPDATED: Intercity Shopping Centre gets sold - Thunder Bay News - TBNewsWatch.com",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdlgyWnFaOFNZS2lYaHJJS2xISVJvUVJYUUNNT3loMi1aZFdDWTJqcm1iTC1GVkN0andBdFhLdndYSVM5eFFqRFNEaHZvY2RzLXpEQWE4eXNNSjFuc200MnQ4SDVYOEtfYUVzSDZzNlNkUkJnckx4Q0c4UmJnLXFVY2RwTVJJRk1NUmRv?oc=5"
+   ],
+   [
+    "2026-06-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "Leyad buys Thunder Bay’s Intercity Shopping Centre from HOOPP - RENX",
+    "https://news.google.com/rss/articles/CBMiggFBVV95cUxPMTItS3dWdEVIRnlnMHBSdVY4ZkVaRlRjSUkxeld4UFpsbEpSQkllZW8xVFp2Y2pCRFJGWEtSXzJvUVVzeWlyZGZpUEhGVExtTVdvMkNONXZuMmF6eXctWm9OcTh0aUxpLUFLcjJZQXBlV3FiLWRRX01PWXRmVWFfMFVB?oc=5"
+   ],
+   [
+    "2026-06-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "Leyad acquires Intercity Shopping Centre in Thunder Bay - Retail Insider",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQY1E2SU05TTJFRlBhY0xCQ1Y3M09TMmlNbGcza3dJcWRNUXItd2g2Qml0YmY4TDhfeDdnZlhORHhzWmNDcjBpMzJseE0ybENTSi1hLWtnQ0Q4b0Rya0RoaXF4R1ZNajhnNVNUdlpXTk5fZU40RUMzWFltcHBzNjZRYlV1SmludTZ3aFFoVndwbFU1NFNVQnNfdEsxT2dEQkluTjNIX05sLTJkZw?oc=5"
+   ],
+   [
+    "2026-06-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "Leyad Acquires Intercity Shopping Centre in Thunder Bay - PR Newswire Canada",
+    "https://news.google.com/rss/articles/CBMirAFBVV95cUxPeXBCZklQNmlSbV9uZVFFMUJ2X213X0p1a1V5Wi16ZW1nUVpXejdCYXRsQ0l0aVEwR21ZTW9YODZJeHNKdldlUThHbko5Qk41UkQ0dUdNenNiQWtsSk5jVGF3bE1ocWh6UHRhLU9YWnNDXzN4QW5RaXlpWmNjMWplRkNJc0FPYWNQVEFvc3k1RzJ3dTZNeS04R2hyQ05qS3UyTEtweFJ4X1V2SXVN?oc=5"
+   ]
+  ]
+ ],
+ "jane-finch-mall-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "kildonan-village-shopping-centre-winnipeg-mb": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "kingfisher-square-hamilton-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "kingsway-mall-edmonton-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-08-24",
@@ -250,39 +486,187 @@
    ]
   ]
  ],
+ "lambton-mall-sarnia-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "laurentian-hills-plaza-kitchener-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "london-plaza-richmond-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
  "londonderry-mall-edmonton-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "lynden-park-mall-brantford-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "manulife-centre-toronto-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "marlborough-mall-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-07-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "Calgary-based Ryco Properties acquires Marlborough Mall - Yahoo News Canada",
+    "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNWhWN2h0SnNzREk3QVhZVEk2c2FkVlVBRXpKY3psTmZVTDlHcklIc3owbktwQnZSUHY4bHllN1FlSUx0MXN4TUg2RTZmaGRodm9fQjhqbVNKMExMZlZ3c2VGaFo1QWpuOXZUTW95MnRoWElqUi1MQ05MU0pZSXdBMFctdmV0Zw?oc=5"
+   ],
+   [
+    "2026-07-03",
+    "2027-01-01",
+    "Outcome to verify",
+    "Calgary-based Ryco Properties acquires Marlborough Mall - Calgary Herald",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxOMGtYdGFiSWVIVmtaZTNpczZaOWhzN1ZNVi1yYV9yQXVZSEZmMVZWNjZCZWwtMUtfcFJrOXlIZ3N2Z3ljX0tGRnlwUU9Ndm94bnNCbjVRc2RKX3NNa1Z2RWJYbTAtUlBUN0daWUlIUlJTbWg1OS1TSVVfRTRqajZCa0FRVQ?oc=5"
+   ],
+   [
+    "2026-07-02",
+    "2027-01-01",
+    "Outcome to verify",
+    "RYCO Properties announces acquisition of Calgary’s Marlborough Mall - Retail Insider",
+    "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNczhab1JhUWFhRXR3bXVlWFB6S1ZacWtVdjM0VEo5d2VPQWloWE1vMngzLXUtZzJacjYwSThyUm94UHpxbUpTd3BVblgxSUhmaXhhSEFodG9aYVFzWjZOWVpCVWNJM1l5cWVhNFI3Nkd5ajN6X0lXcUF1NmZzUFJ0N3B1ZklMSnhYTDYzd05kTkJ6dk5mdTNOekNadTlfXzBaTXE3RG5HOW8welZwTEJXaGxDVHNWUm8z?oc=5"
+   ]
+  ]
+ ],
+ "meadow-vale-shopping-centre-pitt-meadows-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "medicine-hat-plaza-medicine-hat-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "merivale-mall-nepean-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "metropolis-at-metrotown-burnaby-bc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "mic-mac-mall-dartmouth-ns": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "millstream-village-shopping-centre-victoria-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "milton-mall-milton-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "niagara-pen-centre-st-catharines-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
+ "north-hill-centre-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "northgate-shopping-centre-north-bay-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "northland-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-12-21",
+    "2027-01-01",
+    "Outcome to verify",
+    "32m Burger motor yacht Northland sold - BOAT International",
+    "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbi1ldl9sN0hjZ3Y4RkY1S01xUUFhR0NIYUNfNHE0cWlkY0ktWVlscEtsbHAzZmxfNldpNDh2ZUozX0JnTjVOZl9HY213WUNzNWw1WS1TQjJWdEZpTXVMbHJsdnJNdDhLWUxsWUN3dm42a3g0LXJxR2VLV2s2MDJmVmlIYjFLeTRaTGI2RmNiOHNLaWpqWU5kVzVhQ09qOUpFVU1wSWRFQ29MLWxSTmlWMExQbWRXZzNjVHc?oc=5"
+   ],
+   [
+    "2026-12-15",
+    "2027-01-01",
+    "Outcome to verify",
+    "32m Burger Boat yacht Northland sold - SuperYacht Times",
+    "https://news.google.com/rss/articles/CBMigAFBVV95cUxORDVBeUV0bDFYUzA5QnpBZm5rUDJDV09rS3dhVjlPSjB5THdDWGw4Z2k0UTN5OEFiSnJCZjJmNW1iVVlleXJnb19TbTNmaHdsVGJZQklua09VTlNUcDVONGMxaWdaU2Y0YXB5ODJhMG1iTTRzcVh2ZVNfQW5TV0s5Uw?oc=5"
+   ],
+   [
+    "2026-01-22",
+    "2027-01-01",
+    "Outcome to verify",
+    "Northland Properties buys trademarks, IP for Denny's in Canada - Business in Vancouver",
+    "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcWs2RWxTZjVYWG5GbVQwWkMwaU9fQjZoczlCXzBCQzFldUV3TWpVb3VZWnVrX2NjYU9fVU9MQzhKbHN1Q3hldEJDUjRjTy1WUEctVkdZdXplOUxBcUMtNDZjSE1QWGlTU2xhTXlKNFZvVTBhN0lIWVhOXy01ck5Kb0t0Z3pjSnhYMThmR2s0bVJHeHdETUVPRFYtMTRZcVNDRnZPZTZjeWhUd2J5NG1vcHJsblpad0dKMWZ3X182ZV8zdw?oc=5"
+   ],
+   [
+    "2026-01-15",
+    "2027-01-01",
+    "Outcome to verify",
+    "Parker: GWL Realty acquires redesigned Northland Village in $154-million deal - Calgary Herald",
+    "https://news.google.com/rss/articles/CBMiogFBVV95cUxQX2ZDLWhIX0lLQlhvSlJ1ZF94bDJwY2pTcG5kUkR6aFA1RmFtNzIzUFB1YW9uLXFlLS1YWDZPLTVlR295cmtPaWl6UUhIOEpPcF9nWi1yWXU4N0hzd2w3dWpYRExBUWlhcWRhVzVHWE8yT0pFb0hKT2RLd2ZCSjdIWmJCTFh5UjZnbUlTOXV3N3gwMDdySmF6RzJnVUJSVW9LS3c?oc=5"
+   ],
+   [
+    "2026-01-02",
+    "2027-01-01",
+    "Outcome to verify",
+    "Primaris Sells Calgary’s Northland Mall, Professional Centre for $154M - Connect CRE Canada",
+    "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaE5oUzkwdlFUNFpzNmpaNnRJX05DSWNkcVZrbEFBa0ZwaklDM0J5UnZqbGhZMXVVZGN0LVI2ZG95WV8wYTZfWWhMZW00OHJYNHN4ZktEVC1nUjVtRGdSWVhDcDNRclkyMTdfN0pqbnVjdm5ZV0x3WUd0Vk0yUzdOWFl4bThuNEdmdUtReGJUay13S3pyY3hfM3ZFejhrVjhuMjQ3SA?oc=5"
+   ]
+  ]
+ ],
  "oakville-place-oakville-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "outlet-collection-at-niagara-niagara-on-the-lake-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "parkland-mall-red-deer-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "parkway-centre-peterborough-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "pembroke-mall-pembroke-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "place-rosemere-rosemere-qc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "place-vertu-saint-laurent-qc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-11-04",
@@ -293,39 +677,102 @@
    ]
   ]
  ],
+ "prairie-mall-shopping-centre-grande-prairie-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "promenade-shopping-centre-thornhill-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
  "quartier-dix30-brossard-qc": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "queens-common-shopping-centre-whitby-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "royal-city-centre-new-westminster-bc": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "scarborough-town-centre-scarborough-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "shepard-regional-centre-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "sheridan-centre-mississauga-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "sherwood-park-mall-sherwood-park-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "sierra-springs-airdrie-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-12-12",
+    "2027-01-01",
+    "Site plans",
+    "Lyon County Approves Rezoning for Sierra Springs Industrial Master Plan - NVBEX",
+    "https://news.google.com/rss/articles/CBMigwFBVV95cUxQOEh3UUd1WnFfZFVnLTV4M3Y1T0NYdnduenpLNlhaU3ZQZ1U5VWNnb1ZLNEhIRDVHR3g3eFhZQ3MxdlB2SzhQaFdsTC04T1pscU9tSDRLUTBNaUtmT1RBeFNLcHg4WHlhUTlhaXVXcWduUjd5aUtWMW5qelNvZG9zTkpmNA?oc=5"
+   ]
+  ]
+ ],
+ "south-oakville-centre-oakville-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "southcentre-mall-calgary-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "southland-mall-regina-sk": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "squamish-station-squamish-bc": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "square-one-shopping-centre-mississauga-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "st-albert-centre-st-albert-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "st-laurent-shopping-centre-ottawa-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "st-vital-centre-winnipeg-mb": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   [
    [
     "2026-02-13",
@@ -350,34 +797,108 @@
    ]
   ]
  ],
- "the-bay-centre-victoria-bc": [
-  "2026-12-31",
-  null,
+ "station-mall-sault-ste-marie-on": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-12-25",
+    "2027-01-01",
+    "Outcome to verify",
+    "Daly City's DC Station mall with theater sells for more than $30 million to owner making its Bay Area debut - The Business Journals",
+    "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPV2dfRnNBUzlYZXNsUUJNT2poaGFhVTI4enlhNjBLdHRTQk1VbjE3NENWNG12TTl5WUV4RWhQV1RuRHE3X1lyYjJuZDNiUmhQMDZFYjJwTkI0NFNTREhEUVl0NDNFaW4xMXVKV2Q4bkh2c0lWRDAxUG54SVRzVHZIeHh6TDVvbnNrQk5LaEFLYXRKZjJTM2RTU3ZLaHM2N2hJRUxVVThITmNNQQ?oc=5"
+   ]
+  ]
+ ],
+ "tecumseh-mall-windsor-on": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
+ "terra-losa-shopping-centre-edmonton-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "the-bay-centre-victoria-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-06-22",
+    "2027-01-01",
+    "Outcome to verify",
+    "Leyad acquires the Bay Centre in Victoria - Retail Insider",
+    "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcmlVNkxqakVjZTlQdkZoZDYtNVprRmprWm95dFFicHN3ZUdXTURmMzR4Rzd6aWJCa2ZoNkRjX2RhN21zU1Y0V3RIb1hvanpHeTEtUm11TWhNZnRzRWw5VjhyRGxvaVRvRnQ1clRST2FDUVF3UEQzSFdpT01DS3JjREZMYVpQS0JQSnE1Tm9oNUJ1STlBVGJn?oc=5"
+   ]
+  ]
+ ],
  "the-shops-at-pickering-city-centre-pickering-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "toronto-premium-outlets-halton-hills-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "totem-mall-fort-st-john-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "unity-square-centre-edmonton-ab": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "vaughan-mills-vaughan-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "west-edmonton-mall-edmonton-ab": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "westbrook-mall-calgary-ab": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "westgate-shopping-centre-maple-ridge-bc": [
+  "2027-01-01",
+  "2027-01-01",
+  [
+   [
+    "2026-04-17",
+    "2027-01-01",
+    "Site plans",
+    "Westgate Shopping Centre demolition underway - CTV News",
+    "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPYUxnSTZWMnJvRTU2OEM5QUhoQUN5R3J6WHNyY2FJRERwRGJIdW43aFdpUDVNaFRqMFA3NkN1OXRPRGo0NlFjRTl3ZUFCM3AzTnJGdkZQaktqa2QzVjU4TEhLMWtSYnl3Z3ducHVCd0NiUVN0QTdFUms1a3lyMnB1MXVEeXUybUxDNWJv?oc=5"
+   ]
+  ]
+ ],
+ "westmount-shopping-centre-london-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "westside-marketplace-waterloo-on": [
+  "2027-01-01",
+  "2027-01-01",
+  []
+ ],
+ "willowbrook-shopping-centre-langley-bc": [
+  "2027-01-01",
+  "2027-01-01",
   []
  ],
  "yorkdale-shopping-centre-toronto-on": [
-  "2026-12-31",
-  "2026-12-31",
+  "2027-01-01",
+  "2027-01-01",
   []
  ]
 }

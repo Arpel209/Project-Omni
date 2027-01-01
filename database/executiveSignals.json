@@ -1,24 +1,1767 @@
 {
-  "feeds": {
-    "corporate:primaris": {
-      "name": "Primaris REIT",
-      "category": "corporate",
-      "checked": null,
-      "ok": null,
-      "items": [
-        [
-          "2026-10-07",
-          "2027-01-01",
-          "Primaris REIT announces updated three-year performance targets",
-          "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-to-Share-Insights-to-Future-Growth-and-Provide-New-Three-Year-Performance-Targets-at-Investor-Day/default.aspx"
-        ],
-        [
-          "2026-12-07",
-          "2027-01-01",
-          "Primaris REIT declares December 2026 distribution",
-          "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx"
-        ]
-      ]
-    }
+ "feeds": {
+  "corporate:primaris": {
+   "name": "Primaris REIT",
+   "category": "corporate",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-07",
+     "2027-01-01",
+     "Primaris REIT declares December 2026 distribution",
+     "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx"
+    ],
+    [
+     "2026-12-07",
+     "2027-01-01",
+     "CHL Top 5 Plays of the Week presented by Primaris REIT – Week 11 - Canadian Hockey League",
+     "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVVhmUUYwLW9MY2VBWm1NWnplZl96WEhnTzd5eDRyamhQa3F5REYzd1pBcDY3RnlQNm93aHpvQnVnQUxvakZvWnB0a2MtZ0prVjJJbVUxdkpmcVMtWXpOWUhpR2lPUWR3ZnNWZTR5Tk5mUWJBVVRwVXRDLTdudXFiUFVwSDljZjZ4X201dg?oc=5"
+    ],
+    [
+     "2026-10-19",
+     "2027-01-01",
+     "CHL Top 5 Plays of the Week presented by Primaris REIT – Week 5 - Canadian Hockey League",
+     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWlE5YUIycG42T2pla3RNeDluY1k1c0ROcXlnVUwteXNGMG5QM1pVRWJmTWpIZkxZOEN6clM0dkhPaVRYcEtjMjFOeU5BOXV2V2ZidnIzc1JzZDZHdEhwMER2dDBvOGxvQU5HOXQ3QkFncERMNVpSMW0wbGNjck1LdVp0UjR6aF9lbUtV?oc=5"
+    ],
+    [
+     "2026-10-16",
+     "2027-01-01",
+     "Primaris REIT Announces Closing of Upper Canada Mall; $41.8 Million Disposition - Business Wire",
+     "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVnNRWHJTbFFxenEzN1pVSHZLVE9OeWVhYzlnOV9yaHV2T2k3U29oQlV2TlJDMFJfSDNRTHdsNzNLYXZXaGZIMDZJSDZ6cFZaTV9jeTI0MUsxYmJmLWRqbE1qbDBLaF9WNVh1MVB6ZnEtMEpVN2syMnJSUktEZFczMFlIeHVneDgyVy1UdWw1ajhhY1ZtT2wxVUhmcUM3OW9kTFpidmlIdkNVc0hPZU5NeWFMREloUXdndElkSUYzS0ZPakNNd3RMODVpWVZwTkIwTVpr?oc=5"
+    ],
+    [
+     "2026-10-07",
+     "2027-01-01",
+     "Primaris REIT announces updated three-year performance targets",
+     "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-to-Share-Insights-to-Future-Growth-and-Provide-New-Three-Year-Performance-Targets-at-Investor-Day/default.aspx"
+    ],
+    [
+     "2026-10-04",
+     "2027-01-01",
+     "Should Primaris REIT’s C$411 Million Upper Canada Mall Acquisition Reshape TSX:PMZ.UN Investors’ Strategy? - Yahoo Finance",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxQU29FWHBTNkFtRjVBc0ZiYTA0dnUwblVnN2Q5ejJQay1GRlBWM2Q1bmd2MEs2cTNHUlhrWGZvUWRWR3ZER3M2YU0yakJfVURDa215dnJQdjduSlRMSmJvcldteXJHbVpBQzRlRkhCZHQtWUNnX1RWVkM3WF9RU0Z3dWhMY1ZadXVBV2ZVc1FfLXdVVTQ?oc=5"
+    ],
+    [
+     "2026-09-30",
+     "2027-01-01",
+     "Primaris REIT Buys Ontario’s Upper Canada Mall For $411M From Oxford Properties - The Realist | Howard Chai",
+     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR0hCekk2WTA0QjM4c1lvN2ZmeUItT0M4RmZic1NydmdoY3NwaDg0TFFWd3NzZ0VFRlFvMDQ3VWdQYkphVmt3SlB0LWw0VXVLUUdVbDAxY0cxRGdFVElmZVZLWlFIZkd3eldVU1cwMzBVTmNEX0E3d19HN2tUN0g4WGNVRHFPdEpuV2ZKaHdHNDJUSm9LajRnM0VhVlZXNTA?oc=5"
+    ],
+    [
+     "2026-09-30",
+     "2027-01-01",
+     "Primaris REIT Announces $411 Million Acquisition of Upper Canada Mall - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY2ZmaDR3M0xabll2WmtOZ19mQXpfV3VRSW5IdUlVWDhJOENnVkh6UnV0Y2lxRGdWSDBPUE1FOV9lWUh6Z1YtYVVnYUU4aGc2MXhGX1U5UEpvZkd5SWtuU2UxanBoYnZCUXpDQVdSUzBMRm1IaGdzb1lVbWZQWmw0bHd6dVFYajVXRXIwOFdQUUZNbGRaZ2tsVzFOMzFRUDlGaWFNRlg4b1VBYWZ5SmZQd20xMV81engzQUhyRnNIaGF1X1ZaTFpYTTN0RDU1M1hjNXhjd2dxV1kxR2hMUUFfUQ?oc=5"
+    ],
+    [
+     "2026-09-30",
+     "2027-01-01",
+     "Primaris REIT Announces $411 Million Acquisition of Leading GTA Shopping Centre, Upper Canada Mall - Business Wire",
+     "https://news.google.com/rss/articles/CBMi7AFBVV95cUxONVdQdVhGU2owNVpzZ1MyLWNJNURSczVaVnZLbWJQcWFVREFNb0w5VDU5ZHpwakRnUUYzbDkxUWdWT055ZENweko3b3pxdkZrb2o1N2EtdzJIeTNfR1N4Z3h0SThldWxWY1pxTjJSM01HRG9CZDJLWUt2UmJHNzhCWG9wRXRXWGg4UHIxWmUwQU5KN1FJNmpJQVJBMnF3cVd5MjBWaUFYQ2xqdVlkX0RNWFllZTV4Rm4tNC0yVjVQNmxER3RXOUFQZFNKNFNBWk9CUjFXNlBxSXhTR1lWaXREdk9UaDdKOExtWDg1Yw?oc=5"
+    ],
+    [
+     "2026-09-28",
+     "2027-01-01",
+     "CHL Top 5 Plays of the Week presented by Primaris REIT – Week 2 - Canadian Hockey League",
+     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNYi1xV1lsRjdhdmdJOGo3SWNxLUNiZ1E3Um5rWHZSdkdWVThjc3ZkMjNuSS1PTUJDMEJCYkNFZldGTnQyMTJIdGlhNnVSTkVzSVROT1RzQ3dmd3RaZXJGYUhFNUJvOWZROGJlMTZzY1NsT3ZiS3NQMDBzM0xCdlJwZklQdVN3YUFVNFA4?oc=5"
+    ]
+   ]
+  },
+  "property:pmz-conestoga-mall": {
+   "name": "Conestoga Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-devonshire-mall": {
+   "name": "Devonshire Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-dufferin-mall": {
+   "name": "Dufferin Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-07-29",
+     "2027-01-01",
+     "Just Cuts Confirms Dufferin Mall for Toronto Debut, Canadian Expansion Underway - 6ix Retail",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVG45c1hiU3BwMTMxTE5CN2dBWkRDMEFFU3VOYzNTS3p5QWRTM0dycjNDRFBuTlM5SzlvSERTUzhheUNGRTYzSDFqUTNBSElSTjRaVnFrN1NSNzFpcnpoVDBrQVBndUZSVm1KSEgzNU1tZE1oeVBjQW9YdnBCZjJaY1RSbjNLekdVTkVzdkNDdmM?oc=5"
+    ]
+   ]
+  },
+  "property:pmz-halifax-shopping": {
+   "name": "Halifax Shopping Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-kildonan-place": {
+   "name": "Kildonan Place",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-lansdowne-place": {
+   "name": "Lansdowne Place",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-les-galeries": {
+   "name": "Les Galeries de la Capitale",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-lime-ridge": {
+   "name": "Lime Ridge Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-20",
+     "2027-01-01",
+     "Hundreds line up for grand opening of new Walmart at Lime Ridge Mall - PressReader",
+     "https://news.google.com/rss/articles/CBMiigFBVV95cUxNQlUzeFFMR1dTbHF1dWVxOFZzTVc4djVXVXBCR094UjZqWGNlQ25wcFhIS0c2LXJvZ0pqWk5XRWRoazF3d2ExMXMzVUx2b1Izd3ptbUtnS01SeUlVSnNoWHl4cGlNZGwwR0J4ZE5ub1JTc2NCdUN6V0N1dGZTV1RjSF9kazZEWDJ3Y0E?oc=5"
+    ],
+    [
+     "2026-10-16",
+     "2027-01-01",
+     "New Walmart at Hamilton’s Lime Ridge Mall opening ahead of schedule - Urbanicity",
+     "https://news.google.com/rss/articles/CBMilAFBVV95cUxNOXFubEo2TkJLUlRKOEJxR1dHUkZDQVhfQzVGaHRZbG1IQS00cHhUck80OFpiV2lKdWNTeUp1eDQ3cV9sRTkzaHVMd242U0sySmNjWC1jLXB3OW93TVZMbks2WGRyNDlLcEZwRUFLV1JtcDZCb3FzNEVzX3l1VzZpdWFrVHZ3c2o0QzVWd2dtTmVMYUVG?oc=5"
+    ],
+    [
+     "2026-10-13",
+     "2027-01-01",
+     "Hamilton’s new two-level Walmart at Lime Ridge Mall opening soon, months ahead of schedule - The Spec",
+     "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbTZlV2lNZlVtUnlpVnppWmthRk9yV2Q4SDdQZHMycjRNYkxtdlVtTlIya1I4blZ4U2lENU10cFRNQ2RQb3NZcFBiR1Bhemdxb1ZLWU1GT0JVNDljbEVCV0s3eEZ6aHZCMDVtU01IcWg4UW1STjlJclk1bW1jNjZZaEo0Y2Z5dGtzQkxnRWdCaVFRd1lGV1Fnd0RnUnZldGRfNmo3Y1lqM1dlN3VWOHVlMDFRUnR4cm53N2lVc3VyUG0xSnlkbHpv?oc=5"
+    ]
+   ]
+  },
+  "property:pmz-medicine-hat": {
+   "name": "Medicine Hat Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-new-sudbury": {
+   "name": "New Sudbury Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-orchard-park": {
+   "name": "Orchard Park Shopping Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-oshawa-centre": {
+   "name": "Oshawa Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-27",
+     "2027-01-01",
+     "Uncle Tetsu Expanding to Oshawa Centre - Whatnow",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWGdvd1VIdTRaa25oeUMwNWFISF93RnRRVm1RTl9fSVdtS3F6SzNrdEROTGROWnEtYlJDUVY5SjNiVUQyaG56cHpNUkRDSjNDWjBGN2FVYW1iN2J2bEk1UHFRWS1CQ0pEcEp6YVJIUkRLdDM5RnQ5YzdaVm1sbHlYanhKTjhwQQ?oc=5"
+    ]
+   ]
+  },
+  "property:pmz-park-place": {
+   "name": "Park Place Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-peter-pond": {
+   "name": "Peter Pond Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-place-dorleans": {
+   "name": "Place D'Orleans Shopping Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-place-du": {
+   "name": "Place du Royaume",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-promenades-st-bruno": {
+   "name": "Promenades St-Bruno",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-08-26",
+     "2027-01-01",
+     "Promenades St-Bruno to invest $49.5M in food court redevelopment, new retail space - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiywFBVV95cUxNRjRUYTl2V1pYMjJyampyRGhLWjhkQ2JuaUl0OEgzY0lHRGJvX2FpVnRZWFRtOEhlYjczR1NfcWR2c0JDcGJydFcxNmtKeDNsVms0MU5BMEQ5ZjlUVFNQYU9RRDlHXzFfUzRYMVk1aVpjTFhRSXdZcjlmdG1ZbEx2RzFtbFBncEp5Tkd4a3dFdTh1SHdqeGRRTEs0clFsTzZZV1VzNUpoQTdzd0IzU1gzRWFmRXRFcXdOSXdwSXktSFhFNWJZZE13MnJfbw?oc=5"
+    ],
+    [
+     "2026-08-26",
+     "2027-01-01",
+     "Primaris Launches $49.5M Promenades St-Bruno Redevelopment - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMilwFBVV95cUxNb1dZTDhXSHJkaTZIM2V3LXVIY1Ytbm16T25SWC1JOW1xVUtyZ09UeGJ5YmRuLWxFN2hkZHhDTmN3WG5KVUJKdnBhVVMzSGx0VzBFRDk5QU40dUlTS2ZOWUpFN3VZaXVxeFZwSUVWMlFwM0pfVi1lNjByZ0NyVy1pOWYzX2EzUC1oTUpQU1dfUjU5cV9DeXFF?oc=5"
+    ]
+   ]
+  },
+  "property:pmz-quinte-mall": {
+   "name": "Quinte Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-regent-mall": {
+   "name": "Regent Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-southgate-shopping": {
+   "name": "Southgate Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-stone-road": {
+   "name": "Stone Road Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-sunridge-mall": {
+   "name": "Sunridge Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-upper-canada": {
+   "name": "Upper Canada Mall",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-cataraqui": {
+   "name": "Cataraqui Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "property:pmz-grant": {
+   "name": "Grant Park Shopping Centre",
+   "category": "property",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "owner:oxfordproperties": {
+   "name": "Oxford Properties",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-15",
+     "2027-01-01",
+     "Oxford expands GTA industrial footprint with acquisition of two high-quality assets in Vaughan - Oxford Properties",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcWN6c240dVhrZWE5eGpUcnc3M3M0aW5ucDdmSVppazhWZGlGMm1KVGZNMkVvOGRmQjZGbVFnRnRHa3pRVFBBUDlDREZ2amd4Vk5NeUlRcnBLVTlId2plbHRtcWJtTzJoblp3SDc3SURFVGJfRTJIVlVkTkpaNUdMUGlBLWFUQlo0dk1KYlY4ZGFncURfUVRPdUVROHB3bW85RXc5Nk1vNDd3MzVQcXJZYW1DXzRBVWcwRUFKLVB0aGt1LXJkWVpJZXBUM28?oc=5"
+    ],
+    [
+     "2026-09-30",
+     "2027-01-01",
+     "Primaris REIT Buys Ontario’s Upper Canada Mall For $411M From Oxford Properties - The Realist | Howard Chai",
+     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNR0hCekk2WTA0QjM4c1lvN2ZmeUItT0M4RmZic1NydmdoY3NwaDg0TFFWd3NzZ0VFRlFvMDQ3VWdQYkphVmt3SlB0LWw0VXVLUUdVbDAxY0cxRGdFVElmZVZLWlFIZkd3eldVU1cwMzBVTmNEX0E3d19HN2tUN0g4WGNVRHFPdEpuV2ZKaHdHNDJUSm9LajRnM0VhVlZXNTA?oc=5"
+    ]
+   ]
+  },
+  "owner:cadillacfairview": {
+   "name": "Cadillac Fairview",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-03",
+     "2027-01-01",
+     "Cadillac Fairview Sells Stakes in Two Major Malls to KingSett Amid Portfolio Shift - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizgFBVV95cUxNbXlVam83dUlUWVNqUC1WbFc1dnFaS2FJX0ZXMHZaMkpoaUt4TnJheFdqYU9DRHRVSXh2dkVhMV9QbnlVV1AwQ21aSzhwNXVQWWZFS05wcno0bEVHUVlzLXBSdTRMQXFUNmdadVJjdE8tbEJfYzlhZkcwR1k2MF9hOWJWdkRwaXFTc0s0UFBtSWEyT0dMSmdEVjRuVFhQVlM0al9pYlZzWE0xSkJFT0pFYWh6VUU5LXROcEFKdldVNUV6aGhyc1ZHb2J1Q3lwQQ?oc=5"
+    ],
+    [
+     "2026-10-19",
+     "2027-01-01",
+     "News | Cadillac Fairview acquires Toronto's The Ivy for $162 million - CoStar",
+     "https://news.google.com/rss/articles/CBMiogFBVV95cUxPN2NYcEJDX3owZ1h3RzZuYmFSTnFrWFZKcVBSU201MzU3TWN1b0RDdi1kZVJJRC14UV8zdjRjSkFGY0dTS3ozcjJzNzlnRzJLMzRBYkVPdkRqZGxQX21nWEU3NzBtT0w0SE4wSm0wcXhiWEtrY3l0Vkp5LWtISFozazVsZF8tLTJpRWJfUlZHd0lEeDFadkVjY25hc1VWN0dJR1E?oc=5"
+    ],
+    [
+     "2026-10-15",
+     "2027-01-01",
+     "Cadillac Fairview Buys Toronto Rental Tower For $162M - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxNS0c2WDMwS3RFVG9iT3dJVjhDVXRCVGl1dEJjZmItMmNaRDRuNzFHYzQ1NjhfMmk2cllHMmtQb1B0M3IxSjlwMUJ0UEZYSkI2cE04a2dMYXlma2VzaXMwTG1aNERaYnV0UkxjS1pOVXVKNk1IZ05fM1JBRF9DZVJjOUZMZTBOV0hUb2lEbk5jSjY?oc=5"
+    ]
+   ]
+  },
+  "owner:kingsettcapital": {
+   "name": "KingSett Capital",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "owner:aimco": {
+   "name": "AIMCo",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-08",
+     "2027-01-01",
+     "Watkins Advises AIMCo on Investment in EWE - Latham & Watkins LLP",
+     "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZVFKYURMVy0zV2NqNzZ4RDFuQ1Q0T1VxQ2J5dkcyLXVOWmI2RDlpeG0tU05yRjBhNjlRMHpzSzJTdnlrLUZscXlYd3JhOXk4LWp6aW9qRldONHhIYUhoNnNVaEdIeDNOSFNvVXlGTE5uX1pBU2RpODNfc0RWdzd1bEdB?oc=5"
+    ],
+    [
+     "2026-12-07",
+     "2027-01-01",
+     "AIMCo to take stake in German energy utility EWE through partnership - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUXlwVWV3M3ZvOGg3ZmVpb0lzcHV0MDU4TlplOGN1QXZwMHRqakV0UDdyVEhndW5EcUhwSEFuNGtzOUNKR0Y0dHg0Sy1xUUJmSXJjNEVWWmpQOFk2U1R1RG84d2VjYjhQcWM3aFNQVXAtVzZLTTRWbGVDUS00ZEp4QjRiUjZTMFNXTkE?oc=5"
+    ],
+    [
+     "2026-10-06",
+     "2027-01-01",
+     "2026 Alternative Investment Conference: Adapting AIMCo’s alternative investments strategy to new economic regime - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMimAJBVV95cUxNZXJGNnZIMkpYZTNhSDBxRlRtdS1vQVBXVkZqQ2VyVUp3ejNsdlBwT3hxNWMyZjZ2TWMzUHUtUno1Y2I5cmFYQmdyc3d3b05qeXRSM1ZVNWc4NktzRDIzRXMyQ0UxSlZzWmludDdZWFdadVVhdm1YWTZrWDZDV3JZOVF1UnZrMEZkTklNZlMyaHhsOUY0d3AtTGRsTUduVkFyVm82Q25OazE4cXduMHFsTENxT0UwN1ItazVlVHU3QjJ0VlpQT1M5bEZXNDhpNFRCUGlMaUF3Vm9NZEE5b041djRqUUJTQVl4UnZ5UW9pLVZ5ckMzN1VicUtreVVkcnNZYnp3SkQ5YV96VkR4cVE1U2JwdUp1TjlT?oc=5"
+    ],
+    [
+     "2026-09-17",
+     "2027-01-01",
+     "AIMCo Reports Strong First-Half Return - Chief Investment Officer",
+     "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNNnZUaHZNaTRWWUFVb1dmWmxOVjdwaTlocU9Cem1KOVBzdURBeGpnQU04bk8xSllqcmRyNU82SjM4al9Xa1BaRFEyYnF3c0h4bmFSZEU3cXVBZl9EaE9CdWhkQzJfaWRHTWFCWVh3bkhtNXRvZHVDTlpSb2VlV0NTdERhZUxESllYNVFuR0dKQ1g3d2oxMk9RRjFrYTdMaENIOGtuSVZqcWE0Zw?oc=5"
+    ],
+    [
+     "2026-08-27",
+     "2027-01-01",
+     "AIMCo assets top $200 billion as public equities drive gains - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMigwFBVV95cUxNenV1U0I3ZFRWaHBTUHQwYjNVY1NDTTJnTHJ3VlBReU90aDFOcEZTdmdoWGwwR3BUTll3WGhhaE9RRUFMQk94WWR1akFUUTVFUUxMb1ZPRGR1NTl1RU9Sc25qc1FzQTlMZWVieHMtOTFVQlpwX0NTQ3FrVl9HYW5od0h6UQ?oc=5"
+    ]
+   ]
+  },
+  "owner:ivanhoecambridge": {
+   "name": "Ivanhoé Cambridge",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "owner:westcliff": {
+   "name": "Westcliff",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-08-31",
+     "2027-01-01",
+     "Westcliff Open to Further Acquisitions Following Kingsway Mall Deal - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd3Q4dUNoX3paYm5DN3FYZkJVdFF0VElnMnhUNTF5Q2JuYUxLWUJxRE4xSlBWWjNSNVcwSlg1bE1JS1pVZU4tNHdNMFpYSXBDYmR0bzRDdnJKcjRMN0laUFhYNjlsejBKb1FpNnBkenlXYTk3VS02NEIwZHBseG43cmtoNW5oS2dXd2FmTTFOb1hfRnBmQ3RCSWRGTE9tOFFMLUdSTE5YTDRUV1MxQ00wQXVBVGQ5NDNfX0E?oc=5"
+    ],
+    [
+     "2026-08-24",
+     "2027-01-01",
+     "Westcliff continues to strengthen national presence with acquisition of Kingsway Mall - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMingFBVV95cUxQNTdBenJrd2JiOGdTMFZVTmlycHNnS1oxY3ZackpuT0ppWVlCNThXUERneFRxWFd6dXNnSmVWWXFyaUY4QVdvbHZUM0RXV2s3cWNjRWFYWVpNQ0NiS1VCdWlpVFBvbFYxVDQ1UWxvWWxNTUlhRVozekgyNnFJMGl3LWNMUmMyM0F4b3BVRUF5RlBpdldUUVBZbGptN0dSZw?oc=5"
+    ],
+    [
+     "2026-08-24",
+     "2027-01-01",
+     "Westcliff Group buys Edmonton's second-largest mall - Green Street News",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZ0ZvTW9OQXFhdkQ0RlZzcUphUldXZm9MMnVqNjBnZUdndjBFamplbXFrQndLN0UyVzBWendtUHd6cVRJbi1IR0xWc1M5YUhKTGJjOTh4WFg3LXRXTnBHQlNFQy04MW5lQXQxdGJ1bDMzZnh0SVFQN3luaTc2VzRFcThXUTg4cVpnRmZYYjBndmM?oc=5"
+    ],
+    [
+     "2026-08-24",
+     "2027-01-01",
+     "Westcliff Acquires Edmonton’s Kingsway Mall - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQXN4WlVCMmZVMUFZYjVvSnBsdGcySzc2TmxwWU5PeWFvTHlRNW1zM1JIdHU3a2VlSEs0Y0VxR3ZTVUR0MjFsT0VRMDlraWo2Q29qTkN5N2VoLVluWkI5ei1tZTRfSjhSSmctcWwwTGFMbGdkODc4MVo1SVE5SmhXRktmRQ?oc=5"
+    ],
+    [
+     "2026-08-24",
+     "2027-01-01",
+     "Kingsway Mall Sold to Montreal's Westcliff, Edmonton's Second Mall Sale in Three Weeks - Culture Alberta",
+     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMWNZeTY4LU1rMklSSFZucDFLelZnTXZiZ3V5b0g4OUIzQ0lOdnEyYjFMUFZxRlVzQnk5TTlOWDV5VFpTX2xYS3J4SnFhV2RlQlJqSzM3dndUWXd5NFNwOEtvVGZlc2VRYUd6ZDdSb2FPcXZmNk9wU0h1WEhZT3hRUWlvcEdPRGFzZWVydnF6d0RrdDRIeHEydS0wQU5OenNZX1hLd2dPak9TbFc5V3NGV01OU1gxUC1RLWNJLVVPMjY?oc=5"
+    ]
+   ]
+  },
+  "owner:montezcorporation": {
+   "name": "Montez Corporation",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "owner:ontariopensionboard": {
+   "name": "Ontario Pension Board",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-08",
+     "2027-01-01",
+     "Ontario Pension Board Announces Dave Bulmer as Vice-Chair of Board of Directors - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTHpfUkJCNGJmN3o2cTNFUnVsZXBQY3JNdXlXZlNFRHdKdDRzWVp6WHVKZVMyTHZHRThBMmRleVBNcmhXV0VHbElnTXBOMlBHOUw2eUgtcmpCcnZJOWVTMmpKbjQ5cVVfVHd3QkpmRnZXcnlJYU9NT24wTGtubTZzUUNSempFTWRuaTlBWllR?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-01",
+     "Ontario Pension Board Appoints Marc Rondeau as President and Chief Executive Officer - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeDd5T3lxSTRlSm5WbHljc3lTa2Y3eF91VDh2WnhackVNSllrNWVpRHdqTzlGVmRXLXFhUkR1MmQtTmxuZXVkdnA2WTNubmRhNUNsU0h4MHBjWk1BU2lmc1JnRTdtT2FFMWtJUlFpbE1RMWgtVXAxbWl2QmFfU2RyMnA5a0RsRGZxa21ZaA?oc=5"
+    ]
+   ]
+  },
+  "owner:omers": {
+   "name": "OMERS",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-20",
+     "2027-01-01",
+     "OMERS pursuing Toronto electricity project bid, CPP Investments and Ontario Teachers’ join European repair firm ownership - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMikAJBVV95cUxNeXBpeXNCaUctX3czWjAzVGxPZ3BWdDBMVGwzNENHdWNHemJObEdkV0xGem5xUjZJdndIV3Itc05jZC1nWE9ra3o1aExGM0J4Mk1JeTFqZ09XcXRmaF8zRWd6Vm9vdFFRODU0LTRIOTkwV05nWV9FenRVVFZLb3IzNGZnaUlmcWU4cmNEWUw4LWhKclFVMkF2NFlRLVhyZGlxZWxkam5LNjlLdVZnWE5hZnFEdFBVVDhRUnF5ZFJKdERWOXpsSFVwa2dyaFJuYkZoYTlMcG1MZGZQd2ZvTzZ3OHV0ZEU2UlFmeUYxdUxHaGhsMHFxLTlvQlIwekxPaU9rU3NqaTJOWlB2cVhXN3gzag?oc=5"
+    ],
+    [
+     "2026-10-30",
+     "2027-01-01",
+     "Caisse buying 49.9% stake in new Bell infrastructure subsidiary, OMERS refinancing Dutch energy joint venture in €662 million deal - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMinAJBVV95cUxOMWdISU1YUENjdGdmNy1Oc19yZEQ4Y1NqblNDdEJ3MUhxcGYyMTdLbFphaU9hbVdyT0lETGtrcnZRbHh1QnFTRGdlcVU4MGRaTHlSeHJfOGtNWXhfQmxXdVV0dl9DUEZhNjVOWDlRVjJEeWp3TVlNaFlFRmFqbm5aOGkwU2RySzV5c2dRa1Rib2tUc0x3YUtwOWh0YU1COHpfWFIwVGN4MmpxV1NFUGNURzRRSlE2OUV6bnpZNDdqcHFsTWNBdHUzemhKWlJGOFg0U2NMcFU2bm1DLUxfZWtpbGtzM3BGYVJpMU9lMThVMGVnN1VFb2otYkxaZ3N6R3pzdExGU3NETlNTYXRSRmExLWpxdllWaFFsSDdkcg?oc=5"
+    ],
+    [
+     "2026-10-27",
+     "2027-01-01",
+     "OMERS recoups cost on Xanadu investment after trimming stake in quantum company - The Globe and Mail",
+     "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaG1fbFVHbnFLWWROM2Z4THRqQW9rNlhXQlVCZzRxQ1NwVV9YaFV2eGwzem5vVlZtQzNXaEFTM1VRbko4RlgtZjk5b2lvd1hMOUlUZ0lLVm1aX2ExVTJnV1BiQ3JkdWN0LXkxRUZHbzdTLWIwTVU1UTEybzFTT213M2w5MjlxcV94c0FjcktrcUZRdnUxREIteEJ3VE5TQUh4cjVLUU9Nb2F4NFhhS1gtTXBfcw?oc=5"
+    ],
+    [
+     "2026-10-21",
+     "2027-01-01",
+     "CPP Investments and OMERS selling Associated British Ports stakes to IFM Investors - BNN Bloomberg",
+     "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPRG5wOE90UjZfX1p5ZVltdFRvSGpLenZqQ3lIWjVZNWlET0FkZHRRZ25maWZ3b3hLd1ZkZW5CYTJIWml5dWp5eUJCQjVxNlh3X2VEX09tTWJPNEZmc0hrV2kwSHhUZ21JcnItb1pfcVhIM3ZhQ2VieEtwNnRpTzI4TTBuZzFjRmpkaThLQ3M2Q0RfQmxvRy00cWlkSVAtbUx0c2RmaThHcUZuemp4NzhxUXdpWU9yNmx2VmN1M01jMEc1TEU4V1ZDNHFsNkJDMXM1VzJFNjFQcXlDRGx2?oc=5"
+    ],
+    [
+     "2026-08-14",
+     "2027-01-01",
+     "OMERS reporting 4.8% investment return in first half of 2026, net assets total $151.6 billion - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQVWdTNUJKVDlHWTNKRmEtYXZBbXhBRlprZUNoOWpYNTg2cURDLWVxd0dJQVVJUm1RN2t3WXU0X0xRY1V0SnlLZUFoaHJTUHBTUjZQZmNQekFvc04yZjBXUFN5NHk5Nm1TMDNESXU1Rld1cmhhdGZIUmVIdnFiMjZnUEpwVUViU2pxeVExYXlleDFBWEkydnQtb3Iwci11NzFrZk5OQThreGRtaHc3WDBUVVVmcTlPNDFwWWFqd3dVamF0QlRRaXZRSUltcU1FeXZlX0dPZHcwTTRua25XXzRwX2RTY0JSVm1OajJZR05Vbk1iZVBsek9YLUpFcTI?oc=5"
+    ],
+    [
+     "2026-08-11",
+     "2027-01-01",
+     "OMERS buys $1-billion of Canadian stocks to bolster domestic holdings - The Globe and Mail",
+     "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLUZWM2JfQU1Kc3hUUzdQS1NkNTNlakE5X1JqbHBJOFVKbGxaTEF0ZE11aXEyZ09ib1VQZnFoSWV5NmZyNkpZX3NCa3lNNGEyZW9aN2VhTkNGRFZ0QUZrSTBaMkdvWEtWS0FQdUo5NXZST2c4b2JoeHpsQUxyT2JaTkhoMmVvZHpsbXNRMVI0UjloQmtzUWNBb2liZXhJc1dSY1psVnJzLVVkZjk5NUN2dEhHeEotY0JsVnc?oc=5"
+    ],
+    [
+     "2026-07-11",
+     "2027-01-01",
+     "OMERS takes nine-figure loss as TouchBistro sold to Constellation Software for $100-million - The Globe and Mail",
+     "https://news.google.com/rss/articles/CBMitgFBVV95cUxQemg1RWpEaFh1TGlyV2V3NW1TYWIwLUdocG81ekRMdFdSbWxULVJlMzlMWGVTd3FKV1lqU0FPbXJjeDNNYmk4S25IaFBHWEdLM21ZV2lZNS1OcEdtcDNZckloeEdpeWJIbnNRY21nVmE5TjhxQ1FzN0JkSG5GV19DNjgyWm9IaEtKVHR5RldFWTR1UjRtRlZMT0tVT0NjcEtrQ2xhV0tXYkhPT2hNWnNxYXNHTTVGZw?oc=5"
+    ],
+    [
+     "2026-07-08",
+     "2027-01-01",
+     "OMERS changing investment leadership structure, reporting relationships - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRUg0NldJX2tqRDY2eEhaZWRSeExNUV9HLTNNMWdTOV9Sd3hjS0pPaGZCeFJtdzF0eUJyb0hYYUxhNzFEU2FUVTl6cnNjQVhOZnRsellfZE9WWW5WWV9ReTNMUlE3T2RvekMwZ3BBSGlJQW5ZaGwxRDluYVl6ckRKSDU5Z2g2bHZGekNCV0FQbmpPUVBfd1VJSnNkUEhfTTFCekRoRC1vUnZpV0ZJX0NVN0xLVU4tcW1GZzFjQzJvb1V3T1pJOWU4?oc=5"
+    ]
+   ]
+  },
+  "owner:cppinvestments": {
+   "name": "CPP Investments",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-22",
+     "2027-01-01",
+     "Canada’s place in our global portfolio - CPP Investments",
+     "https://news.google.com/rss/articles/CBMiigFBVV95cUxNb0JMODUzMndlUVNzYnlVU1gxYTdNZGlBY2FRTERLOHdXTEM5V0ZTbUVud2hPY3FFYUJmdGc0NEo5X3FOQVRXV3hkb0Y5UE0ycHdObW53Y19peUlXYnhPYUZxVXdfNndMbVVIeVFBbWQ5c1VISzhDZHJnWTBKMlN5aVRJQnJ5MGJQR1E?oc=5"
+    ],
+    [
+     "2026-12-03",
+     "2027-01-01",
+     "Apollo Funds, CPP Investments to buy Capital Power in $9.8 billion deal - BOE Report",
+     "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVm1LYm43angtM1lqblJJeF92SXVSS204Zk5FNVZpdm1jSnlEd21wWkE2LWRPWlZrRHRkZ0JoT2kyT0hUQjNyeWhqOHlVZ2dUTHVqOG4yT2h6N2Jzb25yRXljQjA0aExrbm1VNW4tcERqaDNMZC1pNGppTFIxRzdNMkUtY2Ffd2xTNjllQlJXcEV1a2s3VzVaU1ZXT1VLbWlQSl9SQ0ln0gGrAUFVX3lxTE1seUdLQTFsTTFCZWVPX1I2d0lzQXBzM1Bfb3pzbGF3TXJoRFB6U2F4R1NBVldtdG5Kd2tuMTdYM2JhV3ZUN0ZiTzVRTVZQSWVhVEtGYnFsLVBfQkMyNEllQmNkam5JS1R4eVJtT1NqNzVGR082b1pFdVM5aWdSdGZOQ3BsRzQxYzFKejZsYm8wc2lNd1lsWDNwUHJJT0Rmc0tjSlhQZU8tY0FnQQ?oc=5"
+    ],
+    [
+     "2026-12-02",
+     "2027-01-01",
+     "Capital Power to be acquired by Apollo Funds and CPP Investments in C$21 billion transaction - Torys LLP",
+     "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwbzlHU1lkaDMwbU9HTndEX2htMHItUHpzV0lFeUNFTkxzZXhrU05xV1czYWotZXlfYkc1RkFsZEV1SG5aOEpjY3Z1RjRFRjI3Z05CRzhnV2NGMTVScDdVR3BpOF9jYlp1X01vcHpjbWRiWGxrczdiMWVBaw?oc=5"
+    ],
+    [
+     "2026-11-17",
+     "2027-01-01",
+     "CPP Investments and Ontario Teachers’ to join Nordic Capital as owners of Cary Group to support its continued international expansion and long-term development - Ontario Teachers' Pension Plan",
+     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQd0NCUjBvNUVEWThGZ0dKOXE3a2lfbjhuNXlBY29iek45YWs4dkEtWWZXTFhpdmdQMHBsYkQ5WDVHanhkbmhITm9XU1hwVTBjZTNjSFhsRGd3LVdkQWpWY1E5NFVSaVdHS01wODh1clV1XzY0eTBWWWRYOXEtaG9JZ0tQRlExdkRHY2FUOVd2VWlqcFJuMmluUVVOcFNGY1l2dF9YdUlHZWdGVnI2N0FTa29SUHRiZ1k0UUtSQXBQSzk?oc=5"
+    ],
+    [
+     "2026-11-02",
+     "2027-01-01",
+     "Brookfield Asset Management and CPP Investments close LXP Industrial Trust deal - BNN Bloomberg",
+     "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNT1MwRnM4YkNFUXRubDNSQ3BHNXV6T014dFowSTUwQW1vYjZKWUowZU90N0Rtb09XeHBOckFHOFd3dUphS2o3NTN5U0EzY09kZUZfLVBRS3ZlOFdMWnJyM1Atd2M2RTJzbHh0YVMtZjF6aG9ua19pQzZCUVpJaHJ3bGNITEMtWGg4aVJ6MjMzVXdvZ2lCTlJBR1RNSHd1RXlhZkRrYzZaa3VzbWd0R3Q2NlB0cjh6WEg4SmlmZU4tTEFYck93TFdqbw?oc=5"
+    ],
+    [
+     "2026-09-30",
+     "2027-01-01",
+     "CPP Investments Announces Sale of Australian Toll Road Assets - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSVZ4VTJ1OEZRdmc3QU41RlZmY3hqUzBNcTlYc05URVBjc0RJRktxci1tLUhnNW5WU1BIWkQxNU52Y1g0aDVXQWE0Z3RFTWVrbXhTSUVFaVBCbnBNT3RHUlZGemV5WU5Ec1d2TWdXbnIyVVFzb1cxTktkUXl6cWliQ1dHLUJFdXVwUlhIR0ROQ0ZmNWdO?oc=5"
+    ],
+    [
+     "2026-08-20",
+     "2027-01-01",
+     "CPP Investments introducing additional portfolio-level carbon footprint disclosure - Benefits Canada.com",
+     "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNmNrRGpTLXNKU0xSeHRxa3IzdDlYcVJnVk9fRDYzamEzZDI0clpjeWJ4Z0ZkMXd2UFhzUDRXbVFWT1BhRjhObklYX0E2R0JYUHQ5MGl3ZVJNQWg5UzZScnVKMGtQN2FvQjU0NFNRclN0UDBTR2NTYjh6Z1RIVmlUMEhEMTFFMHhPRUZBTTRCN0ZUc2VCcnpLOWJMQUgyUDFHZDl4NkVsSzNqNkgyMVlmaTFrMWV4WUN3UXpaQkoyMHJXOS1vQTk1ZHgxUTFqMk9ZZmdXeC1pV2c3OEVQbGkxZWxNb0JPUkk?oc=5"
+    ],
+    [
+     "2026-07-07",
+     "2027-01-01",
+     "Measuring What Matters: Evaluating the Total Portfolio Approach - CPP Investments",
+     "https://news.google.com/rss/articles/CBMiswFBVV95cUxPZjk2ZGdXNXdkaExKdEdaU1M3QWdONzE4RERabm1oNTNJMmdJXzZxVEpmdENmS0lEd3U3eWNxaUl2eWNrUFc4TC1YNFhsU0lUdmphWGRHMkgzMDNCQU56OFVlaFVxb2g5NndaOVZtVE9ueEhEX1Q5elVaWHU3ekRlajZfRkZtV09uMXEtVzVBTklNT09FYnhPSWctYzhCbmhZTGp2dGR5LXFlQ0dOQ1A2SzVXQQ?oc=5"
+    ]
+   ]
+  },
+  "owner:brookfieldproperties": {
+   "name": "Brookfield Properties",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "owner:quadrealpropertygroup": {
+   "name": "QuadReal Property Group",
+   "category": "owner",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "retail:sephora": {
+   "name": "Sephora",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-01",
+     "2027-01-01",
+     "Sephora is opening Ontario’s first small-store location in Toronto this month - Toronto.com",
+     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOd1dzNnc1LU5HMGprT2IxSHFBcEtodVZpQ1cxX01VVGtfbl9vS0pQUjRFd3lDY3NhdGVFR0hfRFdyNlNWemhUdjZ0OVJBV0xCdFhzMXhjcUZCbWh6LXhrMlhWaWxtaDdodEdrVFpvem91OEtUSVNuRV9LU1NUVmstLTVLNmFhazVWSEU1U1I2MDVBa0lxT1hBZVVibmdYWWJsWEp4c1lGdk94WEZGOXl2WjhrWm9DcXA3QmRxQ2hTdkVMZ3hQRHBUZm9uWEhaMGlMaUQ0eg?oc=5"
+    ],
+    [
+     "2026-12-01",
+     "2027-01-01",
+     "Sephora Opening New Liberty Village Store in Toronto This Month - To Do Canada",
+     "https://news.google.com/rss/articles/CBMilAFBVV95cUxOeGVqa2tYUkJUNWF1WXl6aldUSEsxX2pBakJFUW1XSE1kbEhMQWk5dzlTRUhkSVhVR0tNSUd2c29EdjR5T21xMTlTcnNiZXJPQWx1QkZkamRTVWxxS3dYNmJwRll5WVBDa3I2RVZpekltYlJ6aHFxblEwZTh5ZGFqTXhRNGNWcGVReFhVUTJGOFNCSllC0gGaAUFVX3lxTFBTTDROcm5acDFEMi1QYkpHSVItVE82RVo1alVmSUFRZDZYbTZ4Q0NxcE9NT2VJVDhzWXV4UjdzOTBzOWRmSEFwUVVtM0Y2bjY1b1lhUFBpZXRURlZoQ3JsQm5Dd3Y5ZWk3ZDdZVk9UMnU2ZXRRd21FLWZaT0FqRGZRSFBaNFhjS0FXcEp2T2k3QnJwbjVJV3NOdmc?oc=5"
+    ],
+    [
+     "2026-12-01",
+     "2027-01-01",
+     "SEPHORA CANADA EXPANDS ITS SMALL-STORE FORMAT WITH NEW LIBERTY VILLAGE LOCATION, BRINGING BEAUTY CLOSER TO TORONTO COMMUNITIES - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPMVRTeFI1V2ZNZ1VkWUlZdWNTX0lfVmNhRFRIdnZrWWxvR245cmEtakNXOG5PcEhiaG85ZmtmSHFZTV9tazlwNVRMU3QwQVBhcWlWZk45TnpMTnRRMlB4Z21rd0libG90Q0tPVDVzaXhuQzB0LTVOc3Z3UnFnZVdDOE5pQUlFVWVsM0JZ?oc=5"
+    ],
+    [
+     "2026-11-10",
+     "2027-01-01",
+     "Oakville's newest Sephora is opening on Friday: What to know before you go - Inside Halton",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxQLWdldGhNNVcwM1JqLWlHbzN5QTlYQkZxRjkyLUUwVWdHLWJ3ZENRd1VfSUlER2JzLUxrU25CRF95c1FGZGEwNlg2RnpLOE5kMEJuRVdBNmlrNjdEdHlHRjBmRzJRN1VzSmsxVFN3ejdyeHdSU3dEazlUSVFaNjREcXM0eXJ4MlVkZ0czdE8yOUFMVk0wUVJhSlRfaU5URFV0RjNhd1Nic3p4MDVMY3JhMWdR?oc=5"
+    ],
+    [
+     "2026-09-21",
+     "2027-01-01",
+     "Naturium expands Sephora presence in Canada and Mexico - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQYnJvdWw0VmtfR09RVnRqeXNFNEdrQUY3RE9BYUt5UnRoeFdsaElvT3BRelpNRWUtRGdGUFRJR0psNURlLXR1ZnRrV25SenJvUnl3eVdkVXNCNjQ0cklMUFVJMnBta1dMekRXcF9VSldOcGcwMnMxZlNrS1k2TXlJbnA0UUo3QXQ3NzdZcUpZUlMyTUdUbGRyTVh1RWNGNGhpSTRURUYwdms?oc=5"
+    ],
+    [
+     "2026-09-15",
+     "2027-01-01",
+     "Khloé Kardashian fragrance portfolio expands into Sephora in U.S. and Canada - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSnBCUHg1VGhQeC1QQmI5c2djMThpM080VmJ5YS1LWDRqcWRtckVPY0FLQUNBdEZ4ZE94dVFJVlQwTGlLUEZqRWRCYVVRZ3VxTXprckVPNDJGbEJTQ2d0NHVmcEQ0aFZ0WHI1UFV6RS1yNXZnZUFZTHlmQ1BHbGpvbEJTNUZvUkdZVG1OVjk3M0JyM25rSXZEcHMwOFRickRHUTdkWXFpTDFwX3EtRHBLVUZGUGktZFNtN3duWVdDZUJJRW5p?oc=5"
+    ],
+    [
+     "2026-09-01",
+     "2027-01-01",
+     "REJURAN COSMETICS Expands Across Canada with Nationwide Sephora Launch - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSmttXzN3anVsZGdMWFZoUGhkRTFJUzRXOVl6WVphb0NnRHpjUS1aLTgxVmcxajdhQ292UGZQNVpKaXRMZnFtQVJJbnJSdl9CaFgzVTdqdElpTTFnb01DaHRURnVVRWZOUjRqampMaUJvVnc2OEljVWxRLUdVZmxfRWhBRFlsSWIyX0dSQzZLb1JrUQ?oc=5"
+    ],
+    [
+     "2026-07-24",
+     "2027-01-01",
+     "Medik8 to launch in all Sephora Canada stores as part of North American expansion - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxQM0lCMWF0bWJ0Y19KNjJISl9SdHZUZlBteVVZMVBxelVtSnQzcnBqVldKeWtRdFMxVEFXZDg0THFqeHJEVTBOX2Q4VXVUbXMtQkxsNk1ySjFIWjgtZE5rRmxVTEFhTl9HWmE5NXFoVjhFNVUtekJueVhWZ2J0Mjd5V3ZGenpaWi1PZE1lYV9ZUWwwTVZEMFNwR1FfQndsSWZ6NE5MZVZVVXFGNU5PWDRhS0NwTzlpSlNUb1l2R1k1WGpORVlneHp4VktvSWw?oc=5"
+    ]
+   ]
+  },
+  "retail:aritzia": {
+   "name": "Aritzia",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-24",
+     "2027-01-01",
+     "WHERE Is Aritzia Opening New U.S. Boutiques, and How Do They Feed Its Growth Targets? - kalkine.ca",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdm5DbjJUUTVneVhmLW5CMjlsRU1HOWhPb3FFM1htQU5ibmVWSUJNR0xfODg0bUt2eV8xR1NGTS0tMzBXeGl5S1ZKMDFJdE5ib1ZqNWdBMVBtX0xBSE4zeGlCRDd2TXl6MVMxeVlhb2pTOXhmcFU1Vk5Kd1UxV0Y5Q0g0NWE1dENJVnlYM3cxUVJ4TzN0OHlOc2g5MlhWT2xxZU1IaXdwRXgteV95Y0R4bTdR?oc=5"
+    ],
+    [
+     "2026-10-28",
+     "2027-01-01",
+     "Aritzia banks on store openings, product expansions to double revenue in 5 years - Retail Dive",
+     "https://news.google.com/rss/articles/CBMirAFBVV95cUxPX19PVDhxUE9TTmRZbmhES3B6c0xNdmhfbDRCRjczLVUzb2E2MkhRVHBjYUNIYW9zMUNYVFRIWU9xLVpkcGk4NGtpUEQ1MlRnUEY0X2tJNEV2SzFSTXJDbTN4Y2Ryd3paSnlnWXhIOVZEQmNXZzdqTjJweE9HTWxMU05uOXYxNVRWOUVaNElmazh0NzRKQ2Y0d0Ewak9ZajBvVVRoRUhLN0ZkLW00?oc=5"
+    ],
+    [
+     "2026-10-27",
+     "2027-01-01",
+     "Aritzia lays out revenue targets, U.S. expansion plans in 5-year outlook - Castanet",
+     "https://news.google.com/rss/articles/CBMitwFBVV95cUxPdHk5dUdFcFBpaHptby1zYV96LWxzZDVFblZCVHQ4QzB3U3hwOHNMZE9uUFFCZnZtd1gyY3MxcnRsMHdROTFmejFoUmJrX3g0Smhxck1QeHlndEp5S1otS05hV2pmMjBpWXlpZlFrV3BsV18wNU9sRzhsdldZa0RCck0yUC03TEJnOHdpWjZVQlZmUWZjRkVraUh0a25KNFBidHJCY1FaZnBiQ1RHMGxsZTVwRTRDV00?oc=5"
+    ],
+    [
+     "2026-10-27",
+     "2027-01-01",
+     "Aritzia expands North American retail footprint with three new stores - FashionNetwork France",
+     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSnJCZjBwdHl5cC1EODlXd1pwcmxxaU9taDNVbjQyVG9fWE9TWGVnbGhMRVZETUwxRnhGVGVWX2E2UVN4MGZEYy0wUWYwdlFmSV9QRkY3VTJ1R1FuU002MzBmMTlkd3BBRlppQ29PUEM3VEdYNVZnLTU5eUU2TXhCa0k2TzdNYTdZYkhfZjBPQ0k4dkpQTTVZNDVLVTZTTjktcjE0SDV2cnRMbmxjcjQ1dGZYSlFaTDJn?oc=5"
+    ],
+    [
+     "2026-10-09",
+     "2027-01-01",
+     "Most Actively Traded Canadian Stocks: Aritzia Draws Active TSX Trading on Retail Expansion Watch (TSX:ATZ) - kalkine.ca",
+     "https://news.google.com/rss/articles/CBMizgFBVV95cUxPNkxzOFhZV0UyNWJlaHBjZXd3VFNzT2tnZUJWTWpfM2hGYnh5REdrcEtmY183R1RneEZ6TkJHMVB2Z3pwUHRuZm5oUTJtTi1LcG5mUXZKNW00anptZVlQTldHbWhIY2lIcFVESmpVZmtDSnZfOGVXUENvU0hxSlQ3dV9RMkxfNXBLalN1dzVWOWdLMUZtYXRyelhXaXpGR1Brbk9EUU9pZGc3VlRvOFhubDBHT2VXaHZkWUFqVlRjNHYxdHp6Y18tUzhpV093UQ?oc=5"
+    ],
+    [
+     "2026-10-09",
+     "2027-01-01",
+     "Aritzia’s Stronger Store Performance Supports Continued North American Expansion - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiowFBVV95cUxOT0VRV2YxeHFvWWlnMW5RbGlQTFBWbmRxNS0xOXczbUVNZUZIMy12UzJ5Q01faU1MaGdEeUlnanZoaUowX2YyTVBITUlXcGo4bExxcnR3NGFPUkpsV2JGc3NmMUVWRHJpVGxnS0dUS3lBamQ1M0VBNkdfNEVrM0lyOWlvT0t3LTRqWFNnUnF2d2RzVEdOa2NoYTYzckpTWWJUOHJR?oc=5"
+    ],
+    [
+     "2026-09-25",
+     "2027-01-01",
+     "Aritzia’s Store Network Has Shifted South as U.S. Expansion Accelerates - Retail Insider",
+     "https://news.google.com/rss/articles/CBMivAFBVV95cUxPdjdzZWwzLTd2WUM5alkwb3YwaDBHTFdYZDAtRG1VOGVTdFpJRFhrQklNZXdYMUNDQ1dPQzFmOHpYTEZyQy1Vc2NUMmxBdHZ4Q2JfOG1GTzJqay1ISWhmUGFhVVZOZWdoRzNla18ydkpwdVd3Z1dnaTAzM1F3VzQyQi1GNVB1ZXpIcDFDVTZwdmlxUHhHcW5ydFdCR2FQblRTSGd4c3ZFNGV5eGNBUUdNQW9XX2poNjJ0QVdxRA?oc=5"
+    ],
+    [
+     "2026-07-10",
+     "2027-01-01",
+     "Inside Aritzia’s Expanding Store and Infrastructure Strategy - Retail Insider",
+     "https://news.google.com/rss/articles/CBMirwFBVV95cUxQaVN1WXVSazJDMDRWVHJSVEdvOTFhaGdlZm93VnM4TTc1a204YnpFR25mY2FxUkxQX1FBcmY2MDhJdHNhS1NvdnRTeE5odC00X0RHT29ISk5FQ18yM3VwSk9ka21QNXFRbE5ySGlQU0l6ZWlNRjVmazFQUlItUlpvS1c4TE5fZExHV2xzZERhVkdNeUwxTFNrcmc5NEp6NkNGQWxpOTF6RGdFbkhFeVQ4?oc=5"
+    ]
+   ]
+  },
+  "retail:roots": {
+   "name": "Roots",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-10",
+     "2027-01-01",
+     "Blue Machines AI Announces Expansion to Bring Applied AI to Enterprise-Wide Workflows, Building on Its Voice and CX AI Roots - The Tribune",
+     "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPOUVJbm1qcVNOOEMxd2lLZGlCT3RfYnRscHY2QllWd2RVcEp3bkNzV2hlRVNHYWtRRWw2VXRiWGlfUkJmbWttbjRMUmJYSXZ6Qk96T0ZWU3N6Z3hlcXhXQ0VCU0N6ZEE0ZjlSbmkybHlVdzRXR2gyYmlFM2RBRkRtbnN3Zk9wdG5PcnBVbXFaS0JLQ04teTdsZTlXR3BPcVd6ZUtYcnN1SWJVZ1RFWFBtbU0tNklILU1uQzBxMGJBNURXOEs3ckNsbl8xTVVGWExHLUwwUE4xTk1taTdtaW5DS0lhUy05SS1IRlFzR2NOTkJNSkIwMkJCd1pHd9IB_wFBVV95cUxOWUI4Q2ZoTGxGVDhFc3BUWHhLSmlRRV8xamdIX1F3Sm02SkIxc2FrOE83eFhOZWZZc1ZTYUVWbTlSVU10dXBIX3FnSHJlVHVFNmtQcXRyc2prU1FhUGNYX0xKeEhhdkxIc1NvZE9KMUZGOVd0LTk0SEhVWFpSQmlwcmNjdjVmZFl3bDVwaGwyNWd5OTJ6VVR2dzZvb21CcENLVVZNVmg1blRiODlFYXNCbW5MMlVaVFBFVnVzbEd5RXVtaWZTdkRtUElyX3RjT0JKUUV0S1plSDdoWHRwbmlSZ1Noalp1TnZvRzY5WlBKMFFPZkRtX2FOVDRiWlk4Zk0?oc=5"
+    ],
+    [
+     "2026-12-02",
+     "2027-01-01",
+     "Nearly 70 years after opening, iconic Mississauga restaurant site returns to Mexican roots - insauga.com",
+     "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUnI0UzZCTzlNcXl5M2lYMV9TNnkzZEltNVJhU3JxRHZXX0ZudWVwcnVrQ3dReWVLWXNiamhNTkc3MzZfZ3NKZlNyWmVid3Vjbm9ybEFQMGktUnBFcmg4aTR3Zks5czNNYkF5M3NGS3VwNmRFYmtDRFI2NmtOdmw5YW9OV0t4NjlrckVWM08zTThSM2NkcWRTa2RZdk5zOWVOWGx0aVNIaFdRdkJic3lXckpDdEg?oc=5"
+    ],
+    [
+     "2026-10-19",
+     "2027-01-01",
+     "Kith Taps Into Canadian West Coast Roots for Vancouver Store Opening Capsule - Hypebeast",
+     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNVRaSUtTWFpsOGRuVndFaWVZRzR0Tm5nbTdZTmJWbDVDQmZXTG5DdzczSDJOVmZud2d0d2Q2d1o5MXhkMVR0WU0xM0ZJYlRwOTFiazZUTnpFRWhCSW5abkVZUG1KcWE1MFJ5Q0FHdVJHd0xhQ3ZEYkVBYmtHaTRQbDROeHVOR0p1dkQ0WGpUYXRoaGNvLXNtVVV3R011RzBsQlZaVWl3VW40Tkk?oc=5"
+    ],
+    [
+     "2026-10-15",
+     "2027-01-01",
+     "Roots a step closer to going private as judge approves Marquee deal - CTV News",
+     "https://news.google.com/rss/articles/CBMirAFBVV95cUxNYzM1cXB5SW1LZnBDOHdpUHR4MXdDSGhOUm1hVVgzbVNTTGNqeWl6anlLdmFkUllTWmxLNEs4dUNhTDhZWFVVajBKOGdHSGdnNWVQazJTMTFQbE5zalhWakhnT1pZMWVXYXMweTdGZGJDeUUwVDB2ZDFJNmlxbE1VOGJkMXNfbG1DcDF4M2JpNmxSNTloaXhaT1d4RGZXTTUwZEdGUEpyRXl4djd2?oc=5"
+    ],
+    [
+     "2026-10-14",
+     "2027-01-01",
+     "Roots acquisition: Marquee Brands to expand Canadian retailer globally - FashionUnited",
+     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQd2NybjVRV3RseFNxd2hiZzVVVDk3NnlaQXBzUmszb183Q0tfLW5WNTFJZDBMazlmZ3dEOURYSmlnV2JJQmJfTy1adGtLbG5tOGFlejhLc1dlbDFIaE54WEZ2SkNRTi05aU9rZEVtdEpjNmQ4SlF4Rmc1Ync4YkU0YklvRXJRSFdrZEVlSEJqLVFSSmR4elk1WXZ5aEJ4ZFBPdDZkQXcyNkgxUWxFbzBWblAtZEhQRjNBNGgzVVVVNjE?oc=5"
+    ],
+    [
+     "2026-09-14",
+     "2027-01-01",
+     "Local business group with basketball roots eyeing WNBA expansion team for Vancouver - CBC",
+     "https://news.google.com/rss/articles/CBMigwFBVV95cUxQc0Q4WDZSVFBIeElsLW1vTTNwUTFYS3VpeV9qckVseEJLaVRNX2o4M0g1SDV5cVp5TU02M3I3RnFvWWxqZjFHZ08wbk9rS3hkLW1NeGNVWlBYQldYWDBvRUFaTi1aWjVDT1JubDRYNlVRQjdHbmhqLWlvUms3NjlVMmZUUQ?oc=5"
+    ],
+    [
+     "2026-07-24",
+     "2027-01-01",
+     "Roots Opens New Store at Vancouver International Airport - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNY084SUpkT1JOWVlkTXB2QlVYUGtSV3J1VnRTMWh4c2FDRGxKZjVST3R4NWhDSWUtMW9TdzZScFdBZ2kxWm0wb1czZVRETVFDR1M3dTFOeDZsQXlIVzhCUnlPZDZPdklYQ0xKVWtueEZ1ejdFRWNNT010UGRJaWtMcmo1M2F1VFdOYlhIX1FHbjNLNFdBNFpmeFFuelBqbUxYU1RSRjJDUGlIRzA?oc=5"
+    ],
+    [
+     "2026-07-23",
+     "2027-01-01",
+     "Roots Expands Travel Retail Presence with New Store at Vancouver International Airport (YVR) - Business Wire",
+     "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNeWo1T21KTkc3R3BjbDI0MW80N3NQQmZtUVpHZm9mRkU4WnFGZ2ZqT3Z2OHB2YXpNQnZfTUZvbkFPWFhXaHMzRjZJWDlGaWtCRE5KSGVOLThoRE1UWE9GWFQybzBKcHdaU1pEX0VtWmdXMnM0ZjdyMUNQdGlhVGxnQ3FxNUxJaTRSaXNMRWdNTThwOUNkRHBNOEszOEtESzdjRFBMZm1Vcy1Ba25fY0lmS1V3czhGRUdoZFUzcHNnTXl1bEZnN0JuMk9IMmNveEQxZU5KekYzaVhqdGFrQ2ZoNw?oc=5"
+    ]
+   ]
+  },
+  "retail:walmartcanada": {
+   "name": "Walmart Canada",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-26",
+     "2027-01-01",
+     "Walmart Canada Cuts Marketplace Seller Fees to Expand Its E-Commerce Business - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixwFBVV95cUxQTFcwQlZRVzJFVmtpUlBWck9RdFRiZDdaRnJsaTJYRGdVZVJxcEdrZ2hucXVaOTlKU2w5a0ZBNlg0bjRwd0xKaVhPLXdSOWdCMFo4RzJ5cGx6ME5WbnR1MklBSTJzOU9UNmVIaGxOSkktaDdIUjdxTUN5TnpqVFA1MUxlVlB4NFpvR1RFZzZlc0Rsbmw3OG9YQ0s1Y294WGxjVmVwZV9FUXlGV1MxcVhnMWpVN1BCd05UaTZDWHl4SE9kaUpkcXB3?oc=5"
+    ],
+    [
+     "2026-11-02",
+     "2027-01-01",
+     "Walmart Canada to expand New Brunswick distribution centre - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZm01SEluMVRNdFJMMFNxclBPZTBfLWY5aGM3MEgyQXVnNF9lLThTemp0U0w0T1RpeHJUcTZLenpJcXNHYi1XQnp3Z3dsd3dPT1B4Z1BsR192SVlNSXJ3ODROZUQwVjNjUEpSVVBmMTU0STEwbGwzeGVfU2d4WE0xTUtqY3BYUjdUc3JCNjVjMjRMNkNs?oc=5"
+    ],
+    [
+     "2026-10-24",
+     "2027-01-01",
+     "Walmart Canada expands store network in Alberta - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxOMVZZM2prR0RjRVBpblVxVDdIOHE1QjlqVXFVdzVVb1hNZFdHWHdXa3RqZzNjeVgwU0dUNXQxc3ZubGtub01FMkpwT2J2WHFVd2hJME56TmlQaWE3VHdlMlNRcnhMM291bVE3VW1mOEg3YWdjYXNsQmVsR2lUbXRlcDVma3NuQQ?oc=5"
+    ],
+    [
+     "2026-09-25",
+     "2027-01-01",
+     "Walmart Canada breaks ground on new store in Alberta’s Tsuut’ina Nation - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeVpHd3NfVGlNRnZodXI2OHdOOGlfLUVkYUhBTXA3WlN3bFhhcF83RUduLWZvc19JQzhXLTB3VjE3R1NtRzRqNEtmU0hnekhBY2NVU24waU9KX2hkM0t3MmcxOXlLYUkxekM1NWROQmlSWjdOM0F5cEUzeTk5TlpHOU1vM3lNeFc2S0swYzh1UUpCYmJTMXRfbXltUW5DVUZ0NEhV?oc=5"
+    ],
+    [
+     "2026-09-08",
+     "2027-01-01",
+     "Walmart Canada Announces New Store Coming To Lindsay - Kawartha 411",
+     "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcXpMQnpaNmd1OTBkWk44SkhuZ2NuUS1LOVNGdFRtTnZsYnRrbHZkUVlldFR4WkhNOVdWNUlpN0NURFgxdk53YWlja1lvVGtQek1fUGI2V2U0Z19BNEtvTlNPOE1RVU5WSFZWQkp4Q0JjQlRsdUxSNnh0cXZYTGxyU2hnOU9DZjhtTEJqZm1WRnlZXzhJNWc?oc=5"
+    ],
+    [
+     "2026-07-13",
+     "2027-01-01",
+     "Little Bellies expands nationwide at Walmart Canada with new organic baby and toddler snacks - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQN2tXWEVKTEdSM0cxdDhUNlNRbUtUemRtdG80YmQ1eXc5cXduNlpnOUxISUdncllNSnVjel9KMWRtU3BsajdGbDRERnNHTl9UeVlqaXVTOC1OYUh5OVlhMkU1M09lTmFYUTZlSzVIWEJNVXJVYmdBRVJCUTlBOXBwdWpkV1o0YlF6Z2hjVlZsM2lrWmUyUG54ZC1NM05WM3ZPVXR1WnpKTWdFdW1wdklSbXo5eVc2YnViQ0d0VG9OaW1tRkd6RFlxQ0ZtbGhHU1Q1dHYteWhQSVU2eVk?oc=5"
+    ],
+    [
+     "2026-07-08",
+     "2027-01-01",
+     "Walmart Canada to open new store at Bramalea City Centre in Brampton in 2027 - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTVBpdHNFZXBJZDFtbHpMQk1WeHFZMmhRWmNxZGl1SVNteGFOMl95T0VOZC1HY1dVcEx6d0N2VGdUVnROMFNVN1FnazFNZDVTdWNaRXp1ZGJnYmhzVTJ1LTlBZHdsZi15M0VYYXhHUlR1LV9xMEdPbGtBVFRBSXN5NHNRLWJWVWZRQVh2X1doMV9JbTZLb21wdEJaUnJYTS13ODdNMzdNU2t5Zkwx?oc=5"
+    ]
+   ]
+  },
+  "retail:canadiantire": {
+   "name": "Canadian Tire",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-25",
+     "2027-01-01",
+     "Canadian Tire Expands AI-Powered Pricing and Merchandising Across Retail Operations - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizwFBVV95cUxQNnNZald4SzRBa2JZUUNhVGRGY3Y1NU5zM3JnMjZDTXNxMVJab1BKak5VRDlhUU94a2gwQXlZZDdYekZkNWVqM2pEbVlvdlcwNkR1UmxUMkJndHhVdHdxaWdzMFpaOXdjTlpFeUpSMTNfMm84SVVVaGxlRm1tUHNKVkx5aVoxTDVmc3FWWnhhd2ZvTEhwNW9pT2RrRlpkS1M5VjhMVXA3UHByQWt1cm43c3BRU3pfMGk4dnltaGRURExIdUhtMm94RGEtemQxTFk?oc=5"
+    ],
+    [
+     "2026-11-05",
+     "2027-01-01",
+     "Canadian Tire expands Hudson’s Bay Stripes collection with KitchenAid, Owala partnerships - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVVdGc2ZBVVpnZDNJVTg3OVZQczVzTWtRQ3Z5NFpFakpRUlZ4T0tNVU9nUzJ1LWljSzJjMGxVQWI2Z0hHd1gzOEd0ckRaRUFhRkVlOWJHbzl4MUVocS1hSG9NaXFhVlR1VERFa2E3cC1XUVpSQmVleVBDa2d6bHEzNUxvV0hObnVyUTVtcElQMU9nTTYyaVY3U1gwR2g1anljZXp2WndyX0ppZVlfZFNHcDBFX1Rha2p0SnlROFpRcGQxaUMtLTJ5cEt0SjA?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-01",
+     "Canadian Tire putting $200 million into opening, revamping Mark’s stores - CityNews Toronto",
+     "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSHpkLUNwVXFRMG5OT1RQOXBHRkRkN2dDQllrZWFKZUlmeFZyWmd3MW5hNk5vLXd2dzlPNTNqWllmdWMxUjVWOFpWS0lDV0RleUNiNkhjcGJTSllsUm1PTTVsM0F5TXhjbGo5NWI5S0ZQU2pGSkVBY1FHYkpySndSM1p0QlU5RGszaWpjRVp5cUlxdS0zQW5MaHFXakE0VlJ2ektKLVhXLWhpU2VpbEE?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-01",
+     "Canadian Tire invests $200 million in Mark’s store expansion, opens largest location in Thunder Bay (photos/video) - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiakFVX3lxTE9jVnU1ZXZXVTNxWkduSTJkaGFiak1CSWNOUXFMS2toaHNhTUNIaU5CZU1hTDY3X0dSYTZQNXBqVWwyRkdEdkluUVZKWDBSTkhEbGhLS2NjVkp6RzAtNUVCZ29maldIR0U0V3c?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-01",
+     "Canadian Tire Corporation Puts $200 Million Behind Mark's New Store Format, Opens the Brand's Largest Store Yet in Thunder Bay - Canadian Tire Corporation, Limited",
+     "https://news.google.com/rss/articles/CBMiwAJBVV95cUxPSXFlaHFDR0k2TmYwa2lUN2lSaG44UFo5a25xWWlXLW9Lek9FLS11NXpHMGdmN2VFdWhjWmpMaTE0Snlsa2tnOEt1cEJPMm1waHlvNEpvZE5RTnlqRXAwVkdJOER4VExuLVQ0aWxyVGxTcjlCM0ZueklOaXFCa1dwdmkteUhOY244SWZ2dDJVeUtMcEFWTXVJS3EzZlhpV2NJaUFmWjBjdGlQRTVvWFNCVlB0VElaY2ZoMnZrUU5saHllckVPMlRzZ01hTF90ZW5HNXBFSTRmaVdtTE1Wb2NwcmJnaVVXdWpwNDdOWldxXzFINloyVmdQcmd2bDlpeS1mQk85RWpMdGRfMzJid2NRRnZEN0lRQTRNV2dYSFg2S1p2QnhiVDhHU3NZYmJkbXlkSURYSW5QRmNPQ3J0Y0dYbQ?oc=5"
+    ],
+    [
+     "2026-10-28",
+     "2027-01-01",
+     "Canadian Tire Expands Saskatoon Store by More Than 50% to 104,000 Square Feet - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa0YtdmRNU1YyTUJRV3FCR1Z2X0pKallqczBPOEZIaERNNnNGMy04Ulp5bXRMZVY1Tkh6R1A0UWRlbjQ0RWdnWEwyWl8tczJlZDVsY2FOSkFoNXA1V0xsaUtvR3g3YmZmY1RGQ0ptZ1pNb3ZySkJVbjlfdmJlU05uS3hHZ3MtTEhDb3BrWWNtenN6R0VHRFJjVEtqeGdwYnZkNHFrN0lpLVR3VWJ4N2FNQzFpdDNRQk5DbTdCVExrei0wT1VY?oc=5"
+    ],
+    [
+     "2026-08-19",
+     "2027-01-01",
+     "Canadian Tire Eyes Former HBC Spaces For SportChek Expansion - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMimwFBVV95cUxQaDNEOUg2UTA3VVNMUExYRk0tRTduMFBxbTFJLU4tczJybGpuaGNuRjY2WXJIT0FqSEZEWXhtTDRlY2FrY1RDeS0xZnBOdHdtYnhzbURfQ0dNRnlkMExTNEhVQ1lQcnlwZGp0RUtHZVA2WEdpNl9GUXBfTHFRRndnZUpSc2tZZF9TVGpOdi1JbDZOYnJZQWFLUHdjaw?oc=5"
+    ]
+   ]
+  },
+  "retail:lululemon": {
+   "name": "Lululemon",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-09",
+     "2027-01-01",
+     "New processing hub puts Calgary at the centre of Lululemon’s Canadian resale expansion - Calgary Herald",
+     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSHJ0TEhxcFZpdHpMblNmQXVRRzNJWmNKRkpudG9VcUhDVzBYNWRWb3pkd0RuOC1GZFFBS1g5UHVxREFFeUdnRzRnaXh3SWtXZmRZbDg4RlJUOTJzSGFnUXctT0l5LTlHVjRjT3BJTW5JVVA5S0l4RjVBbmpGRXRvMk9xaF9TV25jaVRKczZoQV8zMnBiSFJrdzRBX29kVm8?oc=5"
+    ],
+    [
+     "2026-09-21",
+     "2027-01-01",
+     "Lululemon, Canada Goose and Ikea, among brands expanding into resale markets - CTV News",
+     "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOYjN6UWRKM3hkekJxZkZNdGgybEp1R05LcnBhU253X3BfLU5iSnJaWE05LTMtZmlObld0YjM1M1gxcU9sOFJrZzFXU0h1a0FFZ1hZZEJSa2FvZXEteFF2aVM2SzkzOFA2WnNqaHYxTWZzdjg4REFTaWJBaTM1M1hBQVJ4OVo2OENLOVF4bHYxWl8wRzNWZVBOamNWWkhNQ2w4X1F1cklucm1IREFxeFBVQWhMUG5vZ0pWbVBuSXpyanBfazQ?oc=5"
+    ],
+    [
+     "2026-09-09",
+     "2027-01-01",
+     "Lululemon ditches plans to open new stores as sales take a hit - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUGJiZ0JsMWRhdHpnN3NXRU9oUEFXXzBZQTd5Z0JMVTVwYXUtNVFoRHktUVN4enJFZ204RUFMWklGcFhQUU1DMzNXb3dvOUhNOGZqcmQ2QnBNUzk5ekJSbXNUcWRGcHlOQ3JGVlhjOXJFS01pZnRaUUxkUktUclVBOWVsblpfeEc0c2lfZw?oc=5"
+    ],
+    [
+     "2026-09-04",
+     "2027-01-01",
+     "Lululemon Slows North American Store Expansion As Sales Fall - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMimwFBVV95cUxPRW00TEdYc2FraXlSRVgtRG5RRm5haGVUemtXaTh6OEVWY3ViSUNhVlN4aUtHQjBsNGs4WnhUOWc3UnBqaHA2ZDVnT2JneV9HNU5lb19jU1p3eGE5bGV2YXhabnNvYlFKQml4akJVQzEyaTZ4LVNucDRDM3JJQjVwY3FjVC13NldWZmZIeXpMeEJUTkZxU29obEg3WQ?oc=5"
+    ],
+    [
+     "2026-09-04",
+     "2027-01-01",
+     "Lululemon Cuts Store SKUs by 15% as Retailer Slows Expansion - Retail Insider",
+     "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZmh2eUZuVHl3N09ybkpEZmNzcGw2U094b2dyTVVvZ3BGMzY2VXY1R1VHaDU4OWl6OEEyaTUwRDNvRjVpN25Kd2MwOUxJa1BiVXhyY01hN3JGa0pTUHNfd3F0LU5NRURhZFNvczNkREVWOHdnWDJ0M280MGNQZzYteWRjazdScWhIUUVoRU1GcXczZXFaajNjeG9UaVNMdWhoUk5fM0NnLTk0R1praW4w?oc=5"
+    ],
+    [
+     "2026-08-18",
+     "2027-01-01",
+     "Lululemon expands Like New to Canada - Ecotextile News",
+     "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNlBXS3dGTmhnRS1nd2UtTGtVRkVfSUl4aHNDLWpONUpWc2RqNnZ2Ty11Y3BhNi1uQW1DUXhIdDR2dzVScXNGd2hkZ2l3bFFYRUx5OXUySVYyN0hmYksySTE3cGJwNmlIYi02ZE9kbjN4TmItZjhYTVdGRGFwSzhaREQxVVF6OWFoTHRveHZpT0ZHdjA1ZTh6V3Q0Zw?oc=5"
+    ],
+    [
+     "2026-08-17",
+     "2027-01-01",
+     "lululemon Like New Resale Program Expands to Canada - Retail Insider",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxQa3pWbmQ1LXVGcEx2cnI3V3IxRUUyZzJSV0JvTXpMWTJxRFZLOTBBVHZNR281MDFTM1k4eGs2cjU1ejlpOEFaeEQyUXlJNG5MakFiTFZFckFtemlMQ3c5SGE5blJjUlpMa042X2hnbU9ZZ1I1WHdvSl9DbkVtMEE3d21rNGVSZi1yZ3ZJZWVxSUE?oc=5"
+    ],
+    [
+     "2026-07-08",
+     "2027-01-01",
+     "City of Brampton Celebrates the Opening of lululemon’s Distribution Centre - Councillor Rowena Santos",
+     "https://news.google.com/rss/articles/CBMilwFBVV95cUxQWHdmdWhSZW9ubTdfbXFxcEJXenF1M0E4Z3ZDaDl0WWxkaHBGUWRjQ29VMFNmVDVjODZsajNTb2M0c2tnek40Mmk3djF0ckpmakVRc0d0X01ZQ1ZMcV96Mm1aaGRIX1J4dUhFODZTN1Q3NjhtTUNDeEM1MEQ4LUlQcEdQU1RVbDlOOGFzbUJHelpDZG95d2JB?oc=5"
+    ]
+   ]
+  },
+  "retail:uniqlo": {
+   "name": "Uniqlo",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-02",
+     "2027-01-01",
+     "Uniqlo is defying retail headwinds with another wave of store openings: See the full list of new locations for 2027 - Fast Company",
+     "https://news.google.com/rss/articles/CBMipwFBVV95cUxOMktiUnREX3htMlpVamNtME9fMXF0VGpMdUo0ckt4NjhYU3hTeFJ0c2NXWTZ3SlY1cUJmbWZ1SUh6ZDNVUzVDRVFTTFRZeXFOWmdnRFRBQmVzQV8zeEhCczNzTkR3TjJrbDdXRkRPZGdtVEl5SjZPNXVTa0h3Vk03VHBJZm5Vc25KejVqQzhxb2NTUlBUM1Q1OUdaNkJMNS1qTXRqMjZsYw?oc=5"
+    ],
+    [
+     "2026-11-16",
+     "2027-01-01",
+     "Uniqlo opening good news for Rideau Centre - Ottawa Citizen",
+     "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrc3Q3VjlMZ2U2ZXBUenprSWw2T3d2T2VoY3BxNXo0dUNSZUtnUXF6Y19RTHVIVldHRXdKZUNlSjlieTdIbjJwSzZ3S0s1NVI5OEZFenlrcVFPak9scVUxSzVyZGZCREI1dHNGUVFIekhxa3NtV0dXZ0RUYW56ckk?oc=5"
+    ],
+    [
+     "2026-11-09",
+     "2027-01-01",
+     "Uniqlo expands Canadian retail footprint with Vancouver flagship - FashionNetwork France",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxONVQzLXBiejlnb0xNdG9HZlNGZXJGaEFoNVdldEFvR0pxV1A4SkRVa256QUxBUm0wWmJQR1RMOFg5LUtHdjBOajJSNTVsY0FwTVAyNUs3RFNCYkxjYUtxWm1EZlAzU2xKMlo4Tkp5dHhHMUlBd0VOeVhOeDVwa3piX2RnM3I5NXRybXVhRktTblNOcFh4NUJvWi1RTERXampkS0RCTWZIWHdLWGdZS0ZUZ2Nn?oc=5"
+    ],
+    [
+     "2026-10-26",
+     "2027-01-01",
+     "Uniqlo opening new flagship store in downtown Vancouver in the spring - CityNews Vancouver",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVktrUXhIQzh6bHRBLVpYcEp4dXR3TGhkS3czMEh5MldVQnFmQkJaaC1nc2tEQVc5WDdsQkFOUE5yRzZXajZpM3ZHMXhEUVRSVUFSMThOcFFSSklaZHBDN21YYjFfbGVTQmlndVZBQlZhbEw5RkhPRDlmcno3YUZJVEE1NnJzN1ZlWGF6S0ZBOHI5Vmc?oc=5"
+    ],
+    [
+     "2026-09-26",
+     "2027-01-01",
+     "Uniqlo’s newest store is launching in the GTA with exclusive grand opening freebies - Toronto.com",
+     "https://news.google.com/rss/articles/CBMixgFBVV95cUxNRGdOc2RHTC1yVlBkaG5Bc2JteHJNbDE5cjdRV1pHQXFzaVRUUUdsU0NNdFBHUnIta0RZWlhqTnY1Vmo2cEUzQWFLRGpZNGVZcDE3SFloczY4R0FRamc2Z1pzZzFQMGF1NGtRN0IyVlozZ0EtR1pqbHZVVmUzSzRtMmx6OVVxM2ZGaE1KOHY5N0dtaTFFSFk0QkQySTYyam5hbnRRRkpELWdqUUJDSjl3TVJhbUxJS2V6cjlDbzVMWnV0M2UxaFE?oc=5"
+    ],
+    [
+     "2026-09-22",
+     "2027-01-01",
+     "UNIQLO Expands Canadian Footprint While Reworking Montreal Flagship - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcnZDUXVVazR6RXk5NDAwM051TllrRld4MWE2VWI1M0M1QnNrWDl3YUlDV2VZRWV2REZTZGIzUnpRajdaSlo5SG81LUZfREEyUkVjVmlKZzN1Zm90WFZfN1pTVTVPX3psNEZmR0V4S3NHTzdMYnJxcjd4cGloVHZHZnV4UXJyTUV2Q1E2THF6OWdOdGpKanIxM21nWmUtSGtFQ3NqQ29IVnFQRElpN3c5Q09wTUpBdEdoZEE?oc=5"
+    ],
+    [
+     "2026-07-23",
+     "2027-01-01",
+     "Uniqlo to Open New Store at Winnipeg’s St. Vital Centre in August - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMinwFBVV95cUxObTR4TlNyMkJqZkVtT2Z5ZHVMeTJ3b1pVNzYzT1B0ZjdFeFgzS2FzdXlxQ3JBS3NIYmNITDZBN3hIVUlzb0tvYUw3ekx4dTAyQXkyU3B2Q0p3MnJWX2Nid0dybVoxWnJURjgyam40ZGgwYXl5VDV0REZNaVA2REZOWUxvS2tMYUhheGlqa3pzcFNqUXF3ZW5odjdieDgzbUk?oc=5"
+    ],
+    [
+     "2026-07-21",
+     "2027-01-01",
+     "UNIQLO Sets Opening Date for Second Winnipeg Store - ChrisD.ca",
+     "https://news.google.com/rss/articles/CBMie0FVX3lxTE84Y0twcUg1UWxOa1pRQUkzZzROUUlGNjBuUkRVSzN6SjRfT3lSdGk2MEJSOVVvcDQ2VVFPY2dlcnZmZlhNVnFFV1pZZ201NWw5RFpoeGFKLU1Sd2JuQl9TM1RvcU5rdVRJVlZEUVMxbHRENzJFMWxtV1EtWQ?oc=5"
+    ]
+   ]
+  },
+  "retail:hm": {
+   "name": "H&M",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-15",
+     "2027-01-01",
+     "Waiting pays off for first customer at H&M’s grand opening - Ottawa Citizen",
+     "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUFViWFRQS0duOXZ4S0NQVmkzdHFRUHlhaVBvZEZWWUc5VUVENFFfaFRNR2w1S1ZzQTBUR2RUTGxxeC1FOTNPSl8yU3lTSjV5eGNhWlh2SC1aS3NYOXN4OWpQdlYyWTFyRlZfLUUwVDFzRGRTcEFydF9udU5yODZVeUhsUE5adFgzcWdRR2FVdmdrZjRheWwxSQ?oc=5"
+    ],
+    [
+     "2026-10-01",
+     "2027-01-01",
+     "This Week in Retail: Louis Vuitton Deepens Saint-Tropez Clienteling, L’Oréal Paris Expands Le Défilé’s Reach, ELIE SAAB and H&M Reveal Bridal Look, Bed Bath & Beyond Returns to Canada, Valentino Beauty Brings Vendetta to",
+     "https://news.google.com/rss/articles/CBMie0FVX3lxTFBRbUI3NmpjUDVzbjdtb3NPbEVGVFA1UWZrd2VuMTQxU01nMGJDbjFBVjVrS3BVR1RLLUlhY3Mtb0FVZG5SWjFQYTdrOUYtNThpTXhJMWVMTUg4UU5iNjBzZFI2TVpWVkxZb3IzQWVMeG96bFRGTUZRMHBvUQ?oc=5"
+    ],
+    [
+     "2026-07-24",
+     "2027-01-01",
+     "H&M Sets the Stage for Cos Expansion in USA and Mexico with Bold Opening Strategy - Modaes",
+     "https://news.google.com/rss/articles/CBMixAFBVV95cUxOS2lPSndza2hWdEZpSy0tRkw5bklxRWRlMUd3a1JOTkpoNDRhRHhiYVoyV3NQdVlSWUJSMHRMekF4cTJrMWdDTlNOTE9DeHJCQTBMajhfWm1wTXpOR0paaEt0anFBdFVNUG5aRXdSZkJBYnBSRW5TVG4xdTdJVGdQNlRKcTVJZC1oX1NESVlVNE9MVDRtNWpjU2oxVWVNc1RhVU82dzJ2VjhPOFFCY3gwMndFZEJ2YUNMOWNUWWt0UjBaTXlz?oc=5"
+    ]
+   ]
+  },
+  "retail:indigo": {
+   "name": "Indigo",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-15",
+     "2027-01-01",
+     "Accenture acquires Indigo Consulting to expand identity cybersecurity services - Beinsure",
+     "https://news.google.com/rss/articles/CBMicEFVX3lxTFBwVEpiNVk0cEowWUpkbG84WGhXb2VTUXI0a1ZRNTk0UUxEd3RuZHZ0bDdUSTl3amZRdS1kSU9OTEdwbEt3ZFBYVjhKUWF1WDctWUYtalUzbm9qRVFLN1c0bHFlMlNhN1BVeXVHUlctY0M?oc=5"
+    ],
+    [
+     "2026-12-15",
+     "2027-01-01",
+     "Accenture Acquires Indigo Consulting to Expand Identity Cybersecurity Capabilities in Canada - Business Wire",
+     "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQ3BteUN1c2FtSUs4dGMwU2QtRFdQckZlbUV6RlhEaDgzcHRlQzlOb0xIbktxZ2NQZDFJdnNncmF0S3FQWVRfamU5dXh0cVFXYjc1d21FdFV5QXd5Tk1NY0J0cXZuREJhTy1OXzFqdVhvd285UVhQYWZXUm9fa05TTWdyMXVhaUgzOWxkdHpmWnVmWDJDU1pQRGJaSXAyZ0hrWjdsaXhEaHRBSUQtTU16YkhlaTVqQ2ttQjFWM3ZZVEhUNkFiR2s0X1I1eGpuRDFYUjcwX3VSOVIzcXB0NHNUNWRKYw?oc=5"
+    ],
+    [
+     "2026-09-23",
+     "2027-01-01",
+     "Yorkdale Retail Shakeup Includes Zara Expansion, Indigo Move and New Luxury Stores - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxQYVZLV0I1S2ZDVmxQTjFBbVFvSHFSOTc1UmRhbHFxZTJmakVLejJHcTJvVVZlbGdfVW9tdDdBZUJTcXdCc0xkbTFCQndKSFZLM241ck1BN0RTVmNtMkh5b3ZnbjFibVFBVDFlTG0tc0N4M0szQldrWDdvMFlQM2lfLUF1QU9tcG43Q3ZGX2poQ1hYbERRdlVzcmlfYjA5OEVXMGE1YXhKR2pnSE5XUFcyZ0thRG1GT0FDalRfVTgyRW9sUTRhc0lhZ3JlLVo?oc=5"
+    ],
+    [
+     "2026-09-16",
+     "2027-01-01",
+     "Indigo Road Closes Two Bit Club, Hartness Development Planning New Concept to Replace It - Whatnow",
+     "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQXVwUGwwZC1fVUJSTVRkTks5MzdJdVdkdG14b2FEMC1DTGhNdjkwWGlKWWxkTlc4Wl83UF9felRDMzVZeWRDb0xWdXMwVlhnUUdTNHhDOElkOVpWM0ZDTUR5Y0NfT09iU20tdmwwZzl1MTRxTVM4ak5JRWtyR3hOT2lVZnhucDJxU2JxVk5lelZydFpVLWN3WVNWVjNfLUJocEgyNUxUTy1fTFJBeG9jQ0JEbGM0R0pNRlR2S01BdHRqNnowU25CSGhqaw?oc=5"
+    ],
+    [
+     "2026-08-06",
+     "2027-01-01",
+     "Yoto Expands Into 90 Indigo Stores Following Strong Canadian Growth - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdm9jZFFMZU9GMWx2V0tlUlZ6azZTdGVQdFdZU2NrTVFYYy0xcFdLdzM3NDJOMUVLVHotNWhfWnBxQ1RmOGJNdEE2cndySG5yWGZJd3Z5WXZjMEJqY1RSR3N0WWJFUXpvWUQxRTh6cklJZHpKZEFXTW51UjM2aG9qdS1RSzVQWjloVGRfU3VUTnN1LUM1QzlNWkgxdzFoQWYtREFlOXpXZktoVnZyek1zVDRwa1daVDFQZVE?oc=5"
+    ],
+    [
+     "2026-08-06",
+     "2027-01-01",
+     "Willie Walsh leads IndiGo’s global expansion - Travel Daily Media",
+     "https://news.google.com/rss/articles/CBMigwFBVV95cUxNNkZLWFVicFo5TUtQOElITklQVmt6NWV4c3BQY2NrUGZiOHFGcmFsLXpyRWNJdXNjUWw5WldtVzZ3VUhmcVNSbE14Ul9jRDlpUlNNUG0tWVVXMTVpMUc2aFFDb0Z6dk9TaUJtamdhN3YyMW9NSldJN2hfQmxWRXdnOVVKRQ?oc=5"
+    ],
+    [
+     "2026-08-03",
+     "2027-01-01",
+     "Indigo at 20: The Harder Climb Begins; Next Challenge — Global Expansion - The Financial Express",
+     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNX2NqWXc3WG9oUWpydWlYWENLWlpOdEIxRHJGa2lKTkc0aGJQQnhqNXN2QzZtckpydXllaFRLc25FYkhiQ2hOTHVEQW9neEZQSlgxeDgxak9nc0Zyd2lNTFBmZXJNMnJLNml1dHlCM055QnlnUHF1WGlHNWJFZU45X0VvRm9UTG9CWWdIc0VzSko0VlpReW5sX0tqeWJqbTZuTkZ3dVU1WWPSAa8BQVVfeXFMTWhGRlFkQWZmNjNfZ19QeEdfM0pta1R0YXBncm9YclYyYm40YW9hSUVYelkyR2NPQmFPODFTSDZGMDBWdXc3LUZCUzhqS2x1bjdsVi1ZOHhXR2otR19yTXNQejlJdFV0aDlRYi1zd0RwZEhQcE5aZmF1SEJrR1NCQjNwX2tMTVlHeWw0aGo0XzNjeUJVTG1PcnFKZTBJY25LU212eWh5dXRySzBrUE1xcw?oc=5"
+    ],
+    [
+     "2026-07-19",
+     "2027-01-01",
+     "IndiGo makes historic selection of Honeywell Aerospace avionics and APUs to equip 810 new Airbus aircraft in fleet expansion - Investing News Network",
+     "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNOFV6UklEbTluVHZaUVdxN2twSkJXRGdhd1JDbWhobzVuZi1NVDB3N1EtTURpUWxqSWV1TW1fZzF0WFlLb3Nob0RCS1AyNnJxUW1IeGVaa1BKc0R4ZDhkOXhpWWVtNE5EcEthcmd4NEdCRGRnVmppZWF0Q1hKUllTMTV3aHpDU3FwUjBaamZFVUlOZUlHSHFPSGVDWklacF94UXRySHNtZGlyN19YTkhYVVI4TFdOQnBqQ2RvUDFDUFlEMnNMLUVJZEdVbFMtRktWR3A0NGhhRDVJM0NBaWVON0FKWmtLQQ?oc=5"
+    ]
+   ]
+  },
+  "retail:dollarama": {
+   "name": "Dollarama",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-28",
+     "2027-01-01",
+     "Dollarama has grown into Canada's biggest dollar store chain and it's expanding again - Daily Hive",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRWxocDNYNFZvSTRGN1hKRjFtdkNnRzY3ZTBLWXJhaGNZUmNFTXBzZFV3UWZBZDFtVzl4Vzk2bHpKXzk4MlpVcEh4UmJpRWVhNERhSS11aTVQcmZaMW42ZWFPeXZtT0NrSjRUSzBGNmlWWXo4b0FFN3haOGNwdFRBeTJheFF3dw?oc=5"
+    ],
+    [
+     "2026-10-14",
+     "2027-01-01",
+     "I’m Betting on Dollarama’s Latin American Growth After 29 New Stores in One Quarter - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOMkFycWU1SWZYd0tIak4tcWx3cmJtQmJvTnFqY2MtU3A4UEo4WEtjam8xX1c5YXYyMklTSmducVJzTmRuTXN0QzJNdWNEV1JhSEhrRXk5YzNUY1dHYnhyS0NXeXJUa3VKeXdTRDhMV1p2bWdvM0lheXRLbTREbUk1RG9zN2xwTDlUcUIw?oc=5"
+    ],
+    [
+     "2026-08-27",
+     "2027-01-01",
+     "Dollarama Stock Drops 3.65% as Premium Valuation and Expansion Risks Test Investor Confidence - kalkine.ca",
+     "https://news.google.com/rss/articles/CBMivwFBVV95cUxPOWl4Q2k4S0V2cGc5VlZMZ1FKMW9wUXZodUJfNWVVTHd5TlFTRHdIZDB2UEdmX2VKeDJCNTBveWVKM2ljQmFoNFdpamZBMUxWQS1KaFpIVnhPVzFra1EzOW9oZ0o2MlRXbHNneXBuaGRYWDdieGtUR1IwQV9pMmVlOVZWaHdTQUNfc21IdVhvSjdoa0UtcnB6Sk1vaUZGamRUQTlNNEUxVTdBWW5yY2lwQnZhMjRUNTBPR3M1ckhwMA?oc=5"
+    ],
+    [
+     "2026-08-06",
+     "2027-01-01",
+     "Dollarama Stock Climbs 1.01% as Defensive Retail Demand and Store Expansion Boost Investor Confidence - kalkine.ca",
+     "https://news.google.com/rss/articles/CBMiygFBVV95cUxQeWhTU0JSb0hCSVBIWkdmTDc3dXY3WkphMEtMVWcxLXJXZGpaZU1xSmRaa3hFWm5GMC1CLW5RdEhjOFVRYTBPQkwtbzd5TlY4Y19kQkRNVlZQNmhsT2I1OVhPcEM0c3ZSN2tGY0w1RTBjd2hmZVphcnk0VXBja3hkTnRMZjkxbHdGd2kxNVhjU05LU0EyOG55R1BCbVdCU3FwNGJrbmNuWjNUYlhJNjBFNEYxME9mZEVzckdtV2MxOUlQUHgzQjNzQ1h3?oc=5"
+    ],
+    [
+     "2026-07-11",
+     "2027-01-01",
+     "Dollarama: Buy The Global Expansion Story (TSX:DOL:CA) - Seeking Alpha",
+     "https://news.google.com/rss/articles/CBMigwFBVV95cUxNclJJSXphdUlSbjRGRG1hQnF0ZWV1ajRPWlR0OUVpUlVDaVJleUpKTS1zaXR3ZU5wWHBpdmwxbHhneWt1NVhfaklzdEFmVG50S2E1dS0xU2pJbHZGUWg0cjh4RUdnVXBoMThkaWozV1ZKd3lHTExGSXZpMUxMdGpURWkwbw?oc=5"
+    ],
+    [
+     "2026-07-10",
+     "2027-01-01",
+     "Flying Tiger is expanding in the GTA. Is it a threat to Dollarama? - Financial Post",
+     "https://news.google.com/rss/articles/CBMiggFBVV95cUxNcHRyeVNJQ1NHTkgtTXNKM0liSnlKWkQ4N21TQmZEZFpZLVhzc0RtdlItSXRpVGVTcnpQbHc5RGluUVBXWFZBdEZsd09CekI4ekJKVmtXaHpvRUM0SHN0QXBxVkk5aVh4S1M3YTVZN2tPdjlqZ3ladTBfTTdLS3puMGpR?oc=5"
+    ]
+   ]
+  },
+  "retail:sportchek": {
+   "name": "Sport Chek",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-05",
+     "2027-01-01",
+     "Another Vancouver Sport Chek store is closing its doors - Daily Hive",
+     "https://news.google.com/rss/articles/CBMifkFVX3lxTFBXbnkxY1VPNXRfWlBhSnV4STdCcmFVRHVTdF9RaFpuRm9SdmIwUThidWpDbUFxcnV4NDdOejd4TUIydHZNd1FGdmFWdGZfXzhBeFFMZ25mVUFyczFVNkZJcnVINmgyQ21jTmZJYldQTWlyT3lJMzN4Q2pWOGtUQQ?oc=5"
+    ],
+    [
+     "2026-07-27",
+     "2027-01-01",
+     "A Vancouver Sport Chek Store Is Closing After Almost 20 Years With Discounts Up To 50% Off - 604 Now",
+     "https://news.google.com/rss/articles/CBMiigFBVV95cUxNYUcxd1diODFCVWRDQ2I3dko5NHRhY0JlVkVPOTNZVHhnNWR1STJMOXBIZ01IRjVwN0g5WXo0ckxaT1g5Z1d2LVprODB0ZDZrYUN2V0JoWktYRXMyLTc2SHlzenVfTTRHd3pvUTFndkFWWS1qcTBOZmJVczMybU0zV1JaZDI4SjluQ0E?oc=5"
+    ],
+    [
+     "2026-07-25",
+     "2027-01-01",
+     "Sport Chek store on West Broadway in Vancouver set to close after nearly 20 years, with 50% discounts - Daily Hive",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxObi1ySGZYSmRGRi1GYXNZQW5EMEZIWTRMVWk3b3MtNmtqYXpZdU54WldGUHhveGFWSmt0THFTc0JaLUVBalE0M0VsanpZVG9hYkZSVFFyMWJaTWJGa3JmMHJtQTRJd2pIRkNBU3JzTGlsMUwtNlM2ZFNuc25KaTRTMVBldmgxdw?oc=5"
+    ]
+   ]
+  },
+  "retail:toysrus": {
+   "name": "Toys R Us",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-17",
+     "2027-01-01",
+     "B.C.’s last Toys “R” Us store unexpectedly closed - Vancouver Sun",
+     "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWmZOZjljZV9YdXhqR2V3T0JjRzUwdl9mSzRDWWNPWFNma3pSLV9pa2pnTThNMWVBNHdUWkNhdGFVRk9iMVM3MU5TSWQzZGNjd2EwbGNMZ080d1ZNZ00yWTFyYXBnaUFGT3FVN3lPRXBBVTNkY3Rfa1E1R3JUMW1NeXZVcF9QVW9VM2lMNA?oc=5"
+    ],
+    [
+     "2026-11-05",
+     "2027-01-01",
+     "Toys “R” Us is back… and you might be surprised where it’s opening next - Your Quad Counties",
+     "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZVpxUy1fVWFBWHdveUtIM1hfbVBhVzlsNndqSE9PSUxoWTJGSnk1ODN1eWE1cG1HSnBST003OGR5VENnaFJXUm5PUW5Od3NNa3Q3LTdndEFUenQ1cVNBbjQzeFI4X25rQjNXMktMTDhkR0hhY1YtTFl1VEtrMVBDZUxOWTR0SmdQcEstWXNta01aNVFNNmx3dWVJa0Q?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-01",
+     "Formerly bankrupt Toys 'R' Us is coming back to Canada, but in a different way - Daily Hive",
+     "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1Ddkp0ODFxaTlWb2tZNExpU3Z5amlOeXVTVWF2SW51cWVVNkp2bURub0U2NVBSVlpETjk1Qmx5bWhwSDZ4Q0stV0owcmxXbFVmbHZZWTlGVmZlcHB1WEdjV1ZYYw?oc=5"
+    ],
+    [
+     "2026-09-18",
+     "2027-01-01",
+     "Toys ‘R’ Us is opening 120 new stores as grownup collectors fuel toy sales - NBC News",
+     "https://news.google.com/rss/articles/CBMijgFBVV95cUxPenppdUVhNlhlVkpzdHdGa1RVeUdWdVo0Ym5CUzdaTUliWW1WbVBKS0I0SERtWFZweEZQeEZNWXJYT3JNNDJHY2ZTTnRpS2JhNklEa1FHMlY5cmYwOUJ6N2NlUF85dkxyOEdwRF9NR1pYbGQtT0JKQWFlZFl5WGI3UExvNVNEY05hVk0tbVpR?oc=5"
+    ],
+    [
+     "2026-08-06",
+     "2027-01-01",
+     "Toys ‘R’ Us closes its Kitchener store - CTV News",
+     "https://news.google.com/rss/articles/CBMihAFBVV95cUxPVFI3ZTdEZWRpS0lhVGszLUVNN19RVmdjMDB6NkJmc3JhektNYTNBWk5EODdWU292aWNZT1h3Yzd1V29MQkJZSHlOckczT25DV1lDaVVkUjJrdVhOb0pkNUhpY3BsamtJcVZvTk1uTjVHTkJDZ1Z4T3lZMHlaN2lkc0VUQzU?oc=5"
+    ],
+    [
+     "2026-07-23",
+     "2027-01-01",
+     "Toys “R” Us Winnipeg Clearance Sale: Photos and List of the Best Deals at the Closing Polo Park & Regent Stores - Access Winnipeg",
+     "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRVVwdlExVXAzVXhpdmJTWHlFSWpMUFdGWHN5ZlJwN0twUlZhWXNnX1haZlNxSEUxYUNINkFZZWo5NVZqYWZKWW40eWtaSGdWSFI0blNEaFRHTEpPRFBlMnJ6SHBZNzgtWmc4LURqRWRVQjNPaWRJNEFIdzZGejl6aS1oejlUemlYc2w1YUVmbjliVEdrUTdJNnl6bEhOWHltTTluaDRXRW5TeE1LREdfODluSHFsSDNlcnRYQ1R3eXBwbVNzQXg5QjNyMVp1c2hMRE5RUndmdVkxQdIB2gFBVV95cUxQRVVwdlExVXAzVXhpdmJTWHlFSWpMUFdGWHN5ZlJwN0twUlZhWXNnX1haZlNxSEUxYUNINkFZZWo5NVZqYWZKWW40eWtaSGdWSFI0blNEaFRHTEpPRFBlMnJ6SHBZNzgtWmc4LURqRWRVQjNPaWRJNEFIdzZGejl6aS1oejlUemlYc2w1YUVmbjliVEdrUTdJNnl6bEhOWHltTTluaDRXRW5TeE1LREdfODluSHFsSDNlcnRYQ1R3eXBwbVNzQXg5QjNyMVp1c2hMRE5RUndmdVkxQQ?oc=5"
+    ],
+    [
+     "2026-07-19",
+     "2027-01-01",
+     "Barrie Toys \"R\" Us store closure date still unclear amid liquidation sale - MidlandToday.ca",
+     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcTVuUThzc2dpYmVUZVNocEtUUTdNRkRVMktlZ01waWl3Tm9ZVnhDSWc1S09xVnYzOGVKdHVjY1NRQU0zSXhyekRyei1qQ2drM3BtdHloY3liOF80VUstVWJUMjNYWGhTYjBCVDRyTDYzeVJocUVkMEpINm9WN18tbFZjdGYybDNQbjNNZUZnNDNZNXQ2N3U2RU1SYk9zZ2dfX0c5QlM3VzBwZUU0b0dpc2E5UGhyeTByeE9F?oc=5"
+    ],
+    [
+     "2026-07-13",
+     "2027-01-01",
+     "CLOSURE: First Toys “R” Us in Canada shutting its doors permanently - insauga.com",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbTZUWGJIMDUtbENNMzd0c1d5alZMQUZTb3htX1V4dDVYNmNXRDJ3Vk13U1otMDF6azNFRGVERkJzdkdfYmswVEIydGh2T3FfWmJkY24zLUNhWWsyVUNZb1laMHhqWnRBWE9lSDFQNHRKNFJfal9UVXh6T0xySzhRZ1A1dlNHZnQxZGF0cTBOZUh2TWM?oc=5"
+    ]
+   ]
+  },
+  "retail:hudsonsbay": {
+   "name": "Hudson’s Bay",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-19",
+     "2027-01-01",
+     "Northboys and Northgirls Expand as Sales Rise 28% and Hudson's Bay Exit Creates Opportunity - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQRVMtcVhWOWRVSkE1cjZISV84eXdVV3V3cEhuWlR5bmZtLVFrQi00Skwxc3JQNENfbUVVV08xMGFtOVBqMmRkX0hlc1hlM1Q3NkE1bUxURTV3YWNmeGwySVkzdWM3ZWR6OHo1bFhvcjFZTWZmcjFKdldBNy13UkpubnJkckRKQ1VFb3hMUHhlUWhNYUt0OHc0ZGpOUThUZXVoZmVFck5aN3FlUDhHZGF3MzdNVmRDVDl0YW85eFBHd2hDX3VoejhkVDJJeUZ0MWZZMU83bVhTQQ?oc=5"
+    ],
+    [
+     "2026-11-05",
+     "2027-01-01",
+     "Canadian Tire expands Hudson’s Bay Stripes collection with KitchenAid, Owala partnerships - Retail Insider",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVVdGc2ZBVVpnZDNJVTg3OVZQczVzTWtRQ3Z5NFpFakpRUlZ4T0tNVU9nUzJ1LWljSzJjMGxVQWI2Z0hHd1gzOEd0ckRaRUFhRkVlOWJHbzl4MUVocS1hSG9NaXFhVlR1VERFa2E3cC1XUVpSQmVleVBDa2d6bHEzNUxvV0hObnVyUTVtcElQMU9nTTYyaVY3U1gwR2g1anljZXp2WndyX0ppZVlfZFNHcDBFX1Rha2p0SnlROFpRcGQxaUMtLTJ5cEt0SjA?oc=5"
+    ],
+    [
+     "2026-10-22",
+     "2027-01-01",
+     "What’s opening in the old Hudson’s Bay location at Southcentre Mall - CTV News",
+     "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONWUwbjFWU0ZZVWN3eGdvVzZpd1RyVFZHTU9rZ0E4ajB3d2lfTXRsVk9KbjliSDNXUzk4X3E2Mi0xeHRxeFJxLUJVeEQyZUZmUWJZSlJIMVpSMXNxenFvY2FRSE1YNTV4QkxqMkItcTllR092UzRWR0RJZF9vaTZqM1Ytdzk5TUdvVnh5LXJuT0Jrc2hVVFBONUNNeDlpTTlsY1BUbDhMUUs?oc=5"
+    ],
+    [
+     "2026-10-14",
+     "2027-01-01",
+     "Levi’s Canadian Retail Strategy Takes Shape After Hudson’s Bay Closure - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVkFKT3NaeU83WTVMQmNwYXA3c1RFNUg4eFNURk1MeXBGZjNOTk9JVWJXcVgxLTlkc3FQY3VXWmtuU1V5NU9SMXZZa0g5M2Z2X3VBYXB2djJJZDFpbUNtYzMwVV9IWHFTNzhiNkhpSWNhbzU0ZDQ5LW44aVhiY3RWRU90MlVwajhrSEVmeE1TbUhJU3ctWWlvSFRSSVlGaVNRTU8wdGotbG5RTlFLMm5QeXA1UTZnVUFHcFRF?oc=5"
+    ],
+    [
+     "2026-09-10",
+     "2027-01-01",
+     "Canada's retail vacancy rate expected to remain elevated as market absorbs Hudson's Bay closures - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVFNZUDdGNjh0VVpEX3pOT05OblppbmtSendxbG9iQWVPdmNwY3Y3SVpxd19GR0x0ZmY4UXdrZ0x1ZnVDaENRR3l0alUzV1ZSWXJjVGM3UWxfUFZlb0tFNFI4cDBGajQyTm8xWjFvMDBDakw0VEdKTzFocDluTkN3NFZwWGNQTlptVnBxclpOMlY5aTlGdFhtbVhRSi0wX2t5TjdTXzBMNXpqcXB6X2hlWF83c2hJNnFFN3h6TkhJaVk5eUZCaV9BWXRpYW5ZWjYtS2tMa25tOXJJc2lOcnc?oc=5"
+    ],
+    [
+     "2026-09-08",
+     "2027-01-01",
+     "Massive supermarket opening in former Hudson’s Bay location in Greater Toronto Area - insauga.com",
+     "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPS2R6cFZpTHJpdG8xYnhtZWIyS3J3WldKZlJXbzk1MmhmS0djZFEwWE1WMklVRlVLZ3JjTXZuaTFtNURUWnhBZjY3Y2RGMS1iYW9laVVxeUVWNWxtX192eVNCdzJQUGVIN1FpZVlXQTdOaDBqT2Z3SjlnNnl3RTd5NHhQM3NIa3hFaHdLNEZ0Wk5JS0FmWFd5RFVzVlNWbFo0aW1lYlV4RVdMS00?oc=5"
+    ],
+    [
+     "2026-09-08",
+     "2027-01-01",
+     "CoStar: Canada’s retail market still recovering from Hudson’s Bay stores closing - Chain Store Age",
+     "https://news.google.com/rss/articles/CBMinwFBVV95cUxNYTVHb1lseVBQUVI1MnlfWjh0LWV0VG04ZVl5LXZjRVNnRjdvSDAxZTVXWkxJOGd4azBOQVdMOFpYUTFwOVJ6NFp0bkJZYlAxTlBXNVRNSjY5VkVmb19RcWhEanpabUhHbTZYNUItRC1Da1Q4MVhZWjB0cEJyT1FYZGMtV201aWJFTU8wY0drLUFFaV9fYWIyOHVVVjJwWGM?oc=5"
+    ],
+    [
+     "2026-08-27",
+     "2027-01-01",
+     "News | Canada’s retail market still recuperating from Hudson's Bay store closings - CoStar",
+     "https://news.google.com/rss/articles/CBMiswFBVV95cUxQblFNb3dod1l2Q2dIcXRmc3V4Z211Ukg2cUhhX3ZQTllFQVl3SWhDSW5ENDE5U0JOVmJtYUludE5hQjNIc2VUYXI3bGxJYzNNTk01LXZsMEhlS0dodmhBejVNbkxNNUFGTzJ2ODRIOGNCaEM2UHJOSzZXd3BxeHRCMXlyWF9SdF8yNWZHcjV0THJNa2xmQXZvZzBpaEdhOVBqbVQweVNQQ1l5ZlhxUnloUk5ibw?oc=5"
+    ]
+   ]
+  },
+  "retail:simons": {
+   "name": "Simons",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-30",
+     "2027-01-01",
+     "Grand opening attracts big crowd on St. Simons - The Brunswick News",
+     "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPYWVjbDBWZGNOVFNoR3JlU2FYVXk1dUJrTk5yZ1d6V0hNWVFsbUlLMVlQUkJod091QVozLVZiVFc0bG5DajV3U2tDQVV1bXY3RlkwQTFrOXhqcFNUblVCN1RFeFdQYndaZzkxb1c1RHpTN3F4MlhvQkV4bWhnSWl3V0x1SV8zVWZWNGZLbnNqTm1uM1ZFb1BCZkV0aUxxMzJYeUVXTkV0THpOU3dfU0ZXbFVVZkl4dFlmZG04RmtReXcxd1Rac0lzQkJndkZSeEx3SVFPTkZFSQ?oc=5"
+    ]
+   ]
+  },
+  "retail:winners": {
+   "name": "Winners",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-09",
+     "2027-01-01",
+     "Winners, HomeSense and Marshalls are closed on Thanksgiving Monday aside from some possible mall locations - Toronto.com",
+     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbVhWVTI3aTZxM1dFVmROSVRoZnQ4LUVxMWFDUS0yMThZMkJRdEpZdF9McU0tbVZoVUlPYjZibWh0aFZFWFc5a3VjOExtemQyM0M2WG5xc0JwMlBJZDZ5N244aUJ3Y0c3bnVFWDJELWI3TzVEUTdpSFhGZEptUlJ3MVFDOVhSU0ZCMVJwRThBbkcxT3gxZUNxRk1EeHBaYWFmZVVHOXpYMFk4dnRyRWdnYlVqZHFWS1N6eWxaUUJLaXA?oc=5"
+    ],
+    [
+     "2026-09-08",
+     "2027-01-01",
+     "‘Closer to home’: Winners to open doors in North Battleford - battlefordsNOW",
+     "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMncwUENnYVpHcnNLVkZxMF8ybVZHdTBUVE5NLUZOZWhUblJ1MU41aTNrMzVmWG9HR0ljcm5fTFV1ZTM1LXhZYS1fV2dDQW5kWlBuWldRYzFjSlZuRTV6eGlQWkp2Wk1fVU9ZVHVLZmNqN3phTEc1clZCUjlrRGctZEJiRk9NR2lHeTkwWE1HUm9OdGFUSWt2Ym5VYw?oc=5"
+    ],
+    [
+     "2026-09-05",
+     "2027-01-01",
+     "Winners, HomeSense and Marshalls are closed Monday — but there's an exception - Inside Halton",
+     "https://news.google.com/rss/articles/CBMivwFBVV95cUxPc3FBVW43eVBLeGM5R1pVTlBpMUdaX096amlMYmdsbXVtUDBNck1vUmIzODMwUDhyRWFFM3phd0E1Z1VKMlIyMjNMRGM1TlRyN3lMOWo4YU9iZ0V4ZzR1ZXdOZHJqV1oxR19JNVNZcjhVeG84MmRfRElvWV9kUDQwaWZaQUlMSG92bHlndUw5aTBmTS1GWXFTZU9uODZzV19lejB5ejlqeVU4RUUxT1NpdXBENlpiZ0pGVlpOY1o5aw?oc=5"
+    ],
+    [
+     "2026-07-23",
+     "2027-01-01",
+     "WINNERS closing Dougall store and relocating to newly built store in West Windsor - CTV News",
+     "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUk9HMDJmTGpGLUhOZTBrX1BMU1dfenY1TWQtbFZra3B3bkMzY1o0azJLVExqNW5oNmFZMEY0X0pJbm5CNWRzNldzNjFzUm9zWlFjdWVobUl0R3ctQ0p4SHMxMUxMU3lBTXlpcWFlNTFkVEYwYjRNV1VkRTlrRmc2VDFrNExrT203WXdER29yNVVpOHB4Q2pnMWVZOHhnemZ6bURRT0FYc1I0Z0xGMFg4T1NTbHFsV3hFeE9haFBR?oc=5"
+    ]
+   ]
+  },
+  "retail:bathbodyworks": {
+   "name": "Bath & Body Works",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-23",
+     "2027-01-01",
+     "Bath & Body Works Opening New Store Concept at Easton Town Center - Whatnow",
+     "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRTBOVnNDUUxUQnJNNTN4VDhWQ3dHeWE1U29Da2RmVEdscWo2MDItTGVBUExBaUVvdEY1Qkk2QWtvNVFhQUFDbF9GRUFtUFVmWXMydGhnbkdSYkhoZ3FFeFJ1SHExZUtfZXU1UTZwSmEwWnpVcDlBbTFYTGZkNGZvQy1JdnE1Sml0bWJZLUM2QlFYTVBHcjBpTHJ5N2tjMVVDV2c?oc=5"
+    ],
+    [
+     "2026-10-02",
+     "2027-01-01",
+     "Bath & Body Works Expands into Sensitive Skin with New Essentials Franchise - Global Cosmetics News",
+     "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNzJseXpkaU9laXJXZDJBM3Eza2d2WTB4V2dYVnUtN3NxNUFPb3FTUU5iM3k5ZC1CRkRUMWRsUXFLU3podlRNOVM5ckQ2MFNWV19ieEUxTDZNaWQ0VjVyeko0a0pyQlBFRzFVbUM5d1I3TjhudEdYZjZuXzRkZ1hTRGI0NmEyLWpienMxNWpOZFc4Sy0xOUh2ZFNLZ1dEaDgtUTJfTVozMy1NbHd4dlVr?oc=5"
+    ]
+   ]
+  },
+  "retail:reitmans": {
+   "name": "Reitmans",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "retail:goodlifefitness": {
+   "name": "GoodLife Fitness",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-10",
+     "2027-01-01",
+     "GoodLife Fitness Expands Reformer Pilates Offering Across Canada With Your Reformer - Fitt Insider",
+     "https://news.google.com/rss/articles/CBMivwFBVV95cUxQR0ZuakczbnhBeHBiMzVfNE9HWjB5eDU1OG5ZX3ZWc0JJVlF5LXJ4QmVZQXRyQ0Q4UzU3RVNpY3ZVYWdkekpvNUZCakR3VWhhTmdPeVFWR29POWl5MEUydU9KYXd4ZWJ4WlVMQ0tlRm05dmlaOEY0dHAtS3kzQVhfdmlxeXVFN0VNMTllVEEzMlZIQUUxa1ZSc0pnVDk0QXpCN3RhSDRPOHRrdmthMnhvRk5RcmdxRzNycjFLVXotaw?oc=5"
+    ]
+   ]
+  },
+  "retail:boathouse": {
+   "name": "Boathouse",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-03",
+     "2027-01-01",
+     "The Boathouse Expanding to Second Location in Murrells Inlet Next Spring - Whatnow",
+     "https://news.google.com/rss/articles/CBMitwFBVV95cUxQX2N5ZlM1azRCWHIybGgyOU5HUUxqbm9mZUNZWXd1WFhGeFJ1cDJPSHB3UzJfRXB5ZUcyaGczX2JKeVB5UkwwRzlCcUt6NHJHV21ZcEFIbXZwQUxmb0lnaUZWdGJrSmxrdkRNU244dU50dkt4M2RjSHhONFhzLXhmNVdFbjFSSU4xMGhqUy1lcVdCcUpEcDg5eGxZR2R5S0JkMWhDSFpkaURhRkd4TGdyNW9ZQ3ZEOTg?oc=5"
+    ],
+    [
+     "2026-09-11",
+     "2027-01-01",
+     "The Boathouse Restaurant to close its final location in New Westminster - Daily Hive",
+     "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAwcWFibEJSR1ZmeDYzUXAwR1pleTVHaFI5Y2JqeGZCNnlTMTZ6M0J1Mm5KZDJDQjFvN3YwMmtlUmVWTHBzUXNXZUgtcWdjU2pDWmxSakc4b1VDRWdpVTVQTzZiNmUxdTZt?oc=5"
+    ]
+   ]
+  },
+  "retail:bestbuycanada": {
+   "name": "Best Buy Canada",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-08-28",
+     "2027-01-01",
+     "Best Buy Canada Sales Decline as Express Expansion Matures - Retail Insider",
+     "https://news.google.com/rss/articles/CBMirgFBVV95cUxQeEN1SHd3U1I0VlFsR1ViSm9GQ3NzeE1feDlMOWphV2JZMDI5OFNKXzB6N2pGTFp2TlhEYVFOVWczZC1fa1Q5OTEwNnVwX2lJODlBakQzd3owbWUyMldpd2xQQ2xTLTZzYUxuempCeUhNNUllX3ZvNUtWUUhEaGl1ZTAtNjlWSVVjekpSSnZHVzdZejVoa0hyUDAzVzZYM2NHUHYzdzdYSjByTUsxSUE?oc=5"
+    ]
+   ]
+  },
+  "retail:foodbasics": {
+   "name": "Food Basics",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-08",
+     "2027-01-01",
+     "PHOTOS: Food Basics accelerates expansion with dual store opening - Canadian Grocer",
+     "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZTV6WFF5c09DbUNFMUZkYUtFZXNEVlc5c2tqcVRCemxiUHNLOG9CdGpBbEJ2OUM4c1JHUEF6dXE2c3pyN1FjUjNmM3JsVE53dnZzZzE2amJTNU1hUld4bzdOenEtWUFtZTFTQnFBdHpYSjQ4cFRJVE1GUFoxOFhmX29JanlNemhWeUtYM09pWQ?oc=5"
+    ]
+   ]
+  },
+  "retail:nofrills": {
+   "name": "No Frills",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-07",
+     "2027-01-01",
+     "New stores: No Frills, Maxi, Shoppers Drug Mart - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUC1rUW52bzBDcnFOMkdqTHRpRVlvYkNlLVBkY2VpRjRBWGtLQ3VRQkNDYjU5aVVxWnl2c3JVNTFZSEwxQkdONjhjMnROanZDdG11d2MwN3FYb3pEQjNTdVZna3FCdU1LN2Q2cVRWNEx3bUc0Znl4YkFKUzU1a1c3VTln?oc=5"
+    ],
+    [
+     "2026-11-24",
+     "2027-01-01",
+     "No Frills opens new store in southern Ontario - insauga.com",
+     "https://news.google.com/rss/articles/CBMiekFVX3lxTE90ZS15dDhwNGhDRXZNSGxaanNYYkZwTHRFVVBKTVZlQ3N1bW5rYS1WZUVBSU9KWnRld1NGM2g3Y1pmME9nUmptc0JzZUY2ZXpiZ1g4Sk1UREVKMVY5clEwamYwUzF4M1NzWHhlczI2WnhvOTdHX2hUZ1V3?oc=5"
+    ],
+    [
+     "2026-10-29",
+     "2027-01-01",
+     "Loblaw Pushes Back on Supplier Price Hikes as No Frills and Maxi Expansion Accelerates - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPV3g3T1U4ZDA0c2NOX0FaczVFYzdPODk4MzhqWFhlUkxVV2NWd1NlZ0psOFY4ZXNvTmlrdHBwUkFteWQtam9oR29acGlKWGlEMTBCbEhOSmhIakF5VVRObGpNeXFMek9rQlphQnQ4aUxUeVBnUHFiOGtQTmMzT1ByM2RCMVJpZjl0Zk8wc29IRWhLVEc3djBabzRyNDdlSzd2QnJkOTc1LU00dUhsSVhTSk9aX3BBN1ZULWNEaFN3V21lcU1IdjNMdnBtM090UkstRnZj?oc=5"
+    ],
+    [
+     "2026-09-16",
+     "2027-01-01",
+     "New No Frills opening in Toronto neighbourhood - insauga.com",
+     "https://news.google.com/rss/articles/CBMie0FVX3lxTE12blBRU3QxRXZIanFBalVXOEVEUkhIMWhtX3Z1T09MbmdrdXd0bGptOS1nTGpyR3NYS1JjcnFjWnNmWXhDckJjeVZ1Z0VPSjdDaEZ0SEhseWI0SC1jUkNRb0NEY2huTURlYy1CU2NwcDFkeXZnWXZZS0J6NA?oc=5"
+    ],
+    [
+     "2026-09-01",
+     "2027-01-01",
+     "Loblaw Plans More No Frills and Maxi Stores in $1.2B Expansion - Retail Insider",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxQUmhUVjRFRjNzdjA0WHZjVkVvU25pVGJCeFRQbE9FNGFycy1ybUR6cFl0a0ZBQ0h6Q3BYWU5meWtsTlhwQUgtSlk3VnlCNWNndjhzMXJPNWRIdG9rLS1tMnJzT0J5c1dPdXNnTmtwY0JtLVJ1emtpcVMzbU1qc3VmcUpFRDZBMFpuTWxnNExfSTlZUXVzc2Q3Tnc2dUFDNTRDTktJa002ZDRJclNBcWxEZVBR?oc=5"
+    ],
+    [
+     "2026-07-31",
+     "2027-01-01",
+     "No Frills opening in Paradise, N.L. - Canadian Grocer",
+     "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tdWxoNHlQYXhibGtGUm5ISlVKdEp2MF9ZemZRSkJ1ay1Sc2tJc010ZlRQU3pxUk1vc1ZFSl9VOHZDazZiYjBWWUFQbVp5bWtXdE5jdk1tVll4ZV9wUVNSMGdpcDU5Tkk?oc=5"
+    ],
+    [
+     "2026-07-30",
+     "2027-01-01",
+     "Loblaw continues focus on discount store expansion, opens seven new Maxi and No Frills stores in Q2 - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUi1SVEkyQ3FUU1EwckdiSjdsT2gtcmtlYng2VlpCOHAtUDNVLWotTlpSekxUdkxUeEZvX0FqdHA5dHVCMWNkbUhnTXFVanBSNjVXLTRXTnBxLTJMQW5nbmJocklmc2E5dGRieHc0LURaMkYzZHRoc2RENmp5MWFzYWFJSzJiclg2X2JCV3lKTElodnNMSEJObUl1SnBVbVVQUk9XSmJlWHBVMFZmaWR5bFpXUEFhV2ZNb3ljWl9ldEZSWkpmRlktNzd3?oc=5"
+    ]
+   ]
+  },
+  "retail:gianttiger": {
+   "name": "Giant Tiger",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-10-13",
+     "2027-01-01",
+     "Giant Tiger is closing this Winnipeg location - CTV News",
+     "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZE5mQ0pPdHdxdmxJbzktY28zbl96V3d0VFM1Z1BVdjJaRnZjR3RRWEhFRGJsNDRMQ1ctZ0tsbnBER3lUclBOZE1yMjdqVjlHbUFIbVpWNDBlcmI2azMyTEdjV1dNYnFBRm1MTGlTOFRxd09qVG9RMDlxTDBMTkhvMHBOWExndmxIN1BBQkRmQQ?oc=5"
+    ],
+    [
+     "2026-10-12",
+     "2027-01-01",
+     "‘People count on this place’: Pembina Hwy. Giant Tiger latest location slated to close - Winnipeg Free Press",
+     "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZlZZZjVBV2VxdXZMcEFxYUJVNGVYeGJKM3RGRXdnTVpXY01VeHM3ZUdyd3dIcjE4LWZmN2pjWkoycDdhcG1DWkZfMklCLUltQURRR3lOcUNSVjNUR2tydWl3dVI4cDlMemItdnZROWRZZGlKUDJad0U5YV9KenBubnhObnNEOXpyT2l1ZWJjWHpDQkNhS3JpMHFfdFlDc0hPMWRIMlVTSDVNa1RpQW9GUS1kVEpLaHBKM1pJX0FvUlh0UHJqT2xQS05FT1JxYkZpZ2c?oc=5"
+    ],
+    [
+     "2026-10-12",
+     "2027-01-01",
+     "Winnipeg Giant Tiger closure raises concerns over access to affordable groceries - Philippine Canadian Inquirer",
+     "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMzRvZGYzazRKZ2lKVHRWb3pYYVRSSnQ3RG0xUlJCeC1zSEVNcVZrQ1NuNnhOQzEtcW9oZWs3NHBrazBrMkdVSFYxcTZqeVo1azFtLXIxZkJtdV9FeXgycGJ1NTBITTFZR1VyOVVPQUFGLUZEZkNQN053VVFOR1c5YmdrRTNmRTVfS2JQNGJqcnBDQmlicHNfTjYyNW0wSGU2X0pRc0RDelhtZjhWSS1QemtpaHU2c2UzcGpCc0tB?oc=5"
+    ],
+    [
+     "2026-10-11",
+     "2027-01-01",
+     "Giant Tiger on Pembina Highway set to close - Yahoo News Canada",
+     "https://news.google.com/rss/articles/CBMifEFVX3lxTE1wZlA5MExJNkhRUklKMHRUeko0Z19GbmJaUWNoems2M2FscG42UDQxWnU0VlUyN2toNlhpNHBGQnIzQldxNmVCS1hzaG54cjVIelhfTzRvZG9JZUxUdFBCcTlVNDdpZU54ZU84VVlZMFNHUWF0QUxtN3NpUnI?oc=5"
+    ],
+    [
+     "2026-10-11",
+     "2027-01-01",
+     "Coming closure of another Winnipeg Giant Tiger store will mean 'less food in the fridge,' shopper says - CBC",
+     "https://news.google.com/rss/articles/CBMijwFBVV95cUxQY3pCV2pxQ2Rad3dzOW12TExxZnFfelVBc0wwMmdQblFXcnpkTHFvRDY3aktPdWNVazlURXk2b3VtOXdNbHNCeExoR0tZQXhYZ0V4Rm14Uzh3NFM1Q2xPbW44bkdCQlZfaHpXelBfYXBqQmxZYkNHSmdFclU2N1lXa04zOElmRkY3eWRKREJZaw?oc=5"
+    ],
+    [
+     "2026-10-02",
+     "2027-01-01",
+     "Giant Tiger expands store network in Ontario - Canadian Grocer",
+     "https://news.google.com/rss/articles/CBMifkFVX3lxTFBDaVpwLWxKeUZEMkE0OGJJTlpVWWZuZXVDaEZoRm1iSWtCd1Nfd0JCYVFfUUgxdGQ0NDdpMl85ZXFuYVQtbGF3RXViMXpRZjFMN1FXelRfN002SjFIUl9Ia0FjOEhUaUlwVjdjcU9wOXVGQU9tYUctTU9xM2FPUQ?oc=5"
+    ],
+    [
+     "2026-10-01",
+     "2027-01-01",
+     "Giant Tiger opening in Tillsonburg, Ontario - Retail Insider",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUXdQcldLTTRnVW5XUmlQbnlPWDh3b1ZVZmE4dUc5RnVtQUNZUjE0MjJFeHRhRnBZQ29zNElUQUc1SmdlaGxfNmNFZ3NSenUzN190Q0p1bnJSTk5lNjVnZElNUjYwWjhJa1cyNVlOaFpDcXZhd253MHNTZlJUcko0WElqWDMydWZuUzJZZV9SdFA?oc=5"
+    ],
+    [
+     "2026-09-09",
+     "2027-01-01",
+     "Giant Tiger Is Closing Stores Across Canada (What They Won't Tell You) - YouTube",
+     "https://news.google.com/rss/articles/CBMiXEFVX3lxTE82WGhjVzZvY0tSeEVma0tvU25tWmVQVml1MmVGT3Fuc1B2cWlyejVNRkVKandkejI0Nmdha1BQYmQwNTZiNU9xRlk2MGJ4SEw1VURpT0pjaDg3ZVhP?oc=5"
+    ]
+   ]
+  },
+  "retail:decathlon": {
+   "name": "Decathlon",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-11-10",
+     "2027-01-01",
+     "Decathlon Expands in Canada with New Quebec Stores Following Ontario Closures - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixwFBVV95cUxNRFJnU284c1RZZXk3M2R3NWNzZDE5Y1pSYi1XRE03anFwMG5WeU9fc0lGdW1FdlJSSG5pU3VnOVhOQkEzTFdXSzhBTXV4YkJocFVQZ1otTzBVUllmVUhsdzFIWmk4aTVCVVdVeXhDR2tQNTNlUDZpZEF1VXotMHJNT2UzOHdmTmFxemZzS1JzbTJxLW02b1I0Uk5abHRDc29PVXBXSFRUZkJadGE1OG5GRFN6UDVrdDlMTTluNjZxSjVlNkJzanpv?oc=5"
+    ],
+    [
+     "2026-08-13",
+     "2027-01-01",
+     "Decathlon announces closure as shoppers' 'habits shift' - BBC",
+     "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10elRTX1ZXLWZwMENfV2UzTTJ4LURNZ2Y5dmlKZ19KbXFGUFhNbG1jNWVoc21Dd2w3OTM1YmJLc1Y1bENaN0NsVE8wZndteUdlNTJwWUU4LU50UQ?oc=5"
+    ]
+   ]
+  },
+  "retail:miniso": {
+   "name": "Miniso",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-09",
+     "2027-01-01",
+     "MINISO Advances Three-Format Canadian Expansion Strategy With Toronto Flagship - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPTDU5NjFFY2NWZXhjVmQwMExvVHZQeXFaWUw4UkVyTm9SSmRJZW42bWk4Si12c2dNMFBoUWRqRlZTb25iaVFfa1JWdlh0UEVidElSUi1nVGVjN2tDS1RsMDJySkhqUDFLQzBsTWYwY2tVT2hwR0VWcjJjcnAzcGptcURmaUluTUhIdU1aVkFYUDVfMlhsY094bnNBbUx1ek1jZlFoVzBLQ2VoZ1pNMi1xazBQYl85LVJVSi1xV3R5OHh3U1c5SmdZYg?oc=5"
+    ],
+    [
+     "2026-11-10",
+     "2027-01-01",
+     "Miniso levels up its Canadian expansion plans - strategyonline.ca",
+     "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0ZHNuQlVzVExvMXoxTkxKUm1WSUxUNWNkdVpKRG42NnlrTXYxcVdqY0pacmRybk85RkVoVnl3bFJYYXhpSHBfU2hUWWNFeUdrdU9oV251MEN0N1FxejgtS1E3S1llZw?oc=5"
+    ],
+    [
+     "2026-10-13",
+     "2027-01-01",
+     "SUPER MINISO Opens at Square One as Retailer Confirms Montréal Expansion - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQRjlHeEoyQ2c4MV9abVhvMmNrbjdqQkhxdU1QLWRjZGJvUTlFRVZ5dGs4QlhpYlRhckJkaFk1aXdMWEFldmV6elVtdnBqR1M3dUNHOFNtMzNGaENHbDNlaUZJcms1bFdydG5JWDJLdlFROEYtZVlJTzBHQVoxQXFkS1VES3AyNkxHYmtDbE1VWTJqMUY5dUhKbEVJUGFUd290YUQtZGd5V1psaUdWbTZmNmFncG0ya1VLWTFRQXJwelY?oc=5"
+    ],
+    [
+     "2026-10-06",
+     "2027-01-01",
+     "SUPER MINISO to Enter Canada as Retailer Expands Multi-Format Store Strategy - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQUVvUU1QWlhJMHg2aDVtbGc3bnRfSHJ6TGtjTUt1Y3FkMDlMaExTckJqdWFSUWJ6aTE2M1NTSDhTeDZpaHplRzd4bkRTZ0Z1SXRfY1cweEJWYjNHV3dJejR3cnJJVWhXZU1DNE1YWXVpaXhCT3pEOERFNkpVV09JcURXbnZHejNFQjJHVFM0bnFBTVA0T1hDd0Y5TG9TME1tTE5DVEZpRXJSWG5CMFRNQUktd29JbmhzWDkyN0NLb0ZjSXpwM1E?oc=5"
+    ],
+    [
+     "2026-10-05",
+     "2027-01-01",
+     "SUPER MINISO Expands To Canada With Square One, Polo Park Stores - Connect CRE Canada",
+     "https://news.google.com/rss/articles/CBMigAFBVV95cUxNUzJsb29sTXo1TUdfenVQS1U3bldLV3ZwSldvODdSa0x2a0Q0S283ZUIxQ0JlR2xOckRqX2N3aFJpZjJTM2pqbXNsc1ZqNGJqWnVkSFotOEVqR1gwMHR0ME5KY2ZQdnk2c05FWmVROWMtTnVUT0ZFV1ZQaFlyT0FuZA?oc=5"
+    ],
+    [
+     "2026-09-09",
+     "2027-01-01",
+     "Miniso Expands MINISO LAND in Canada as Retailer Shifts to ‘Quality First’ Growth - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiygFBVV95cUxPMHY3cW8tenRiam01UGJsYWZkU1BSa0JkamRCUGY2blZ0V01mTmRFNlM4WHpsVzgyQXVWWE9vN0NKMXJ1dUZJQ3RIRVVoWkZhY0RERDdFbzVId0VBNXV1aFVvS2djYjE2WVdTR0FuRDh4MEZZMzl5WVliQWthdm5zNUZUUC1aYXMwQkRNei1RaGJ6S3Nvdkp3SWhDbndkTXhGX0RUTnJYTkt5UmN5Qm12UFFUVW10c3FJSUxJSF9UZ0xhR1p3cDV0TkN3?oc=5"
+    ]
+   ]
+  },
+  "retail:skechers": {
+   "name": "Skechers",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
+  },
+  "retail:sleepcountry": {
+   "name": "Sleep Country",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-08-05",
+     "2027-01-01",
+     "Sleep Country strategy to expand its portfolio of brands: Interview with CEO Stewart Schaefer - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOOEdVYTJKZmhXX3lNYVBqQ0VScEQxNmg1Q3R2SWs4MFBBeFFLMFZXcXFkbzV4SkxTWXRrakpmZUpBLVhqbjNkQjFJMzBtemlyUlF4STJCOTMtV3VqOElNQ2xvMVhTSlh1Y3FuVTF2U0dWdjdaQ2cxR2wyYlVIaW92b05zX2VKOE5aN0lKeUhUclJnMGs0azhsSXZIRFg3QXNBRVNhczRnaUdiMzNBZVJLeDRTcWV5REdaQ3IyVEtKZ016UkxGc2o3RVdaQUVhaGx4WGFMSjk3VzBlOW8?oc=5"
+    ],
+    [
+     "2026-07-31",
+     "2027-01-01",
+     "Sleep Country completes Sleep Number acquisition, expanding into the U.S. - BNN Bloomberg",
+     "https://news.google.com/rss/articles/CBMizAFBVV95cUxPbUszcm90M2pmOEctUW53NkdiSTFxRDdZbXgyQ0h2U0pCOXB2bGtqakhOdEQtTlBhRWR2cl9PV1ZYZ2tkdUd5MlJkYjRQbnJ1ZGtnbTROVkJ1Y2dKcFphT2Y5SDZsaGtVcHNQcnBSREtuS0dOMVpkWWo0X0xSLWtqUUx3Uk5DMkhZWUtDREZwbk4zZEpWYTRUVHJYNzRIQ1ZnWFE1YVlpMzZYYXJLV3dXMnFhRVpZdDVKRm5TekppcUZ2U0YxUDVhT1NDai0?oc=5"
+    ],
+    [
+     "2026-07-21",
+     "2027-01-01",
+     "Sleep Country acquires Sleep Number, expanding into the U.S. - BNN Bloomberg",
+     "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQUmZxMUt5dlZaYnlGQVRJZnBuYXlUdndEYXl1QTh1QXNaQnVqT3k1Ymh5TU52eXRpakdURXRSWGUwbVdhOTB0Snh2YW5pZDZRTDdaLTY0NzJsYnBaRHpTeHVmN1l0eEc1WjNyWmN2djNEaEktNm9vNm5pajcwejY3SEsxaGUxS3pvQVFZc282SXQwUW1FbFFwdkZHNFlqeFhNN0pEbVV5em56dmI2T21oNlcxU3NzVnE4b1pr?oc=5"
+    ],
+    [
+     "2026-07-20",
+     "2027-01-01",
+     "Sleep Country Set for Major U.S. Expansion with Sleep Number Deal - Retail Insider",
+     "https://news.google.com/rss/articles/CBMitgFBVV95cUxNczk1MjdCZm9udTlNeEE0QTh0WDlva1p0WWVlZV9rSHdDQ3lHU2VQWC1ZWkV6OXE3Rzk0YnNjZEY2WWl3QUFrV2EycEJpUGU0ZklnUnNEZ2M4OC1WMlI5VUtRM3JJd0F0QkEyR3hfdDZQYXdnamp3U1NjVXRPWlh5ZjNXSTJlMHVLN19Ld3JVd002YjdnbE5mTExBR0NqQk0zUkZGUXFFTEFfdWpKU2V3VUtXLXh3UQ?oc=5"
+    ],
+    [
+     "2026-07-20",
+     "2027-01-01",
+     "Sleep Country Expands Into the USA with the Acquisition of Sleep Number, Creating 2nd Largest Global Sleep Retailer - Yahoo Finance",
+     "https://news.google.com/rss/articles/CBMipAFBVV95cUxNUnFRR2p6Z3FJQTJaRXc2T3JKdHdFVlkwZm9rTVFTdDJCT0pXdmVjUk1NY19BSVFXVkRVdmJ5MUtnWktVUVVVcTU5QVlSaEx0N1lqc1hMQzIza2FORjVsd2xMcTQ2WjdiT2diZlJHN0E4bGtsSjh1bW5PY1hpSmN6RkJLSi1Oclg5ZjBhMHFaTjg5SThjN1dTWTk5WjFyUEh1VDBOeA?oc=5"
+    ]
+   ]
+  },
+  "retail:oldnavy": {
+   "name": "Old Navy",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-08-13",
+     "2027-01-01",
+     "Old Navy to Open New Store in Former Forever 21 Space at Jersey City’s Newport Centre - Hoboken Girl",
+     "https://news.google.com/rss/articles/CBMickFVX3lxTE9yR2w1SlU3WmZDdFBMOE4wbm5NbGo3aG5RQTBRY3loX0kzZUoyME5CUk1QZ2RsWWxYSU1CdDBpc2xMMWswaTlsNEFNeWJ1SzByaEJrZkg3bXFReHdTZUM1enV5LTdLREdidEdoLTRJNEU5QQ?oc=5"
+    ]
+   ]
+  },
+  "retail:ardene": {
+   "name": "Ardene",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-14",
+     "2027-01-01",
+     "Ardene Sets Sights on Caribbean Teens, Expands Into Dominican Republic - Modaes",
+     "https://news.google.com/rss/articles/CBMiugFBVV95cUxQVEVfOTJwMlBLVkd3VzFXMTQ4MTVZWDBLbEFQVXhzTTFSQ29uend3YWlHdHRMUHR1TFYyenJjUWprbkZUdXpiNmVicm5kVExUNHVqV2RISEstUzRTWGc4dndnZDdvc2tXdjJvVTU0QXBfZTJlWUxIRnJJTnUwa21fN0M2REphWllvdWVKajZsNUZlRkRkYTVtTDJDWnVfc3JWYUg5YnVEMjNEaHllbUVIZ01MRi1QV2hiWlE?oc=5"
+    ]
+   ]
+  },
+  "retail:shoppersdrugmart": {
+   "name": "Shoppers Drug Mart",
+   "category": "retail",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-17",
+     "2027-01-01",
+     "Shoppers Drug Mart Opens New Stores With Expanded Health, Beauty Offerings - Drug Store News",
+     "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ2MxNGJkOFIxU0NiNi1ab2pZMV9Xb2JFWDVDQmdHdkFiTkRfNVl5WkdjSU5RcXo0ZUhXQk80cGp3WDA1dE84RF9fdXNRTkRJQ3dpNFc5TjBrWm1qUkFBZWpTd2pHSXhSaGdtekc2WFpzbDJBZ0RtWF9uWHdjVUhYUTVGRmJjSHZyZEpJY1k4SXJ4OUZqWjg0X0NR?oc=5"
+    ],
+    [
+     "2026-12-07",
+     "2027-01-01",
+     "New stores: No Frills, Maxi, Shoppers Drug Mart - 🇨🇦 Grocery Business Canada",
+     "https://news.google.com/rss/articles/CBMiggFBVV95cUxPUC1rUW52bzBDcnFOMkdqTHRpRVlvYkNlLVBkY2VpRjRBWGtLQ3VRQkNDYjU5aVVxWnl2c3JVNTFZSEwxQkdONjhjMnROanZDdG11d2MwN3FYb3pEQjNTdVZna3FCdU1LN2Q2cVRWNEx3bUc0Znl4YkFKUzU1a1c3VTln?oc=5"
+    ],
+    [
+     "2026-11-25",
+     "2027-01-01",
+     "Shoppers Drug Mart Expands Online Pickup to 700 Stores as Digital Strategy Accelerates - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNX0hncmlUOGR3QVNOTndWVXhHQ3ZlRkVNMzlyQ1hFZlZ2dGFlOWpyb0E1ZUY5V1JaTkpfeV9hUFNRNTVhYkRmVm9BVFdWNEFJeERjWW1SYTBncUVLbmdNbm5oUV9xeXpsbXMySFpZTkc2bWRqNUM4ZGlZWjdIcm9uNEpSdW8wMGg3UmMzcVN2UXhjVGduUXl6bXJTRlh5eFRWelJQMnFBY1dxbTIwWm9wWWtFTFVqWndXeGFtaG1pWWRlMm9Td0hHZ1BodG00Sm5zc3FN?oc=5"
+    ],
+    [
+     "2026-11-20",
+     "2027-01-01",
+     "Shoppers Drug Mart Accelerates Food Expansion, Targets 95 Stores by Year-End - Retail Insider",
+     "https://news.google.com/rss/articles/CBMixAFBVV95cUxPbElLRVl5S2JrR2IybF9vTFJXYmhhN3E3eDIzUmEyeFZBUnJOVm9mc0lENlFCNG5QbmhUMUVzSW9yaFlHQVlWTFYtNzFUVzhEdVJMMFpEcXgyY3F3UHVSaVBENlpCQURncXE4ZHlqT1JXbnNPdXVvOU5lRGNLMjZQVW1GVmNZWnB2SzFkUlFzOUpfRVRDSU53MXl4SnZITW9fVGNYTkhBaGdZbWFGcFpxTlJlVGhfb25ubFk0YXFJbkFKSEti?oc=5"
+    ],
+    [
+     "2026-11-03",
+     "2027-01-01",
+     "NatureWell Launches in Canada at Shoppers Drug Mart, Expanding to 1,000 Stores Nationwide - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPaWpCMUFwX3pDd28yUERGUndNRGtrTllFTkFyZldCa1l0ZmgtSkItOHhyX3oxMGx4U3E1b01QRDlUOEtoM2MtQ2JFRVJFbVJOaklBYlZVVzRYWV95Z01ZNFhMTC1wdjR1c0w4R0ZmX3RNY3BoV1VTTzFKdTlNMG5ZQ2t5VmZmQ0thdzY0NlcxUnRZUEloM181MlB0TkUySnNhNjBiV2VMdVNEaVpBXzFQa2ZKNUQ5Z0FYelVQRDN4X0I3S3c1cUJXTDRETEN3WkJpTXdKLQ?oc=5"
+    ],
+    [
+     "2026-08-11",
+     "2027-01-01",
+     "Being Frenshe expands into Canada with Shoppers Drug Mart launch - Retail Insider",
+     "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaDUxa3lKYjhkdGlrMUwzekVKTkRPeER3OGJDSy1YVnBXdDliYkZNNWQxaVNlODNVZjl0emtyWU5Wa0VvTEhrR09PRlBteHRnaURTRjdiNWFEZFQ0N0ozS0JmMVRnYmNlYXF4Ni1rTkpGS3pYRGZCMVZtdGE1ZVNDZzREWUVFX1Uyejc1X0o3ZGhfcnpzNHNKVDhGTEdkR2w1VnJXRmFWNE1ONzVCeXNqWmNISzhiQQ?oc=5"
+    ],
+    [
+     "2026-07-30",
+     "2027-01-01",
+     "Shoppers Drug Mart Expands Pharmacy Care as Loblaw Tests Lower-Priced Food Offer - Retail Insider",
+     "https://news.google.com/rss/articles/CBMiywFBVV95cUxONkZ0MVA0eEV0Z1BrZWoxUjNkMUxsc04xTUpvNXdLUTE3NXNjZmVPcTNMaGpHN1NRd282TU9iTG1Mckp6UlM5MWQ5NWZ2aXllUS1CNV9LeWdQakhtdXE0RUhmZmtnMzRveWZDZHRVdXYtcC1hREJOanBNQ0taQzUyRGhJb1JWZk54SE9vOWpQdXRmcnBrT0t1bGRXd3hfdGs2N0g0d0h4ODR6cGkzRTA4S04tYThrbGgwcEM4TlFUMHRQOVlISnJCdnRUTQ?oc=5"
+    ]
+   ]
+  },
+  "corporate:retail": {
+   "name": "Canadian retail",
+   "category": "corporate",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-23",
+     "2027-01-01",
+     "Canadian Retail 2026: Developments, Trends and Preparing for 2027 - Blake, Cassels & Graydon",
+     "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTHpiY1lNb21DQkRxWUNLOHNuMDJJN0FVRHVnTlRjeXg0cUpGenQtZ21UaHZFM2NtZTBFTm5scXpJS2h2dWl0Y09JLXVWSWhIUFRvbXJSQVBKdFdlSThicnVybWozblNCXy1PWVAxVXZjdGdpLV9vcExGZHN3NVFKY2FtTC1BWk9SZlVmeXRsMFFJQzRSNXloYjZsRzg?oc=5"
+    ],
+    [
+     "2026-12-18",
+     "2027-01-01",
+     "Canadian retail sales cool as autos fall, gas prices ease - CMT News - Canadian Mortgage Trends",
+     "https://news.google.com/rss/articles/CBMipwFBVV95cUxNTjYzTlZVTjBiRFpVY20xVUg5d1UzaDg4SkdSZ2hTVC1wME0tb0ZPdU50QmxDU1ZYM0dWeHBSbElyV05kbS1KSmdQWDdQeDZKbGlObnVVbXItQ2RFZXRsaXdQVk5hbkJSWjROMUx2VEtBenpoUzE5YWhMYjNwd0czcEwyREJ0cjdJMnFuSGU5eDgxbzBsMjVsTGdnTTBtVW0yZkNaSDVBQQ?oc=5"
+    ],
+    [
+     "2026-11-20",
+     "2027-01-01",
+     "Canadian retail sales rose in September, but early estimates for October point to slowdown - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNDA5cTV4V0Rhc2lFcnpyR05pb005MmxjV0NWX0FCTjhjbmtoMG9Ld1YzRjNmaWVzTTZXVkRZRWxNaUQtMHctX0paVkExM0ZsRmxaY1E4MG0yNnlyWEZETmhmbUc2M3VGaUVWWnV4R3RjSkpHeEVPV2hWeVhDdGFWUzJyRUtONTRqY3kzZ3FR?oc=5"
+    ],
+    [
+     "2026-09-24",
+     "2027-01-01",
+     "Canadian retail sales drop for the first time in almost a year - Financial Post",
+     "https://news.google.com/rss/articles/CBMickFVX3lxTE9qYzJzR0s2c2dwQndDc0Q0eklFaF9HWEpwVUFjOEFQSHJtNWo4REJzX2RJd3F4YXJWSHVRSE1jZEhpVkozRDdrVmhCcFh3TzNZbV9aZnNqRXFLUkpmUHJYb3hlMXVwYWhmdG5rN1pEMWRzQQ?oc=5"
+    ],
+    [
+     "2026-08-21",
+     "2027-01-01",
+     "Canadian retail sales look set to fall after seven months of gains - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZWlYSGhLbmhZLWZid1NvTTVYR25CY3d1MERqdXl2S2JTUEVpZ1hyRm1YLTRXVmRBTzNrcGktMnY1VWpRT1BJUC0yaGxVZ2NydmJZM1Yxd0M2REJnclBUMThKSklRWXBWZllLUmlsdzJJanpScnRJdWJ0OUt0ZGtVTFNMVHRYQQ?oc=5"
+    ],
+    [
+     "2026-08-21",
+     "2027-01-01",
+     "Canadian retail sales look set to fall after seven months of gains - Financial Post",
+     "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSDc3dGNZUk9JZWVLVkFPWW90RXdwbmI5dVlfVlVZcnc2T3ppVDZSMTFWNjNNZ1ljV0tpRkpzTTNxX2NyeWVwQ2YyVkdfenc1UE1pN2tfTWhjZ2JkYjhLemtuOHp6a2ltNzRBdWh1MjVOT0JQOXROTVc4QVFQX0NWT0I3WlJUbFZmLXBwOEdBVk8zVTJs?oc=5"
+    ],
+    [
+     "2026-07-23",
+     "2027-01-01",
+     "Canadian retail sales up 1% in May: Statistics Canada - Investment Executive",
+     "https://news.google.com/rss/articles/CBMiowFBVV95cUxNODNPMlhBbkUzaXpEcGx3WldOLWN3ekxYemlOYkFSbVl3YzNnSW0zZHRVZUlYTHRZZmRiNFhQdDFBNUFiUGNVT0pESl9rdlhUcHgwMFhMY19KbU9nTWF3WWZfaklYbUwxSmE5MkU1WUtjcmdDekRHZFpGbGVWNWdNMzA4MUhDTmNkYUpVektkYm4zX0FDZFFnQkZsSE82WEFnMU5F?oc=5"
+    ],
+    [
+     "2026-07-15",
+     "2027-01-01",
+     "Retail Insider \"Real Estate & Leasing Report\": Scarcity and Curation Reshape Canadian Retail - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQdzhxZF9WMF9yRWZiYzFXMlpCaWhvN01kRHRmYXZ1bGozQ1M2c01VTVFQRnYyVXdpekdIaUFRN0o4SXlWMmY1UkU4aExRcFlONm9lWklBeHVxR3VLVjlqREJrRl9pUWZQNzBkOFRIeXQyQUxOWExHVWJyeHZBeERZUnBsendTMkJORGtQOURIQmZEb1IzSkh2cHZ2a2RqN19uZEFZaW1mZXkxQTRxUlRhVGt0dm42VUhBN3BnX1c4ZEFfaThLNTA3YXAwcWIteFFndkJtWQ?oc=5"
+    ]
+   ]
+  },
+  "corporate:ccaa": {
+   "name": "CCAA",
+   "category": "corporate",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": [
+    [
+     "2026-12-21",
+     "2027-01-01",
+     "Silfab Solar Files for CCAA Protection With Costly DIP Financing to Repay JPMorgan - Insolvency Insider Canada",
+     "https://news.google.com/rss/articles/CBMieEFVX3lxTE9ZMmlady1NbWxwS3pacmJMSGZBdmdMaklxV1c2d19ObjVJNWRpR0J0eFhwR0tNWThHSVFRRzRBOTRHYWd3bUZSQ3FaTGlyTTVRa2Y3YUVLZUlhVFNVQ3Y4cGdFRU4wcE82a2o1WjJDS2Q1WmxFeGF6Tw?oc=5"
+    ],
+    [
+     "2026-10-22",
+     "2027-01-01",
+     "Beyond Borders And Solvency: How Far Can The CCAA Go To Protect Investors? - Legal 500",
+     "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOcnRMZVNOU2xDSUVHb2w0YnE4VDlaU3A0TWQxbGlaVkIydjlkTGE5WlJqZmVBMWNNR1FiTnFRNE5VY3ppbUdtSkx5S1dQdjYzYWlaYXQtVTZkMTd1V2tMa2pRaV83bW0wQmxMUXpQeFdKVHFlUlVuakZfeGNHbDVESW5MT1hDQmdOd1lqeTZ1UVdpQ21kdlJENkJ0cjN5Q3BjcjFZbDhkbmwtWXRWX21HZXg2Z204OFdhcXNkdUhDcHVmQ1pYdWJOUDdxaF9XOVp3RlhENXhmS3JuQ0xGMnd0MDB1dHpmcEgtcEE?oc=5"
+    ],
+    [
+     "2026-10-07",
+     "2027-01-01",
+     "CCAA restructuring evolves as new tools gain ground - Lexpert",
+     "https://news.google.com/rss/articles/CBMitgFBVV95cUxPc1VaWjhqS3ozd0dOTlpCMUx6Zll5TFpkS2hCMjdINmN5WUdLU1VQay1sZHVvSnA1WHpuaWJ4X29JVThZU0drRG9hZkV0VzJSQ2I3RzRxemVNa3hmM3o4NFdGMGpDUEZfQ1JmUF81QVNEVl96dThCdGVqSGxDVE80bF9WQzBDRXh3LS1KUklickFGZjlkdUV0N0Z1X0U1ei14LXRzQWlQajJ1MkhVZndWR2lucTU4UQ?oc=5"
+    ],
+    [
+     "2026-10-07",
+     "2027-01-01",
+     "CCAA filings hold steady as economic pressures build - Lexpert",
+     "https://news.google.com/rss/articles/CBMitwFBVV95cUxPZGNOVzRFLVVTcDFJQmxKVUx0dV9NeUVQWExaS3RseTV0VDFyS0Q0aDlyNHFGNTJqUGFtdFMwRXBSenRWX3JYOFg0ZFdCN1A3S3ByV3hUcGlUb0prSjQwbWlMcS1Sd0hTYWthRy1ndHB4SldEX09zamQxallEdTVIZllvVklJQlpoWlJ3YmVXa0hJX3d4Qmx5cERXOVN6OWhqSVJPUk5qemFudFN6azF2LXVCRUE3OHc?oc=5"
+    ],
+    [
+     "2026-10-07",
+     "2027-01-01",
+     "Angus A2A and the rise of third-party-led CCAA proceedings - Lexpert",
+     "https://news.google.com/rss/articles/CBMivwFBVV95cUxQUC1WSGgzdy1IUHFJM0FRdXJtOTRpQzJlWTB5RGczTjN6d05aX3NEbWRHYW90Yk9pdHNnRU91R2FVTDJJc2VjMUV4OTIwOGRKREFBX0IyWFk4SVZUSlRuTVZOQy14ZHRWdDhzWkl1UjJnWURMb2hXOTFJMFhITWJrSldQeVA3SDZacmZXbzRhTWhpTHA1OWVwWVhYY0FwWmFJZGRUZDVkZ2FlRVVnbXFQQTFLR3g2cFNNckRlXzFzZw?oc=5"
+    ],
+    [
+     "2026-10-01",
+     "2027-01-01",
+     "CCAA Statistics in Canada—First Quarter of 2026 - ISED Canada",
+     "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQjZKYWpqOHM3c3FFQndBV0xYRkhJc3g3a0pfQXd5NHJqaXhwUkxQN081TFFibW14dUxjWnQ5dVpLaFgzYTV0a295MXlEdFAtRzhibzZUTE1WS1JYUGRyLWFyZXFqVVhHa29tQ2dFT2NLSE9LeVlINUVFQl9FSkI4bmJ2a3Y2cTdGdThBek1vNWUyR28xNkF4SU1QSlJmdThHXzZOaDlHdGFrdWl0STVkOVRwZno4ZHZKNERkV215Y21lcmRhM2lUaGVUQUlQaWtjSTA4SUF4WWN2eTVYdDRWQUgxMA?oc=5"
+    ],
+    [
+     "2026-08-05",
+     "2027-01-01",
+     "Goodfood seeks CCAA Protection - Retail Insider",
+     "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTEFVdjVDR25EQWdaelRDbTdDRUZzemVJOU45ZVloRGhHc0M2ZWZ2dVhnRzhXRXNMT1ZRbWp6b0ZiZGhlRzJlR1dRSEZKSlVFWWZwNDJBSl9yMzg0ZU1UREpMTjZXNVZ1dGZDN2g0QmtLV3ZpVDFMSXNxajBJOTV3N3VzdGJLUTloWkRTVlN5T1JQZGhJdFVjMUNnRWFuS1g2ZmFBU3lOUWZQRWg1REFaZ3lR?oc=5"
+    ]
+   ]
+  },
+  "corporate:commercial": {
+   "name": "Canadian commercial real estate",
+   "category": "corporate",
+   "checked": "2027-01-01",
+   "ok": "2027-01-01",
+   "items": []
   }
+ }
 }

@@ -12,16 +12,48 @@
     "buildings": "https://open.canada.ca/data/dataset/40e37a0f-1393-4e91-bd00-334dceb26e34"
   },
   "bonds": {
-    "checked": null,
-    "rows": [["2026-12-24", 3.40, 3.70], ["2026-12-29", 3.43, 3.74], ["2026-12-30", 3.40, 3.72]]
+    "checked": {
+      "date": "2027-01-01",
+      "ok": null
+    },
+    "rows": [
+      [
+        "2026-12-24",
+        3.4,
+        3.7
+      ],
+      [
+        "2026-12-29",
+        3.43,
+        3.74
+      ],
+      [
+        "2026-12-30",
+        3.4,
+        3.72
+      ]
+    ]
   },
   "retail": {
-    "checked": null,
+    "checked": {
+      "date": "2027-01-01",
+      "ok": null
+    },
     "end": "2026-08",
     "monthly": {
-      "NL": 8.1, "PE": 9.7, "NS": 8.5, "NB": 3.8, "QC": 2.2,
-      "ON": 6.4, "MB": 8.5, "SK": 6.4, "AB": 7.6, "BC": 3.7,
-      "Montréal": 0.8, "Toronto": 5.2, "Vancouver": 2.3
+      "NL": 8.1,
+      "PE": 9.7,
+      "NS": 8.5,
+      "NB": 3.8,
+      "QC": 2.2,
+      "ON": 6.4,
+      "MB": 8.5,
+      "SK": 6.4,
+      "AB": 7.6,
+      "BC": 3.7,
+      "Montréal": 0.8,
+      "Toronto": 5.2,
+      "Vancouver": 2.3
     },
     "annual": {
       "NL": 2.65,
@@ -38,23 +70,85 @@
       "BC": 2.79,
       "Vancouver": 1.65
     },
-    "releaseDates": ["251121", "251219", "260123", "260220", "260320", "260424", "260522", "260619", "260723", "260821", "260924", "261023"]
+    "releaseDates": [
+      "251121",
+      "251219",
+      "260123",
+      "260220",
+      "260320",
+      "260424",
+      "260522",
+      "260619",
+      "260723",
+      "260821",
+      "260924",
+      "261023"
+    ]
   },
   "radius": {},
   "properties": {
     "pmz-dufferin-mall": {
       "planningFeed": "torontoPlanning",
       "planning": [
-        ["2020-02-07", "19 184841 STE 09 OZ", "900 Dufferin St", "Official Plan and zoning amendment", "Appealed", "North end of the mall site. The appeal concerned the mixed-use redevelopment application.", "https://www.toronto.ca/legdocs/mmis/2020/te/bgrd/backgroundfile-148522.pdf"],
-        ["2021-07-16", "19 184841 STE 09 OZ", "900 Dufferin St", "Official Plan and zoning amendment", "Council adopted amended directions", "Council issued instructions on revised settlement terms for the mall site.", "https://secure.toronto.ca/council/agenda-item.do?item=2021.CC35.21"],
-        ["2022-08-10", "OLT-22-003693", "900 Dufferin St", "Official Plan and zoning amendment", "Tribunal order effective", "The order records the zoning amendment for the north portion of the mall site.", "https://www.minicounsel.ca/olt/2022/73940"],
-        ["2023-12-08", "23 226738 STE 09 OZ", "1141 Bloor St W, 980 Dufferin St and 90 Croatia St", "Official Plan amendment", "Application submitted", "Adjacent former school lands. The amendment revises the community hub floor area.", "https://www.toronto.ca/legdocs/mmis/2024/te/bgrd/backgroundfile-242803.pdf"],
-        ["2024-04-18", "23 226738 STE 09 OZ", "1141 Bloor St W, 980 Dufferin St and 90 Croatia St", "Official Plan amendment", "Council adopted", "Council adopted the amendment for the nearby former school lands.", "https://secure.toronto.ca/council/report.do?meeting=2024.CC17&type=decisions"]
+        [
+          "2020-02-07",
+          "19 184841 STE 09 OZ",
+          "900 Dufferin St",
+          "Official Plan and zoning amendment",
+          "Appealed",
+          "North end of the mall site. The appeal concerned the mixed-use redevelopment application.",
+          "https://www.toronto.ca/legdocs/mmis/2020/te/bgrd/backgroundfile-148522.pdf"
+        ],
+        [
+          "2021-07-16",
+          "19 184841 STE 09 OZ",
+          "900 Dufferin St",
+          "Official Plan and zoning amendment",
+          "Council adopted amended directions",
+          "Council issued instructions on revised settlement terms for the mall site.",
+          "https://secure.toronto.ca/council/agenda-item.do?item=2021.CC35.21"
+        ],
+        [
+          "2022-08-10",
+          "OLT-22-003693",
+          "900 Dufferin St",
+          "Official Plan and zoning amendment",
+          "Tribunal order effective",
+          "The order records the zoning amendment for the north portion of the mall site.",
+          "https://www.minicounsel.ca/olt/2022/73940"
+        ],
+        [
+          "2023-12-08",
+          "23 226738 STE 09 OZ",
+          "1141 Bloor St W, 980 Dufferin St and 90 Croatia St",
+          "Official Plan amendment",
+          "Application submitted",
+          "Adjacent former school lands. The amendment revises the community hub floor area.",
+          "https://www.toronto.ca/legdocs/mmis/2024/te/bgrd/backgroundfile-242803.pdf"
+        ],
+        [
+          "2024-04-18",
+          "23 226738 STE 09 OZ",
+          "1141 Bloor St W, 980 Dufferin St and 90 Croatia St",
+          "Official Plan amendment",
+          "Council adopted",
+          "Council adopted the amendment for the nearby former school lands.",
+          "https://secure.toronto.ca/council/report.do?meeting=2024.CC17&type=decisions"
+        ]
       ],
       "local": {
         "name": "Issuer-defined total trade area",
         "source": "https://primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=1",
-        "facts": [["Population · 2021", "399,284"], ["Households", "182,488"]],
+        "facts": [
+          [
+            "Population · 2021",
+            "399,284"
+          ],
+          [
+            "Households",
+            "182,488"
+          ]
+        ],
         "note": "Primaris March 2023 fact sheet. Trade-area boundaries were not published in this fact sheet."
       },
       "map": {
@@ -62,31 +156,128 @@
         "source": "https://www.toronto.ca/legdocs/mmis/2020/te/bgrd/backgroundfile-148522.pdf#page=35",
         "caption": "Approximate shapes traced from Toronto’s 2020 application location map.",
         "shapes": [
-          ["site", "Existing mall site", "M93 100 L182 111 194 129 333 146 246 338 66 310 67 205 98 169Z"],
-          ["adjacent", "Former school lands · nearby", "M122 27 L332 50 326 76 340 75 337 104 122 80Z"],
-          ["proposal", "900 Dufferin · application area", "M96 98 L187 105 188 90 196 89 198 71 335 87 343 73 359 73 349 101 336 106 331 141 193 126 180 108 94 102Z"],
-          ["building", "Existing mall building", "M102 177 L155 185 155 172 210 182 219 171 286 207 267 266 180 251 182 234 166 230 158 259 87 243Z"]
+          [
+            "site",
+            "Existing mall site",
+            "M93 100 L182 111 194 129 333 146 246 338 66 310 67 205 98 169Z"
+          ],
+          [
+            "adjacent",
+            "Former school lands · nearby",
+            "M122 27 L332 50 326 76 340 75 337 104 122 80Z"
+          ],
+          [
+            "proposal",
+            "900 Dufferin · application area",
+            "M96 98 L187 105 188 90 196 89 198 71 335 87 343 73 359 73 349 101 336 106 331 141 193 126 180 108 94 102Z"
+          ],
+          [
+            "building",
+            "Existing mall building",
+            "M102 177 L155 185 155 172 210 182 219 171 286 207 267 266 180 251 182 234 166 230 158 259 87 243Z"
+          ]
         ],
-        "roads": [["Bloor St W", 236, 24], ["Dufferin St", 365, 142], ["Croatia St", 207, 65]]
+        "roads": [
+          [
+            "Bloor St W",
+            236,
+            24
+          ],
+          [
+            "Dufferin St",
+            365,
+            142
+          ],
+          [
+            "Croatia St",
+            207,
+            65
+          ]
+        ]
       },
       "leases": [
         {
           "date": "March 2, 2023",
           "source": "https://primarisreit.com/system/fact_sheets/6/original/02_-_Feb_2023_-_Dufferin_Mall_Fact_Sheet.pdf#page=2",
           "rows": [
-            ["0450", "Walmart", "Ground plan · anchor", 143211],
-            ["0295", "H&M", "Ground plan", 20461],
-            ["0340", "Winners", "Ground plan · anchor", null],
-            ["0405", "Toys R Us", "Ground plan · historical anchor", null],
-            ["0611", "No Frills", "Ground plan · anchor", null],
-            ["0072", "New York Fries", "Food court", 286],
-            ["0074", "Subway", "Food court", 503],
-            ["0076", "Villa Madina", "Food court", 511],
-            ["0078", "Pizza Pizza", "Food court", 480],
-            ["0090", "Thai Express", "Food court", 386],
-            ["0110", "KFC", "Food court", 424],
-            ["K1", "Cultures", "Kiosk", 200],
-            ["4033", "Fido", "Kiosk", 150]
+            [
+              "0450",
+              "Walmart",
+              "Ground plan · anchor",
+              143211
+            ],
+            [
+              "0295",
+              "H&M",
+              "Ground plan",
+              20461
+            ],
+            [
+              "0340",
+              "Winners",
+              "Ground plan · anchor",
+              null
+            ],
+            [
+              "0405",
+              "Toys R Us",
+              "Ground plan · historical anchor",
+              null
+            ],
+            [
+              "0611",
+              "No Frills",
+              "Ground plan · anchor",
+              null
+            ],
+            [
+              "0072",
+              "New York Fries",
+              "Food court",
+              286
+            ],
+            [
+              "0074",
+              "Subway",
+              "Food court",
+              503
+            ],
+            [
+              "0076",
+              "Villa Madina",
+              "Food court",
+              511
+            ],
+            [
+              "0078",
+              "Pizza Pizza",
+              "Food court",
+              480
+            ],
+            [
+              "0090",
+              "Thai Express",
+              "Food court",
+              386
+            ],
+            [
+              "0110",
+              "KFC",
+              "Food court",
+              424
+            ],
+            [
+              "K1",
+              "Cultures",
+              "Kiosk",
+              200
+            ],
+            [
+              "4033",
+              "Fido",
+              "Kiosk",
+              150
+            ]
           ]
         }
       ]
@@ -94,13 +285,42 @@
     "cf-market-mall-calgary-ab": {
       "planningFeed": "calgaryPlanning",
       "planning": [
-        ["2018-06-14", "LOC2018-0137", "3625 Shaganappi Trail NW", "Land-use redesignation", "Application submitted", "Proposed greater floor-area flexibility for the existing mall. The report also cites development permit DP2018-2248 for a restaurant change of use.", "https://pub-calgary.escribemeetings.com/filestream.ashx?DocumentId=104465#page=1"],
-        ["2018-11-15", "LOC2018-0137", "3625 Shaganappi Trail NW", "Land-use redesignation", "Planning Commission recommendation", "The commission recommended a public hearing and adoption of proposed Bylaw 11D2019.", "https://pub-calgary.escribemeetings.com/filestream.ashx?DocumentId=104465#page=1"]
+        [
+          "2018-06-14",
+          "LOC2018-0137",
+          "3625 Shaganappi Trail NW",
+          "Land-use redesignation",
+          "Application submitted",
+          "Proposed greater floor-area flexibility for the existing mall. The report also cites development permit DP2018-2248 for a restaurant change of use.",
+          "https://pub-calgary.escribemeetings.com/filestream.ashx?DocumentId=104465#page=1"
+        ],
+        [
+          "2018-11-15",
+          "LOC2018-0137",
+          "3625 Shaganappi Trail NW",
+          "Land-use redesignation",
+          "Planning Commission recommendation",
+          "The commission recommended a public hearing and adoption of proposed Bylaw 11D2019.",
+          "https://pub-calgary.escribemeetings.com/filestream.ashx?DocumentId=104465#page=1"
+        ]
       ],
       "local": {
         "name": "Varsity · 2021 Census community profile",
         "source": "https://www-prd-cdn.calgary.ca/content/dam/www/programs-services/property-housing-and-neighbourhoods/neighbourhood-and-community-relationships/profiles/varsity.pdf#page=1",
-        "facts": [["Population in private households · 2021", "12,040"], ["Age 0–14 / 65+", "14% / 24%"], ["Median household income · 2020", "$90,000"]],
+        "facts": [
+          [
+            "Population in private households · 2021",
+            "12,040"
+          ],
+          [
+            "Age 0–14 / 65+",
+            "14% / 24%"
+          ],
+          [
+            "Median household income · 2020",
+            "$90,000"
+          ]
+        ],
         "note": "City of Calgary community boundary. Income is before tax."
       },
       "map": {
@@ -108,47 +328,167 @@
         "source": "https://assets.cadillacfairview.com/m/15b6d162cf3e431d/original/CF-Market-Mall-Floor-Plan.pdf#page=1",
         "caption": "Approximate mall footprint traced from the December 2023 leasing plan. The Calgary planning report identifies the site as Plan 0211955, Block 1, Lot 1.",
         "shapes": [
-          ["building", "Mall building", "M75 254 108 222 125 215 143 162 128 154 150 100 170 110 177 89 197 101 206 78 223 85 231 58 268 70 260 98 344 130 332 165 296 153 277 197 241 183 231 218 208 210 198 251 171 240 158 268 138 258 109 279 87 270Z"]
+          [
+            "building",
+            "Mall building",
+            "M75 254 108 222 125 215 143 162 128 154 150 100 170 110 177 89 197 101 206 78 223 85 231 58 268 70 260 98 344 130 332 165 296 153 277 197 241 183 231 218 208 210 198 251 171 240 158 268 138 258 109 279 87 270Z"
+          ]
         ],
-        "roads": [["40 Ave NW", 187, 25], ["Shaganappi Trail NW", 273, 237], ["49 St NW", 47, 119]]
+        "roads": [
+          [
+            "40 Ave NW",
+            187,
+            25
+          ],
+          [
+            "Shaganappi Trail NW",
+            273,
+            237
+          ],
+          [
+            "49 St NW",
+            47,
+            119
+          ]
+        ]
       },
       "leases": [
         {
           "date": "December 2023",
           "source": "https://assets.cadillacfairview.com/m/15b6d162cf3e431d/original/CF-Market-Mall-Floor-Plan.pdf",
           "rows": [
-            ["Y002A", "Hudson’s Bay", "Level 1 · historical anchor", 100409],
-            ["Y002A", "Hudson’s Bay", "Level 2 · historical anchor", 98926],
-            ["C001", "Safeway", "Level 1 · anchor", 49811],
-            ["D001A", "Decathlon", "Level 1 · anchor", 30684],
-            ["R022A", "Sport Chek", "Level 1", 46876],
-            ["R022A", "Sport Chek", "Level 2", 11671],
-            ["R028A", "Apple", "Level 1", 8856],
-            ["W150", "Zara", "Level 1", 11553],
-            ["W150", "Zara", "Level 2", 18715],
-            ["F004A", "Sephora", "Level 1", 8196],
-            ["Q039A", "The Keg", "Level 1", 9541]
+            [
+              "Y002A",
+              "Hudson’s Bay",
+              "Level 1 · historical anchor",
+              100409
+            ],
+            [
+              "Y002A",
+              "Hudson’s Bay",
+              "Level 2 · historical anchor",
+              98926
+            ],
+            [
+              "C001",
+              "Safeway",
+              "Level 1 · anchor",
+              49811
+            ],
+            [
+              "D001A",
+              "Decathlon",
+              "Level 1 · anchor",
+              30684
+            ],
+            [
+              "R022A",
+              "Sport Chek",
+              "Level 1",
+              46876
+            ],
+            [
+              "R022A",
+              "Sport Chek",
+              "Level 2",
+              11671
+            ],
+            [
+              "R028A",
+              "Apple",
+              "Level 1",
+              8856
+            ],
+            [
+              "W150",
+              "Zara",
+              "Level 1",
+              11553
+            ],
+            [
+              "W150",
+              "Zara",
+              "Level 2",
+              18715
+            ],
+            [
+              "F004A",
+              "Sephora",
+              "Level 1",
+              8196
+            ],
+            [
+              "Q039A",
+              "The Keg",
+              "Level 1",
+              9541
+            ]
           ]
         },
         {
           "date": "July 29, 2025 · Level 2",
           "source": "https://assets.cadillacfairview.com/m/783b2cb818337f50/original/MKTOP00_LEASINGPLAN.pdf#page=2",
           "rows": [
-            ["Y002A", "Unknown on plan", "Level 2 · historical anchor", 99000],
-            ["R022A", "Sport Chek", "Level 2", 11804],
-            ["W150", "Zara", "Level 2", 18701]
+            [
+              "Y002A",
+              "Unknown on plan",
+              "Level 2 · historical anchor",
+              99000
+            ],
+            [
+              "R022A",
+              "Sport Chek",
+              "Level 2",
+              11804
+            ],
+            [
+              "W150",
+              "Zara",
+              "Level 2",
+              18701
+            ]
           ]
         },
         {
           "date": "December 18, 2026 · Level 1",
           "source": "https://assets.cadillacfairview.com/m/783b2cb818337f50/original/MKTOP00_LEASINGPLAN.pdf#page=1",
           "rows": [
-            ["Y002A", "Unknown on plan", "Level 1 · historical anchor", 101000],
-            ["C001", "Safeway", "Level 1 · anchor", 49325],
-            ["D001A", "Decathlon", "Level 1 · anchor", 30684],
-            ["R022A", "Sport Chek", "Level 1", 46899],
-            ["R028A", "Apple", "Level 1", 8808],
-            ["W150", "Zara", "Level 1", 11662]
+            [
+              "Y002A",
+              "Unknown on plan",
+              "Level 1 · historical anchor",
+              101000
+            ],
+            [
+              "C001",
+              "Safeway",
+              "Level 1 · anchor",
+              49325
+            ],
+            [
+              "D001A",
+              "Decathlon",
+              "Level 1 · anchor",
+              30684
+            ],
+            [
+              "R022A",
+              "Sport Chek",
+              "Level 1",
+              46899
+            ],
+            [
+              "R028A",
+              "Apple",
+              "Level 1",
+              8808
+            ],
+            [
+              "W150",
+              "Zara",
+              "Level 1",
+              11662
+            ]
           ]
         }
       ]
