@@ -86,6 +86,19 @@ with sync_playwright() as p:
         page.reload()
         assert theme.input_value()=='retro'
         assert page.locator('html').get_attribute('data-theme')=='retro'
+        navigate('Executive')
+        for workspace in ('Command Centre','Portfolio','Investments','Leasing','Capital Markets','Research'):
+            page.get_by_role('group',name='Executive workspaces').get_by_role('button',name=workspace,exact=True).click()
+            assert page.get_by_role('heading',name=workspace,exact=True).is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),workspace
+        page.get_by_role('group',name='Executive workspaces').get_by_role('button',name='Investments',exact=True).click()
+        page.get_by_role('combobox',name='Oracle filter').select_option('all')
+        page.get_by_role('searchbox',name='Search acquisition oracle').fill('xyz-nonexistent')
+        assert 'No matches' in page.inner_text('#oracleRows')
+        page.get_by_role('searchbox',name='Search acquisition oracle').fill('Southcentre')
+        assert 'Southcentre Mall' in page.inner_text('#oracleRows')
+        page.get_by_role('combobox',name='Executive perspective').select_option('15')
+        assert page.get_by_role('combobox',name='Retailer geography').input_value()=='west'
         navigate('News')
         assert page.get_by_role('heading',name='News',exact=True).is_visible()
         assert page.locator('.headlineLead a').count()==1
@@ -138,8 +151,7 @@ with sync_playwright() as p:
         page.route('**/*.pdf',lambda route: route.fulfill(status=200,body='Published floor plan fixture'))
         navigate('Floor plans')
         assert page.get_by_label('Choose a mall for floor plans').locator('option').count()==27
-        if not page.url.startswith('file:'):
-            assert page.get_by_title('Published plan for Ground').count()==1
+        assert page.locator('#nativeFloor').count()==1
         page.get_by_role('button',name='Expand map',exact=True).click()
         assert 'floorExpanded' in page.locator('#floorWorkspace').get_attribute('class')
         page.get_by_role('button',name='Side-by-side view',exact=True).click()
@@ -207,10 +219,10 @@ with sync_playwright() as p:
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 page.get_by_label('Search all centres').fill('')
             if tab=='People':
-                assert page.locator('#roster button').count()==30
+                assert page.locator('#roster button').count()==32
                 page.locator('#roster button').first.click()
                 assert 'Alex Avery' in page.inner_text('h1')
-                for pos in range(30):
+                for pos in range(32):
                     page.evaluate(f"person({pos})")
                     assert page.locator(".career li").count()>0
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),pos

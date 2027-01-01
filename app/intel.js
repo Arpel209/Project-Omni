@@ -31,7 +31,9 @@ const people=[
 ['Louis Forbes','T','Trustee','CFO of the former Primaris Retail REIT from 2003 to 2013. Later served as CT REIT’s CFO through 2018.'],
 ['Tim Pire','T','Board Chair','Spent 25 years in portfolio management at Heitman and began lecturing at the University of Wisconsin in 2016.'],
 ['Deborah Weinswig','T','Trustee','Founded Coresight Research in 2018 after retail research roles at Fung Global and Citi.'],
-['Anne Fitzgerald','T','Trustee','Spent 18 years as Cineplex’s chief legal officer and corporate secretary through 2022, working on acquisitions and governance.']
+['Anne Fitzgerald','T','Trustee','Spent 18 years as Cineplex’s chief legal officer and corporate secretary through 2022, working on acquisitions and governance.'],
+['Sarah Senisterra','M','VP, People and Culture','Listed in the Q3 2026 issuer management roster; professional history not verified.'],
+['Shelley Ochoa','M','VP, Finance','Listed in the Q3 2026 issuer management roster; professional history not verified.']
 ]
 const assignments=p=>(p[4]||'').split(' ').filter(Boolean).map(s=>assets.find(a=>a.id==='pmz-'+s))
 const assetButton=a=>'<button onclick="openAsset(\''+a.id+'\')">'+a.name+' ↗</button>'
@@ -43,7 +45,7 @@ let personIndex=-1,group='',needle=''
 function person(i){personIndex=i;show(8)}
 function peoplePage(){
  const p=people[personIndex]
- if(!p)return '<h1>People</h1><p>December 2026 · 30 unique people across three public directories. Roles overlap.</p>'+firmChart()+'<div class="chips">'+Object.entries({'':'All 30',M:'Management 15',L:'Leasing 13',T:'Trustees 6'}).map(([k,n])=>'<button class="'+(group===k?'active':'')+'" onclick="group=\''+k+'\';person(-1)">'+n+'</button>').join('')+'</div><section class="directory"><input aria-label="Search people" placeholder="Name, employer, school, credential or mall" value="'+cleanHTML(needle)+'" oninput="needle=this.value;document.getElementById(\'roster\').innerHTML=personRows(group,needle)||\'No matches\'"><div id="roster">'+(personRows(group,needle)||'No matches')+'</div></section>'
+ if(!p)return '<h1>People</h1><p>December 2026 · 32 unique people across three public directories. Roles overlap. Includes two members from the Q3 issuer management roster.</p>'+firmChart()+'<div class="chips">'+Object.entries({'':'All 32',M:'Management 17',L:'Leasing 13',T:'Trustees 6'}).map(([k,n])=>'<button class="'+(group===k?'active':'')+'" onclick="group=\''+k+'\';person(-1)">'+n+'</button>').join('')+'</div><section class="directory"><input aria-label="Search people" placeholder="Name, employer, school, credential or mall" value="'+cleanHTML(needle)+'" oninput="needle=this.value;document.getElementById(\'roster\').innerHTML=personRows(group,needle)||\'No matches\'"><div id="roster">'+(personRows(group,needle)||'No matches')+'</div></section>'
  const matches=feeds.Insiders[2].filter(r=>r[2].toLowerCase().startsWith(p[0].split(' ').pop().toLowerCase()+','))
  return careerView(p)+'<details><summary>Original directory summary</summary><p>'+cleanHTML(p[3])+'</p></details><details><summary>Possible insider matches</summary><p>Surname only · verify identity and transaction type.</p>'+(matches.map(r=>line(cleanHTML(r[1]),cleanHTML(r[2]))).join('')||'No surname match in the captured sample.')+'<p><button onclick="watch(\'Insiders\')">Review filings</button></p></details>'
 }

@@ -41,7 +41,7 @@ if __name__=='__main__':
     rows=json.loads((root/'competition.json').read_text())['rows']
     state=json.loads(dest.read_text()) if dest.exists() else {}
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        for k,items in pool.map(read,[(r[0],r[1]) for r in rows if r[2] or r[1] in ('Fairview Park','Oakville Place')]):
+        for k,items in pool.map(read,[(r[0],r[1]) for r in rows]):
             old=state.get(k,[None,None,[]])
             seen={key(x[3]):x for x in old[2] if local(k,x[3])}
             for item in items or []:seen.setdefault(key(item[3]),item)
