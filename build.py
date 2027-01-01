@@ -1,8 +1,20 @@
+import re
 from pathlib import Path
+
 root = Path(__file__).resolve().parent
 app = root / 'app'
-html = (app/'index.html').read_text()
-html = html.replace('<link rel=stylesheet href="style.css">','<style>'+(app/'style.css').read_text()+'</style>')
-for name in ['data.js','geography.js','research.js','valuation.js','map.js','company.js','intel.js','careers.js','tenants.js','insights.js','radar.js','strategy.js','app.js']:
-    html = html.replace(f'<script src={name}></script>', '<script>'+(app/name).read_text()+'</script>')
-(root/'Omni.html').write_text(html)
+template = (app / 'index.html').read_text()
+asset_tag = re.compile(r'<link rel=stylesheet href="style\.css">|<script src=([\w-]+\.js)></script>', re.ASCII)
+
+
+def inline_asset(match):
+    name = match[1]
+    if name:
+        return '<script>' + (app / name).read_text() + '</script>'
+    return '<style>' + (app / 'style.css').read_text() + '</style>'
+
+
+html = asset_tag.sub(inline_asset, template)
+output = root / 'Omni.html'
+if not output.exists() or output.read_bytes() != html.encode('utf-8'):
+    output.write_text(html, encoding='utf-8')

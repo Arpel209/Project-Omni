@@ -36,17 +36,26 @@ function scoreboard(){
  return '<h2>Where performance diverges</h2><select aria-label="Rank malls by" onchange="scoreBy=this.value;inspect(0)">'+options(metricsBy,scoreBy)+'</select><p>'+rows.length+' of '+shopAssets.length+' tracked malls with comparable inputs. Tap a mall for its underlying figures.</p><details><summary>Basis and missing data</summary><p>Sales productivity compares trailing years to August 2026 and 2025. Occupancy change compares March with September 2026. Upper Canada uses its separate acquisition snapshot. Value uses gross annual NOI × interest ÷ the NAV desk cap rate, including modeled St-Bruno NOI. Site coverage ranks lowest first. Zoning, buildable area and required capital remain unverified.</p>'+marketNotes()+'<p>Excluded · '+(shopAssets.filter(a=>!rows.some(r=>r[0]===a)).map(a=>a.name).join(', ')||'None')+'</p></details>'+rows.map(([a,n],i)=>'<button class="line" onclick="openAsset(\''+a.id+'\')"><div><small>'+(i+1)+'　'+a.city+'</small>'+a.name+'<i class="intelBar" style="background:'+(n<0?'#ee522e':'#202833')+';width:'+100*Math.abs(n)/max+'%"></i></div><span>'+renderMetric(scoreBy,n)+'</span></button>').join('')
 }
 const census=countBrands(shopAssets)
-const tenantSets=new Map(shopAssets.map(a=>[a,new Set(census.filter(g=>g.sites.has(a)).map(g=>g.key))]))
+const tenantSets=new Map(shopAssets.map(a=>[a,new Set()]))
+for(const group of census)for(const a of group.sites.keys())tenantSets.get(a).add(group.key)
 function similarity(a,b){
  const x=tenantSets.get(a),y=tenantSets.get(b)
  let both=0
  for(const key of x)if(y.has(key))both++
  return both/(x.size+y.size-both)
 }
+function closestTenantMix(candidates,score){
+ let closest
+ for(const candidate of candidates){
+  const value=score(candidate)
+  if(!closest||value>closest[1])closest=[candidate,value]
+ }
+ return closest
+}
 function exposure(){
  const g=census.find(r=>r.key===focusBrand)||census[0],hits=[...g.sites.keys()]
  const gaps=shopAssets.filter(a=>!g.sites.has(a)).map(a=>{
-  const closest=hits.map(b=>[b,similarity(a,b)]).sort((x,y)=>y[1]-x[1])[0]
+  const closest=closestTenantMix(hits,b=>similarity(a,b))
   return [a,...closest]
  }).sort((a,b)=>b[2]-a[2])
  const weakest=hits.slice().sort((a,b)=>a.occ-b.occ)

@@ -10,18 +10,36 @@ const synonyms={
 }
 const aliases=Object.fromEntries(Object.entries(synonyms).map(([k,v])=>[k.toLowerCase(),v]))
 const shopAssets=assets.filter(a=>rosters[a.id])
-function countBrands(malls){
- const groups=new Map()
- for(const a of malls)for(const raw of rosters[a.id][1]){
+function reviewedListings(a){
+ const listings=[]
+ for(const raw of rosters[a.id][1]){
   if(/coming soon|opening soon|bientôt|à venir|closed|fermé|guest services|administration|drop box|washrooms|parking lot|security office|mall management/i.test(raw))continue
-  const name=aliases[brandKey(raw)]||raw.trim(),key=brandKey(name)
-  if(!key)continue
-  if(!groups.has(key))groups.set(key,{key,name,sites:new Map()})
+  const rawKey=brandKey(raw),name=aliases[rawKey]||raw.trim(),key=brandKey(name)
+  if(key)listings.push({key,name,raw,rawKey})
+ }
+ return listings
+}
+const reviewedByMall=new Map(shopAssets.map(a=>[a,reviewedListings(a)]))
+const brandScopeCache=new Map()
+function countBrands(malls){
+ const scope=malls.map(a=>a.id).join(',')
+ if(brandScopeCache.has(scope))return brandScopeCache.get(scope)
+ const groups=new Map()
+ for(const a of malls)for(const {key,name,raw,rawKey} of reviewedByMall.get(a)){
+  if(!groups.has(key))groups.set(key,{key,name,sites:new Map(),searchKeys:new Set()})
   const row=groups.get(key)
   if(!row.sites.has(a))row.sites.set(a,[])
   row.sites.get(a).push(raw)
+  row.searchKeys.add(rawKey)
  }
- return [...groups.values()].sort((a,b)=>b.sites.size-a.sites.size||a.name.localeCompare(b.name))
+ const rows=[...groups.values()].sort((a,b)=>b.sites.size-a.sites.size||a.name.localeCompare(b.name))
+ brandScopeCache.set(scope,rows)
+ return rows
+}
+function matchesBrand(group,term){
+ if(group.key.includes(term))return true
+ for(const key of group.searchKeys)if(key.includes(term))return true
+ return false
 }
 let brandScope='all',brandQuery='',brandProvince='',brandLimit=30
 const brandScopes={all:'All tracked',pf:'After announced sales',q3:'Q3 property set'}
@@ -34,7 +52,7 @@ function tenantLink(a){
 }
 function brandRank(){
  const malls=chosenMalls(),all=countBrands(malls),term=brandKey(brandQuery)
- const rows=all.filter(g=>g.key.includes(term)||[...g.sites.values()].flat().some(s=>brandKey(s).includes(term)))
+ const rows=all.filter(g=>matchesBrand(g,term))
  return '<div class="rankhead"><span>'+fmt(rows.length)+' matching names</span><span>'+malls.length+' malls in scope</span></div>'+
  (rows.slice(0,brandLimit).map(g=>{
  const n=g.sites.size

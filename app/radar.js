@@ -21,11 +21,12 @@ refs.don='https://retail-insider.com/retail-insider/2026/06/why-cadillac-fairvie
 for(const n of ['CF Markville','CF Fairview Pointe Claire'])records[n]=['CF / KingSett',-50,'50% interest transferred in October 2026.','Check co-owner rights.',['a1']]
 for(const n of ['Fairview Park','Kingsway Mall'])records[n]=['Westcliff',-50,'Westcliff acquired this asset.','Older portfolio lists may lag.',['b2']]
 const externalKey=s=>brandKey(aliases[brandKey(s)]||s)
+const externalBrandKeys=competition.names.map(externalKey)
 const rivals=competition.rows.map(([id,name,area,owner,geo,url,ids])=>{
  if(name==='CF Polo Park'){geo=[49.8838,-97.199];url='https://en.wikipedia.org/wiki/Polo_Park'}
  if(name==='Hillcrest Mall'){geo=[43.85443,-79.43463];url='https://en.wikipedia.org/wiki/Hillcrest_Mall'}
  if(name==='CF Sherway Gardens'){geo=[43.611294,-79.558067];url='https://www.latlong.net/place/cf-sherway-gardens-on-canada-33371.html'}
- const brands=new Set(ids.map(i=>externalKey(competition.names[i])))
+ const brands=new Set(ids.map(i=>externalBrandKeys[i]))
  const record=records[name],signal=record?.[1]??0
  const format=/outlet|mills$|plaza|common|heartland|dix30|crossiron|village/i.test(name)
  const scale=area>=600000&&area<=1250000?20:area>=400000&&area<=1800000?10:0
@@ -108,17 +109,23 @@ function comparable(a,r){
  for(const k of keys)if(r.brands.has(k))same++
  return same/(keys.size+r.brands.size-same)
 }
+const leasingPeers=rivals.filter(r=>r.brands.size>=60)
 function leads(a){
- const peers=rivals.filter(r=>r.brands.size>=60).map(r=>[r,comparable(a,r)]).sort((x,y)=>y[1]-x[1]).slice(0,12)
+ const peers=leasingPeers.map(r=>[r,comparable(a,r)]).sort((x,y)=>y[1]-x[1]).slice(0,12)
+ const total=peers.reduce((sum,[,overlap])=>sum+overlap,0)
  const known=new Set(tenantSets.get(a)),hits=[]
  for(const row of feeds[mallKey(a)]?.[2]||[])known.add(externalKey(row[2]))
- if(a.id==='pmz-dufferin-mall')known.add('thaiexpress') // Legacy operator page https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-thai-express/
+ if(a.id==='pmz-dufferin-mall')known.add('thaiexpress') // Legacy operator page https://dufferinmall.ca/stores/dufferinmall-dufferinmall-thai-express/
+ const knownKeys=[...known],pmzScores=new Map()
  for(const g of census){
-  if([...known].some(k=>k.endsWith(g.key))||g.sites.has(a)||g.sites.size<2||g.key.length<3||[...known].some(k=>k.includes(g.key)||g.key.includes(k)&&k.length>3))continue
+  if(g.sites.size<2||g.key.length<3||g.sites.has(a))continue
   const matches=peers.filter(([r])=>r.brands.has(g.key))
-  if(matches.length<2)continue
-  const similar=[...g.sites.keys()].map(b=>[b,similarity(a,b)]).sort((x,y)=>y[1]-x[1])[0]
-  const score=Math.round(70*matches.reduce((s,t)=>s+t[1],0)/peers.reduce((s,t)=>s+t[1],0)+30*similar[1])
+  if(matches.length<2||knownKeys.some(k=>k.includes(g.key)||(k.length>3&&g.key.includes(k))))continue
+  const similar=closestTenantMix(g.sites.keys(),b=>{
+   if(!pmzScores.has(b))pmzScores.set(b,similarity(a,b))
+   return pmzScores.get(b)
+  })
+  const score=Math.round(70*matches.reduce((s,t)=>s+t[1],0)/total+30*similar[1])
   hits.push({g,matches,similar,score})
  }
  return hits.sort((a,b)=>b.score-a.score).slice(0,25)

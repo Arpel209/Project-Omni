@@ -25,12 +25,21 @@ function dealChart(){
  [...leadSet].sort((a,b)=>(dealFacts[b.id]?.[1]||0)-(dealFacts[a.id]?.[1]||0)).map(r=>bar(r.name,dealFacts[r.id]?.[1],'openRival('+rivals.indexOf(r)+')')).join('')+
  '<small>Vertical mark · $100M threshold. Open means no comparable annual figure. Leasing sheets cover different periods.</small><details><summary>Five Primaris purchases · $271M median</summary>'+dealBench.map(([name,pop,g,s,c])=>bar(name,s)+'<small>'+fmt(pop)+' people · +'+g+'% forecast growth · '+c+'% site coverage</small>').join('')+'<p>Growth covers 2024–35. Site coverage is the building footprint share. Southgate figures describe the whole centre, acquired at 50%.</p>'+sourceLink(mandateURL,'Primaris Q3 2026 · p. 9')+'</details></section>'
 }
+const rivalsByRegion=new Map()
+for(const r of rivals){
+ if(!r.area)continue
+ const region=dealRegions[r.id]
+ if(!rivalsByRegion.has(region))rivalsByRegion.set(region,[])
+ rivalsByRegion.get(region).push(r)
+}
+for(const group of rivalsByRegion.values())group.sort((a,b)=>b.area-a.area)
+const shopAssetsWithMix=shopAssets.filter(a=>tenantSets.get(a)?.size)
 function strategyProfile(r){
  const [trade,sales,year,thesis,rail,land,links=[]]=dealFacts[r.id]||[]
  const [region,base,pop,jobs,...top]=dealMarkets[dealRegions[r.id]]||[]
- const peers=shopAssets.filter(a=>tenantSets.get(a)?.size).sort((a,b)=>comparable(b,r)-comparable(a,r))
- const peer=peers[0],shared=peer?census.filter(g=>g.sites.has(peer)&&r.brands.has(g.key)):[]
- const local=rivals.filter(a=>dealRegions[a.id]===dealRegions[r.id]&&a.area).sort((a,b)=>b.area-a.area)
+ const peer=closestTenantMix(shopAssetsWithMix,a=>comparable(a,r))?.[0]
+ const shared=peer?census.filter(g=>g.sites.has(peer)&&r.brands.has(g.key)):[]
+ const local=rivalsByRegion.get(dealRegions[r.id])||[]
  const rival=local.find(a=>a!==r)
  const position=r.area&&local.length>1?'Ranked '+(1+local.indexOf(r))+' of '+local.length+' by reported area among tracked external centres in '+cleanHTML(region)+'. '+(r===local[0]?'Check whether its size advantage over ':'Compare sales and shopper draw with ')+cleanHTML(rival.name)+' ('+fmt(rival.area)+' ft²).':'Local size ranking unavailable. Confirm regional draw with shopper origins.'
  const row=(title,body,state='Open')=>'<div class="dealTest"><strong>'+title+'</strong><b>'+state+'</b><p>'+body+'</p></div>'
@@ -45,7 +54,7 @@ function strategyProfile(r){
  row('Rapid transit',rail||'Verify an on-site bus terminal or adjacent rail station.',rail?'Context':'Open')+
  row('Excess land',land||'Check site coverage, parcel ownership and parking covenants.',land?'Context':'Open')+
  '<p>'+links.map((n,i)=>sourceLink(dealSources[n],['Property','Supporting evidence','Transit'][i])).join(' · ')+'</p><small>'+sourceLink(mandateURL,'Mandate')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801','Regional population')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046702','Jobs · 3 months to Nov 2026')+'</small>'+
- '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+peers.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
+ '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+shopAssetsWithMix.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
 }
 
 // Append reviewed entries with their source and review date. Preserve earlier observations.

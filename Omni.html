@@ -796,18 +796,36 @@ const synonyms={
 }
 const aliases=Object.fromEntries(Object.entries(synonyms).map(([k,v])=>[k.toLowerCase(),v]))
 const shopAssets=assets.filter(a=>rosters[a.id])
-function countBrands(malls){
- const groups=new Map()
- for(const a of malls)for(const raw of rosters[a.id][1]){
+function reviewedListings(a){
+ const listings=[]
+ for(const raw of rosters[a.id][1]){
   if(/coming soon|opening soon|bientôt|à venir|closed|fermé|guest services|administration|drop box|washrooms|parking lot|security office|mall management/i.test(raw))continue
-  const name=aliases[brandKey(raw)]||raw.trim(),key=brandKey(name)
-  if(!key)continue
-  if(!groups.has(key))groups.set(key,{key,name,sites:new Map()})
+  const rawKey=brandKey(raw),name=aliases[rawKey]||raw.trim(),key=brandKey(name)
+  if(key)listings.push({key,name,raw,rawKey})
+ }
+ return listings
+}
+const reviewedByMall=new Map(shopAssets.map(a=>[a,reviewedListings(a)]))
+const brandScopeCache=new Map()
+function countBrands(malls){
+ const scope=malls.map(a=>a.id).join(',')
+ if(brandScopeCache.has(scope))return brandScopeCache.get(scope)
+ const groups=new Map()
+ for(const a of malls)for(const {key,name,raw,rawKey} of reviewedByMall.get(a)){
+  if(!groups.has(key))groups.set(key,{key,name,sites:new Map(),searchKeys:new Set()})
   const row=groups.get(key)
   if(!row.sites.has(a))row.sites.set(a,[])
   row.sites.get(a).push(raw)
+  row.searchKeys.add(rawKey)
  }
- return [...groups.values()].sort((a,b)=>b.sites.size-a.sites.size||a.name.localeCompare(b.name))
+ const rows=[...groups.values()].sort((a,b)=>b.sites.size-a.sites.size||a.name.localeCompare(b.name))
+ brandScopeCache.set(scope,rows)
+ return rows
+}
+function matchesBrand(group,term){
+ if(group.key.includes(term))return true
+ for(const key of group.searchKeys)if(key.includes(term))return true
+ return false
 }
 let brandScope='all',brandQuery='',brandProvince='',brandLimit=30
 const brandScopes={all:'All tracked',pf:'After announced sales',q3:'Q3 property set'}
@@ -820,7 +838,7 @@ function tenantLink(a){
 }
 function brandRank(){
  const malls=chosenMalls(),all=countBrands(malls),term=brandKey(brandQuery)
- const rows=all.filter(g=>g.key.includes(term)||[...g.sites.values()].flat().some(s=>brandKey(s).includes(term)))
+ const rows=all.filter(g=>matchesBrand(g,term))
  return '<div class="rankhead"><span>'+fmt(rows.length)+' matching names</span><span>'+malls.length+' malls in scope</span></div>'+
  (rows.slice(0,brandLimit).map(g=>{
  const n=g.sites.size
@@ -882,17 +900,26 @@ function scoreboard(){
  return '<h2>Where performance diverges</h2><select aria-label="Rank malls by" onchange="scoreBy=this.value;inspect(0)">'+options(metricsBy,scoreBy)+'</select><p>'+rows.length+' of '+shopAssets.length+' tracked malls with comparable inputs. Tap a mall for its underlying figures.</p><details><summary>Basis and missing data</summary><p>Sales productivity compares trailing years to August 2026 and 2025. Occupancy change compares March with September 2026. Upper Canada uses its separate acquisition snapshot. Value uses gross annual NOI × interest ÷ the NAV desk cap rate, including modeled St-Bruno NOI. Site coverage ranks lowest first. Zoning, buildable area and required capital remain unverified.</p>'+marketNotes()+'<p>Excluded · '+(shopAssets.filter(a=>!rows.some(r=>r[0]===a)).map(a=>a.name).join(', ')||'None')+'</p></details>'+rows.map(([a,n],i)=>'<button class="line" onclick="openAsset(\''+a.id+'\')"><div><small>'+(i+1)+'　'+a.city+'</small>'+a.name+'<i class="intelBar" style="background:'+(n<0?'#ee522e':'#202833')+';width:'+100*Math.abs(n)/max+'%"></i></div><span>'+renderMetric(scoreBy,n)+'</span></button>').join('')
 }
 const census=countBrands(shopAssets)
-const tenantSets=new Map(shopAssets.map(a=>[a,new Set(census.filter(g=>g.sites.has(a)).map(g=>g.key))]))
+const tenantSets=new Map(shopAssets.map(a=>[a,new Set()]))
+for(const group of census)for(const a of group.sites.keys())tenantSets.get(a).add(group.key)
 function similarity(a,b){
  const x=tenantSets.get(a),y=tenantSets.get(b)
  let both=0
  for(const key of x)if(y.has(key))both++
  return both/(x.size+y.size-both)
 }
+function closestTenantMix(candidates,score){
+ let closest
+ for(const candidate of candidates){
+  const value=score(candidate)
+  if(!closest||value>closest[1])closest=[candidate,value]
+ }
+ return closest
+}
 function exposure(){
  const g=census.find(r=>r.key===focusBrand)||census[0],hits=[...g.sites.keys()]
  const gaps=shopAssets.filter(a=>!g.sites.has(a)).map(a=>{
-  const closest=hits.map(b=>[b,similarity(a,b)]).sort((x,y)=>y[1]-x[1])[0]
+  const closest=closestTenantMix(hits,b=>similarity(a,b))
   return [a,...closest]
  }).sort((a,b)=>b[2]-a[2])
  const weakest=hits.slice().sort((a,b)=>a.occ-b.occ)
@@ -1045,11 +1072,12 @@ refs.don='https://retail-insider.com/retail-insider/2026/06/why-cadillac-fairvie
 for(const n of ['CF Markville','CF Fairview Pointe Claire'])records[n]=['CF / KingSett',-50,'50% interest transferred in October 2026.','Check co-owner rights.',['a1']]
 for(const n of ['Fairview Park','Kingsway Mall'])records[n]=['Westcliff',-50,'Westcliff acquired this asset.','Older portfolio lists may lag.',['b2']]
 const externalKey=s=>brandKey(aliases[brandKey(s)]||s)
+const externalBrandKeys=competition.names.map(externalKey)
 const rivals=competition.rows.map(([id,name,area,owner,geo,url,ids])=>{
  if(name==='CF Polo Park'){geo=[49.8838,-97.199];url='https://en.wikipedia.org/wiki/Polo_Park'}
  if(name==='Hillcrest Mall'){geo=[43.85443,-79.43463];url='https://en.wikipedia.org/wiki/Hillcrest_Mall'}
  if(name==='CF Sherway Gardens'){geo=[43.611294,-79.558067];url='https://www.latlong.net/place/cf-sherway-gardens-on-canada-33371.html'}
- const brands=new Set(ids.map(i=>externalKey(competition.names[i])))
+ const brands=new Set(ids.map(i=>externalBrandKeys[i]))
  const record=records[name],signal=record?.[1]??0
  const format=/outlet|mills$|plaza|common|heartland|dix30|crossiron|village/i.test(name)
  const scale=area>=600000&&area<=1250000?20:area>=400000&&area<=1800000?10:0
@@ -1132,17 +1160,23 @@ function comparable(a,r){
  for(const k of keys)if(r.brands.has(k))same++
  return same/(keys.size+r.brands.size-same)
 }
+const leasingPeers=rivals.filter(r=>r.brands.size>=60)
 function leads(a){
- const peers=rivals.filter(r=>r.brands.size>=60).map(r=>[r,comparable(a,r)]).sort((x,y)=>y[1]-x[1]).slice(0,12)
+ const peers=leasingPeers.map(r=>[r,comparable(a,r)]).sort((x,y)=>y[1]-x[1]).slice(0,12)
+ const total=peers.reduce((sum,[,overlap])=>sum+overlap,0)
  const known=new Set(tenantSets.get(a)),hits=[]
  for(const row of feeds[mallKey(a)]?.[2]||[])known.add(externalKey(row[2]))
- if(a.id==='pmz-dufferin-mall')known.add('thaiexpress') // Legacy operator page https://dufferinmall.ca/stores/dufferinmall-dufferin-mall-thai-express/
+ if(a.id==='pmz-dufferin-mall')known.add('thaiexpress') // Legacy operator page https://dufferinmall.ca/stores/dufferinmall-dufferinmall-thai-express/
+ const knownKeys=[...known],pmzScores=new Map()
  for(const g of census){
-  if([...known].some(k=>k.endsWith(g.key))||g.sites.has(a)||g.sites.size<2||g.key.length<3||[...known].some(k=>k.includes(g.key)||g.key.includes(k)&&k.length>3))continue
+  if(g.sites.size<2||g.key.length<3||g.sites.has(a))continue
   const matches=peers.filter(([r])=>r.brands.has(g.key))
-  if(matches.length<2)continue
-  const similar=[...g.sites.keys()].map(b=>[b,similarity(a,b)]).sort((x,y)=>y[1]-x[1])[0]
-  const score=Math.round(70*matches.reduce((s,t)=>s+t[1],0)/peers.reduce((s,t)=>s+t[1],0)+30*similar[1])
+  if(matches.length<2||knownKeys.some(k=>k.includes(g.key)||(k.length>3&&g.key.includes(k))))continue
+  const similar=closestTenantMix(g.sites.keys(),b=>{
+   if(!pmzScores.has(b))pmzScores.set(b,similarity(a,b))
+   return pmzScores.get(b)
+  })
+  const score=Math.round(70*matches.reduce((s,t)=>s+t[1],0)/total+30*similar[1])
   hits.push({g,matches,similar,score})
  }
  return hits.sort((a,b)=>b.score-a.score).slice(0,25)
@@ -1231,12 +1265,21 @@ function dealChart(){
  [...leadSet].sort((a,b)=>(dealFacts[b.id]?.[1]||0)-(dealFacts[a.id]?.[1]||0)).map(r=>bar(r.name,dealFacts[r.id]?.[1],'openRival('+rivals.indexOf(r)+')')).join('')+
  '<small>Vertical mark · $100M threshold. Open means no comparable annual figure. Leasing sheets cover different periods.</small><details><summary>Five Primaris purchases · $271M median</summary>'+dealBench.map(([name,pop,g,s,c])=>bar(name,s)+'<small>'+fmt(pop)+' people · +'+g+'% forecast growth · '+c+'% site coverage</small>').join('')+'<p>Growth covers 2024–35. Site coverage is the building footprint share. Southgate figures describe the whole centre, acquired at 50%.</p>'+sourceLink(mandateURL,'Primaris Q3 2026 · p. 9')+'</details></section>'
 }
+const rivalsByRegion=new Map()
+for(const r of rivals){
+ if(!r.area)continue
+ const region=dealRegions[r.id]
+ if(!rivalsByRegion.has(region))rivalsByRegion.set(region,[])
+ rivalsByRegion.get(region).push(r)
+}
+for(const group of rivalsByRegion.values())group.sort((a,b)=>b.area-a.area)
+const shopAssetsWithMix=shopAssets.filter(a=>tenantSets.get(a)?.size)
 function strategyProfile(r){
  const [trade,sales,year,thesis,rail,land,links=[]]=dealFacts[r.id]||[]
  const [region,base,pop,jobs,...top]=dealMarkets[dealRegions[r.id]]||[]
- const peers=shopAssets.filter(a=>tenantSets.get(a)?.size).sort((a,b)=>comparable(b,r)-comparable(a,r))
- const peer=peers[0],shared=peer?census.filter(g=>g.sites.has(peer)&&r.brands.has(g.key)):[]
- const local=rivals.filter(a=>dealRegions[a.id]===dealRegions[r.id]&&a.area).sort((a,b)=>b.area-a.area)
+ const peer=closestTenantMix(shopAssetsWithMix,a=>comparable(a,r))?.[0]
+ const shared=peer?census.filter(g=>g.sites.has(peer)&&r.brands.has(g.key)):[]
+ const local=rivalsByRegion.get(dealRegions[r.id])||[]
  const rival=local.find(a=>a!==r)
  const position=r.area&&local.length>1?'Ranked '+(1+local.indexOf(r))+' of '+local.length+' by reported area among tracked external centres in '+cleanHTML(region)+'. '+(r===local[0]?'Check whether its size advantage over ':'Compare sales and shopper draw with ')+cleanHTML(rival.name)+' ('+fmt(rival.area)+' ft²).':'Local size ranking unavailable. Confirm regional draw with shopper origins.'
  const row=(title,body,state='Open')=>'<div class="dealTest"><strong>'+title+'</strong><b>'+state+'</b><p>'+body+'</p></div>'
@@ -1251,7 +1294,7 @@ function strategyProfile(r){
  row('Rapid transit',rail||'Verify an on-site bus terminal or adjacent rail station.',rail?'Context':'Open')+
  row('Excess land',land||'Check site coverage, parcel ownership and parking covenants.',land?'Context':'Open')+
  '<p>'+links.map((n,i)=>sourceLink(dealSources[n],['Property','Supporting evidence','Transit'][i])).join(' · ')+'</p><small>'+sourceLink(mandateURL,'Mandate')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801','Regional population')+' · '+sourceLink('https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410046702','Jobs · 3 months to Nov 2026')+'</small>'+
- '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+peers.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
+ '<h3>Portfolio overlap</h3>'+(thesis?'<p>'+position+'</p>':'')+'<p>'+(shared.length?cleanHTML(peer.name)+' has the closest directory mix among '+shopAssetsWithMix.length+' tracked Primaris properties. '+shared.length+' of '+r.brands.size+' labels match, including '+shared.slice(0,4).map(g=>cleanHTML(g.name)).join(', ')+'. Existing leasing relationships may help. Check rent concentration before counting synergies.':'Insufficient shared directory evidence to identify a leasing advantage.')+'</p>'
 }
 
 // Append reviewed entries with their source and review date. Preserve earlier observations.

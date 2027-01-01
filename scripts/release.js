@@ -2,13 +2,15 @@
 const fs = require('node:fs')
 const assert = require('node:assert/strict')
 const read = path => fs.readFileSync(path,'utf8')
-let html = read('app/index.html').replace('<link rel=stylesheet href="style.css">',()=>'<style>'+read('app/style.css')+'</style>')
-for (const name of ['data.js','geography.js','research.js','valuation.js','map.js','company.js','intel.js','careers.js','tenants.js','insights.js','radar.js','strategy.js','app.js']) {
-  html = html.replace('<script src='+name+'></script>',()=>'<script>'+read('app/'+name)+'</script>')
-}
+const assetTag = /<link rel=stylesheet href="style\.css">|<script src=([\w-]+\.js)><\/script>/g
+const html = read('app/index.html').replace(assetTag, (_, name) =>
+  name ? '<script>' + read('app/'+name) + '</script>' : '<style>' + read('app/style.css') + '</style>'
+)
 assert.equal(html,read('Omni.html'),'Offline file stale. Run python build.py')
 require('../tests/smoke.js')
 fs.mkdirSync('public',{recursive:true})
 assert.ok(fs.readdirSync('public').every(name=>name==='index.html'),'Unexpected public files')
-fs.writeFileSync('public/index.html',html)
+if (!fs.existsSync('public/index.html') || read('public/index.html') !== html) {
+  fs.writeFileSync('public/index.html',html)
+}
 console.log('Ready: public/index.html')
