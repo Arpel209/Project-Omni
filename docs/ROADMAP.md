@@ -36,3 +36,9 @@ Pilot Dufferin and CF Market Mall with dated planning records, published local d
 # Mall floor plan explorer
 
 Provide a mall picker for the 26 directory-tracked mall properties and CF Market Mall, floor controls for dated plan sheets, accessible zoom and store selection for traced geometry, and a store inspector with unit evidence and directory links. Verify published floor labels and suite values, mobile and desktop selection, and offline directory and plan behavior. Dufferin and CF Market Mall have selected in-app outlines. Expand them and other mall geometries only where source drawings can support premise-level accuracy.
+
+# Executive intelligence 0.9
+
+Six role-oriented workspaces accessible from Executive and the Company briefing. Added the sourced October 2026 three-year targets, 2030 FFO range, at-share vacancy-recovery and uncovered-land proxies, independent acquisition evidence screens, institutional owner grouping, external/PMZ retailer footprint, regional leasing filters, refinancing sensitivities, capital allocation proxies, municipal lookup coverage and categorized research signals. Reuse source-linked original views for underwriting, valuation, filings, floor plans and portfolio research. Added two Q3 roster members without inventing biographies. Keep the complete acquisition record and reviewer outcomes in oracleHistory.json.
+
+Remaining data gaps: permit automation outside Dufferin; nationwide verified suite geometry; legal title and debt records; store rents, retailer financial health, actual internal budgets and expenses; full peer/analyst/sustainability datasets; source-authorized machine-readable current quote; verified outcomes to score predictions. Research links are not completed research. No paid providers or private company records introduced.

@@ -17,9 +17,9 @@ const notes={
 let selected='pmz-dufferin-mall',cap=6,search='',scope='all',metric='area',province=''
 const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
-const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar','News','Floor plans']
-const mainTabs=[0,15,14,13]
-const navGroups=[['Properties',[1,2,16,12,5]],['Research',[7,9,8,3]],['Analysis',[6,10,4,11]]]
+const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar','News','Floor plans','Executive']
+const mainTabs=[0,17,14,13]
+const navGroups=[['Properties',[1,2,16,12,5]],['Research',[15,7,9,8,3]],['Analysis',[6,10,4,11]]]
 function renderNavigation(tab){
  const item=i=>`<button ${i===tab?'class="active" aria-current="page"':''} onclick="show(${i})">${navNames[i]}</button>`
  const secondary=!mainTabs.includes(tab)
@@ -42,7 +42,7 @@ for(const type of ['pointerdown','focusin'])document.addEventListener?.(type,e=>
 function show(tab=0){
  const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
  renderNavigation(tab)
- $('view').innerHTML=(tab===0||tab===15?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage][tab]()
+ $('view').innerHTML=(tab===0||tab===15||tab===17?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage,executivePage][tab]()
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()

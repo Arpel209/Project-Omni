@@ -118,6 +118,8 @@ function updateInvestorPrice(form){
  if(field.value==='')investorPrice=null
  else if(field.validity.valid&&Number.isFinite(field.valueAsNumber))investorPrice=field.valueAsNumber
  else return
+ const shared=investorPrice??savedCompanyClose.price
+ pricing[0]=shared;purchase[4]=shared;radarPurchase[4]=shared
  $('investorPriceMetrics').innerHTML=investorPriceMetrics()
  $('investorPriceBasis').textContent=investorPrice===null?'Saved close · '+savedCompanyClose.label:'Based on your entered price'
 }
@@ -157,6 +159,7 @@ function company(){
  const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
  const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
  return `<div class="mast companyMast"><h1>Primaris REIT</h1></div>
+ ${execBrief(true)}
  ${investorOverview()}
  ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">

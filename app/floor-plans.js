@@ -326,7 +326,9 @@ function activeFloorView(){
  if(floorView==='operator'&&operator)return 'operator'
  if(floorView==='outline'&&floor?.extent)return 'outline'
  if(!floor)return operator?'operator':'unavailable'
- if(floorView==='published'||canShowFloorFrame(floor.source))return 'published'
+ if(floorView==='published')return 'published'
+ if(floor.extent)return 'outline'
+ if(canShowFloorFrame(floor.source))return 'published'
  return floor.extent?'outline':'published'
 }
 

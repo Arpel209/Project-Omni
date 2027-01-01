@@ -1,0 +1,24 @@
+{
+  "feeds": {
+    "corporate:primaris": {
+      "name": "Primaris REIT",
+      "category": "corporate",
+      "checked": null,
+      "ok": null,
+      "items": [
+        [
+          "2026-10-07",
+          "2027-01-01",
+          "Primaris REIT announces updated three-year performance targets",
+          "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-to-Share-Insights-to-Future-Growth-and-Provide-New-Three-Year-Performance-Targets-at-Investor-Day/default.aspx"
+        ],
+        [
+          "2026-12-07",
+          "2027-01-01",
+          "Primaris REIT declares December 2026 distribution",
+          "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx"
+        ]
+      ]
+    }
+  }
+}

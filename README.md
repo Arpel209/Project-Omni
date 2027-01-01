@@ -1,5 +1,5 @@
 # Project-Omni
-Financial Intelligence Platform · 0.8
+Financial Intelligence Platform · 0.9
 On smaller screens, More opens grouped navigation. When viewing a secondary page, tap its name in the top bar to reopen the menu.
 Use **Theme** in the header to switch between Market, Dark, Retro Future and Newsprint. Omni remembers the choice in this browser. Open **News** for recent Primaris releases and property headlines with filters for deals, financing and development. Headlines come from the latest collected snapshot, including when you open the dashboard offline.
 Company opens with an investor overview for PMZ.UN. See indicated distribution yield, 2027 P/FFO, price versus reported NAV, AFFO payout and upcoming maturities. The price-based ratios use the saved close or a price you enter. TradingView displays a separate delayed TSX quote when hosted. Historical closes are under Filings, and the Company briefing below the overview covers earnings, leasing, mall performance and refinancing.
@@ -40,3 +40,6 @@ Market radar → Acquisitions compares mandate criteria, reported sales, regiona
 People now supports searchable career histories and shared employers. Open an executive profile for historical compensation and ownership where disclosed.
 
 Select **Explore all quarters** on the Company chart to open the full filing trend at the same observation. Use its quarter buttons to inspect the source or set either endpoint of the comparison. Peer bars reveal each REIT’s reporting basis, and Asset history shows source-linked observations. Radar underwriting shows how changing the assumed borrowing rate affects FFO per unit.
+
+## Executive intelligence
+Open Executive or the Company intelligence briefing to switch across six role-oriented workspaces. Search the acquisition oracle, explore retailer footprints by region, compare financing proxies, see the 2027–29 issuer targets and 2030 trajectory, and investigate operational recovery, development and legal leads. The daily collector expands news coverage and freezes dated acquisition research rankings. See the data contract for interpretation and unresolved source gaps.

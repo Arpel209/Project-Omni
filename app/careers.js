@@ -1,6 +1,8 @@
 // December 2026. Profile sources are linked by team in intel.js.
 // Dated roles are milestones, not interpolated employment periods.
 const careerBook={
+"Sarah Senisterra":["2026 Q3|Primaris REIT|VP, People and Culture","","Earlier career details not verified."],
+"Shelley Ochoa":["2026 Q3|Primaris REIT|VP, Finance","","Earlier career details not verified."],
 'Alex Avery':[
 'Dec 2021|Primaris REIT|CEO following the spin-off. The 2025 mandate included funding costs, acquisition strategy and CEO succession.|2020–21|H&R REIT|EVP for asset management and strategic initiatives during the separation.|2017–21|H&R REIT|Trustee. The board and executive roles overlapped.|4 years|FrontFour|Portfolio manager investing in listed real estate.|12+ years|CIBC Capital Markets|Equity research analyst covering real estate.|Earlier|Altus Group|Transactions and advisory work.',
 'McMaster University · MBA and Engineering & Management degree. CFA charterholder and chartered surveyor, RICS member.',
@@ -151,7 +153,7 @@ const careerSearch=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerC
 function careerView(p){
  const [name,,title]=p,[,school,note,page]=careerBook[name],sites=assignments(p)
  const peers=people.filter(other=>other!==p&&(pastFirms(other).some(f=>pastFirms(p).includes(f))||assignments(other).some(a=>sites.includes(a))))
- const extra=name==='Julian Schonfeldt'?sourceLink('https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Appointment-of-Julian-Schonfeldt-as-Chief-Investment-Officer/default.aspx','Appointment')+' · '+sourceLink('https://s25.q4cdn.com/722916301/files/doc_downloads/2025/CAPREIT_-_2024_Annual_Information_Form.pdf#page=66','CAPREIT filing'):name==='Claire Mahaney'?sourceLink('https://www.primarisreit.com/management_team/259','Education'):name==='Alex Avery'?circularLink(50,'Executive profile'):''
+ const extra=name==='Julian Schonfeldt'?sourceLink('https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Appointment-of-Julian-Schonfeldt-as-Chief-Investment-Officer/default.aspx','Appointment')+' · '+sourceLink('https://s25.q4cdn.com/722916301/files/doc_downloads/2025/CAPREIT_-_2024_Annual_Information_Form.pdf#page=66','CAPREIT filing'):name==='Claire Mahaney'?sourceLink('https://www.primarisreit.com/management_team/259','Education'):name==='Alex Avery'?circularLink(50,'Executive profile'):['Sarah Senisterra','Shelley Ochoa'].includes(name)?sourceLink(execRosterSource,'Q3 2026 management roster'):''
  return '<button onclick="person(-1)">← Directory</button><h1>'+cleanHTML(name)+'</h1><em>'+cleanHTML(title)+'</em><div class="grid bioGrid"><section><h2>Career milestones</h2><small>Dates and durations where disclosed. Undated roles may overlap.</small><ol class="career">'+careerSteps(p).map(([date,org,role])=>'<li><em>'+cleanHTML(date)+'</em><strong>'+cleanHTML(org)+'</strong><p>'+cleanHTML(role)+'</p></li>').join('')+'</ol>'+
  (note?'<p>'+cleanHTML(note)+'</p>':'')+'<h3>Education & credentials</h3><p>'+cleanHTML(school||'No qualification confirmed in the reviewed profiles.')+'</p>'+
  '<h3>Sources · December 2026 review</h3>'+[...[...p[1]].map(k=>sourceLink('https://www.primarisreit.com/en/'+teams[k],{L:'Leasing',M:'Management',T:'Trustees'}[k])),page?circularLink(page,'2026 circular'):'',extra].filter(Boolean).join(' · ')+'</section><div>'+
