@@ -13,7 +13,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'database/publicData.json'
-BOND_URL = 'https://www.bankofcanada.ca/valet/observations/V39053,V39055/json?recent=40'
+BOND_URL = 'https://www.bankofcanada.ca/valet/observations/V39051,V39053,V39055/json?recent=40'
 RETAIL_URL = 'https://www150.statcan.gc.ca/n1/tbl/csv/2010005601-eng.zip'
 # Change alongside the Q3 CRU period in app/app.js and docs/DATA.md.
 RETAIL_END = '2026-08'
@@ -115,11 +115,24 @@ def read_retail():
 
 def refresh(data, today):
     def bonds():
-        rows = observations(json.loads(fetch(BOND_URL, 1_000_000)))
+        payload = json.loads(fetch(BOND_URL, 1_000_000))
+        rows = observations(payload)
         if rows[-1][0] < data['bonds']['rows'][-1][0] or rows[-1][0] > today:
             raise ValueError('Bond snapshot date outside expected range')
         points = {row[0]:row for row in data['bonds']['rows'] + rows}
-        return {'rows': [points[day] for day in sorted(points)[-40:]]}
+        two = dict(data['bonds'].get('twoYear', []))
+        for row in payload['observations']:
+            raw = row.get('V39051', {}).get('v')
+            day = date.fromisoformat(row['d']).isoformat()
+            if raw is not None and day in points:
+                value = float(raw)
+                if not math.isfinite(value):
+                    raise ValueError('Non-finite 2-year yield')
+                two[day] = value
+        output = {'rows': [points[day] for day in sorted(points)[-40:]]}
+        if two:
+            output['twoYear'] = [[d, two[d]] for d in sorted(two)[-40:]]
+        return output
 
     readers = {'bonds': bonds}
     check = data['retail'].get('checked') or {}

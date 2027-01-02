@@ -30,11 +30,12 @@ function refinanceBenchmark(){
  const row=publicData.bonds.rows.at(-1)
  if(!row)return '<section><h2>Refinancing benchmark</h2><p>No benchmark observation is available.</p></section>'
  const [date,five,ten]=row
+ const two=publicData.bonds.twoYear?.find(r=>r[0]===date)?.[1]
  return `<section><h2>Refinancing benchmark</h2><p>Government of Canada closing yields · ${date}</p>
- <div class="stats">${card('5-year',five.toFixed(2)+'%','Government of Canada')}${card('10-year',ten.toFixed(2)+'%','Government of Canada')}</div>
+ <div class="stats">${Number.isFinite(two)?card('2-year',two.toFixed(2)+'%','Government of Canada'):''}${card('5-year',five.toFixed(2)+'%','Government of Canada')}${card('10-year',ten.toFixed(2)+'%','Government of Canada')}</div>
  <div class="filters"><label>Benchmark <select aria-label="Refinancing benchmark term" onchange="refinanceTerm=+this.value;updateRefinanceSpreads()"><option value="1" ${refinanceTerm===1?'selected':''}>5-year</option><option value="2" ${refinanceTerm===2?'selected':''}>10-year</option></select></label></div>
  <div id="refinanceSpreads">${refinanceSpreads()}</div>
- <small>The model uses the scenario’s borrowing rate. Spreads are measured against the selected benchmark on ${date}.</small>
+ <small>Source: Bank of Canada. ${Number.isFinite(two)?'2–10 year spread: '+Math.round((ten-two)*100)+' bps. ':''}The model uses the scenario’s borrowing rate. Spreads are measured against the selected benchmark on ${date}.</small>
  <p>${publicLink(publicData.sources.bond,'Bank of Canada benchmark series')}</p></section>`
 }
 function refinanceSpreads(){

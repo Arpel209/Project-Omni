@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '17 11 * * *'
   workflow_dispatch:
+    inputs:
+      firecrawl_market:
+        description: "Refresh authorized Firecrawl TMX market feed (uses credits)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -15,6 +20,12 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Refresh authorized Firecrawl TMX feed on request
+        if: github.event_name == 'workflow_dispatch' && inputs.firecrawl_market
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          FIRECRAWL_TMX_RIGHTS: ${{ vars.FIRECRAWL_TMX_RIGHTS }}
+        run: python3 scripts/firecrawl_market.py
       - name: Collect and validate the public snapshot
         run: |
           python3 scripts/index_reports.py
@@ -32,10 +43,11 @@ jobs:
           python3 tests/executive_test.py
           python3 tests/history_test.py
           python3 tests/public_data_test.py
+          python3 tests/firecrawl_market_test.py
           node scripts/release.js
       - name: Save reviewed build and feed deltas without rewriting main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add database/oracleHistory.json database/executiveSignals.json database/publicData.json database/language.json database/signals.json database/pages.json database/omni.sqlite app/data.js Omni.html
+          git add database/marketFeed.json database/oracleHistory.json database/executiveSignals.json database/publicData.json database/language.json database/signals.json database/pages.json database/omni.sqlite app/data.js Omni.html
           git diff --cached --quiet || (git commit -m "Refresh public records and source health" && git push origin HEAD:main)

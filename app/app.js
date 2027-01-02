@@ -42,7 +42,10 @@ for(const type of ['pointerdown','focusin'])document.addEventListener?.(type,e=>
 function show(tab=0){
  const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
  renderNavigation(tab)
- $('view').innerHTML=(tab===0||tab===15||tab===17?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage,executivePage][tab]()
+ let viewContent=[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage,executivePage][tab]()
+ if(tab===9)viewContent=viewContent.replace('<h1>Filing comparison</h1>','<h1>Filing comparison</h1>'+marketFilings())
+ if(tab===11)viewContent=viewContent.replace('<h2>Automated sitemap coverage</h2>',line('TMX market feed',marketStatus())+'<h2>Automated sitemap coverage</h2>')
+ $('view').innerHTML=(tab===0||tab===15||tab===17?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+viewContent
  $("tabs").setAttribute?.("aria-label","Research navigation")
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
