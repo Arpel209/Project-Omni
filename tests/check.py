@@ -92,6 +92,11 @@ with sync_playwright() as p:
             assert page.get_by_role('heading',name=workspace,exact=True).is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),workspace
         page.get_by_role('group',name='Executive workspaces').get_by_role('button',name='Investments',exact=True).click()
+        assert page.locator('.oracleAudit').is_visible()
+        assert 'Top-five event recall' in page.inner_text('.oracleAudit')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('.oracleAudit').scroll_into_view_if_needed()
+        page.screenshot(path=f'/tmp/OmniOracle{width}.png')
         page.get_by_role('combobox',name='Oracle filter').select_option('all')
         page.get_by_role('searchbox',name='Search acquisition oracle').fill('xyz-nonexistent')
         assert 'No matches' in page.inner_text('#oracleRows')

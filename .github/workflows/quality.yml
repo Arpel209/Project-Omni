@@ -1,0 +1,32 @@
+name: Offline quality checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate checked-in snapshots and offline release
+        run: |
+          for f in tests/*test.py tests/schema.py; do python "$f" || exit 1; done
+          node --test tests/oracle-evaluation.test.js
+          node scripts/release.js
+          python scripts/history.py
+          python build.py
+          git diff --exit-code -- Omni.html app/data.js
+      - name: Browser checks
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python tests/check.py

@@ -520,6 +520,14 @@ nav button.active:hover{color:var(--ink)}
 .execGenome{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:start}.genomeRow{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}#genomeRows{max-height:650px;overflow:auto}#genomeDetail{min-width:0;border-left:1px solid var(--rule);padding-left:16px}
 .execNews{border-bottom:1px solid var(--rule);padding:10px 0}.execFooter{color:var(--muted);border-top:1px solid var(--rule);font-size:12px;margin-top:22px;padding-top:12px}
 @media(max-width:720px){.execTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.execSignals{grid-template-columns:1fr 1fr}.execSignal:last-child{grid-column:1/-1}.execSignal{padding:10px}.execSignal strong{font-size:14px}.execBrief{padding:10px}.execMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.execMetric{padding:10px}.execTiles{grid-template-columns:1fr}.execAsset{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));font-size:12px}.execAsset strong{font-size:13px}.execGenome{grid-template-columns:1fr}#genomeRows{max-height:340px}#genomeDetail{border-left:0;padding-left:0}.execTable td,.execTable th{padding:6px}.execRangeRow{gap:6px;font-size:13px}.execHeader h1{font-size:42px}.execRole{width:100%}#tabs>button{font-size:clamp(10px,3vw,14px)}}
+
+/* Prediction evidence: compact editorial ledger, shared semantic theme tokens. */
+.oracleAudit{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);margin:12px 0;font-variant-numeric:tabular-nums}
+.oracleAudit>div{padding:12px 14px;min-width:0}.oracleAudit>div+div{border-left:1px solid var(--rule)}
+.oracleAudit strong{display:block;font:700 clamp(19px,3vw,32px)/1.15 var(--body-type);margin:5px 0;overflow-wrap:anywhere}
+.oracleEmpty{border-left:3px solid var(--signal);padding:8px 12px;background:var(--surface)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:380px){.oracleAudit{grid-template-columns:1fr}.oracleAudit>div+div{border-left:0;border-top:1px solid var(--rule)}}
 </style>
 <header><strong><svg width="35" height="26" viewBox="0 0 35 26" aria-hidden="true"><path fill="#ff5934" d="M0 26 10 0h6L6 26zm10 0L20 0h6L16 26zm10 0L30 0h5L26 26z"/></svg>OMNI</strong><span>CANADIAN RETAIL　/　TSX</span><div class="headerTools"><b>PMZ.UN　 CAD</b><label class="themeControl" for="themeChoice">Theme
 <select id="themeChoice" onchange="chooseTheme(this.value)">
@@ -2673,6 +2681,30 @@ function floorPlansPage(){
 
 window.addEventListener?.('online',()=>refreshFloorPlans())
 window.addEventListener?.('offline',()=>refreshFloorPlans())
+</script><script>// A retrospective event-recall check, not a probability or a prospective forecast.
+function oracleDay(value) {
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false
+ const ms=Date.parse(value)
+ return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===value
+}
+function oracleEvidenceUrl(value) {
+ try { const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password }catch{return false}
+}
+function evaluateOracle(history,asOf=new Date().toISOString().slice(0,10)) {
+ const snapshots=history.snapshots.filter(s=>s.model==='Evidence separated v1'&&oracleDay(s.date)&&s.date<=asOf).sort((a,b)=>b.date.localeCompare(a.date))
+ const seen=new Set(),events=[]
+ for(const o of history.outcomes){
+  if(!o||typeof o.id!=='string'||!oracleDay(o.announced)||o.announced>asOf||!oracleEvidenceUrl(o.source)||seen.has(o.id))continue
+  seen.add(o.id)
+  // Latest eligible frozen ranking 30–90 days before an announcement.
+  const eligible=snapshots.find(s=>{const lead=(Date.parse(o.announced)-Date.parse(s.date))/864e5;return lead>=30&&lead<=90})
+  const rank=eligible?eligible.rows.findIndex(r=>r.id===o.id)+1:null
+  events.push({...o,rank, snapshot:eligible?.date??null, lead:eligible?(Date.parse(o.announced)-Date.parse(eligible.date))/864e5:null})
+ }
+ const covered=events.filter(e=>e.snapshot!==null)
+ return {events,covered:covered.length,hits:covered.filter(e=>e.rank>0&&e.rank<=5).length,misses:covered.filter(e=>e.rank===0||e.rank>5).length}
+}
+if(typeof module!=='undefined')module.exports={oracleDay,oracleEvidenceUrl,evaluateOracle}
 </script><script>// Public-data executive research; no internal operating estimates are represented as facts.
 const execTargetSource='https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-to-Share-Insights-to-Future-Growth-and-Provide-New-Three-Year-Performance-Targets-at-Investor-Day/default.aspx'
 const execRosterSource='https://s205.q4cdn.com/303814843/files/content_files/PrimarisREIT_Q32026_QrtReport-FINAL.pdf#page=130'
@@ -2797,13 +2829,20 @@ function execOwners(){
  for(const r of rivals){const name=r.record?.[0]||r.owner;if(!name)continue;if(!owners.has(name))owners.set(name,[]);owners.get(name).push(r)}
  return [...owners].sort((a,b)=>b[1].length-a[1].length).slice(0,12).map(([name,rs])=>'<details><summary>'+execEsc(name)+' · '+rs.length+' directory records</summary><small>Owner or manager context, not legal title. Confirm current interests.</small>'+rs.map(r=>line(linkRival(r),r.record?'Reviewed evidence':'Legacy directory')).join('')+'</details>').join('')
 }
+function oracleEvaluationPanel(){
+ const v=evaluateOracle(oracleHistory)
+ return '<div class="oracleAudit"><div><small>Top-five event recall</small><strong>'+(v.covered?v.hits+'/'+v.covered:'Not yet measurable')+'</strong><small>Verified announcements with an eligible prior snapshot</small></div><div><small>Verified announcements</small><strong>'+v.events.length+'</strong><small>'+v.misses+' missed · '+(v.events.length-v.covered)+' not evaluable</small></div></div>'+
+ '<p>For each independently verified Primaris acquisition announcement, use the latest frozen ranking 30–90 days before publication. A hit is a top-five candidate. No hindsight, assumed outcomes, or probability claims.</p>'+
+ (v.events.length?v.events.map(e=>line(execEsc(e.id)+' · '+execSource(e.source,e.announced),e.snapshot?(e.rank?'Rank '+e.rank:'Outside shortlist')+' · '+e.lead+' days lead':'No eligible snapshot')).join(''):'<p class="oracleEmpty">No verified outcome records have been entered. Keep recording both shortlisted and unlisted acquisitions.</p>')+
+ '<small>Event recall is conditional on recorded outcomes; it does not measure precision or calibration. Unannounced candidates are not scored as failures.</small>'
+}
 function execInvestments(){
  const checked=rivals.filter(r=>signals[r.id]?.[1]).length,reviewed=rivals.filter(r=>r.record).length
  return '<div class="execMetrics">'+execPill('External universe',rivals.length)+execPill('Successful news checks',checked)+execPill('Reviewed owner leads / events',reviewed)+execPill('Verified bids','None in review')+'</div>'+
  execPanel('Acquisition oracle','<p>Separable owner evidence and strategic fit. Mandate screen: sales &gt; $100M, trade area &gt; 200,000, regional population growth and enclosed-format proxy. Missing information never passes.</p><div class="execControls"><select aria-label="Oracle filter" onchange="oracleFilter=this.value;$(\'oracleRows\').innerHTML=oracleTable()">'+options({review:'Seller research',all:'All centres',news:'News leads',parked:'Acquired / parked',evidence:'Reviewed owner evidence'},oracleFilter)+'</select><input type="search" aria-label="Search acquisition oracle" placeholder="Mall or owner" value="'+execEsc(oracleSearch)+'" oninput="oracleSearch=this.value;$(\'oracleRows\').innerHTML=oracleTable()"></div><div id="oracleRows">'+oracleTable()+'</div>'+execJump('Full underwriting and dossier','launch(0)'))+
  execPanel('Institutional owner map',execOwners())+
  execPanel('Transaction benchmarks',dealBench.map(([n,area,,sales])=>line(n+' · '+fmt(area)+' ft²','$'+sales+'M annual CRU')).join('')+'<small>Historical acquisition CRU benchmarks, not purchase prices. '+execSource(mandateURL,'Investment criteria')+'</small>'+execJump('Transaction underwriting','inspect(3)'))+
- execPanel('Prediction record','<p>Frozen December 31, 2026 baseline: '+baselinePicks.map(execEsc).join(' · ')+'.</p>'+oracleHistory.snapshots.slice(-8).reverse().map(s=>'<details><summary>'+execEsc(s.date)+' · '+s.rows.length+' candidates · '+execEsc(s.model)+'</summary>'+s.rows.map((r,i)=>line((i+1)+'. '+execEsc(r.name),r.fit==null?'Legacy order':r.fit+'/'+r.coverage+' mandate · '+r.seller+' seller')).join('')+'</details>').join('')+line('Evaluated realized acquisitions',oracleHistory.outcomes.length?oracleHistory.outcomes.length+' reviewed':'Not yet validated')+'<small>Preserve dated predictions, verify public announcements and record misses, false positives and days of lead before claiming accuracy.</small>')
+ execPanel('Prediction record',oracleEvaluationPanel()+ '<details><summary>Frozen research rankings</summary><p>December 31, 2026 legacy baseline: '+baselinePicks.map(execEsc).join(' · ')+'.</p>'+oracleHistory.snapshots.slice(-8).reverse().map(s=>'<details><summary>'+execEsc(s.date)+' · '+s.rows.length+' candidates · '+execEsc(s.model)+'</summary>'+s.rows.map((r,i)=>line((i+1)+'. '+execEsc(r.name),r.fit==null?'Legacy order':r.fit+'/'+r.coverage+' mandate · '+r.seller+' seller')).join('')+'</details>').join('')+'</details>')
 }
 const genomeExternalMap=new Map()
 for(const r of rivals)for(const key of r.brands){if(!genomeExternalMap.has(key))genomeExternalMap.set(key,[]);genomeExternalMap.get(key).push(r)}

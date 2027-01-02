@@ -7,6 +7,7 @@ const html = read('app/index.html').replace(assetTag, (_, name) =>
   name ? '<script>' + read('app/'+name) + '</script>' : '<style>' + read('app/style.css') + '</style>'
 )
 assert.equal(html,read('Omni.html'),'Offline file stale. Run python build.py')
+require('./validate-oracle.js').validateOracleHistory(require('../database/oracleHistory.json'))
 require('../tests/smoke.js')
 fs.mkdirSync('public',{recursive:true})
 assert.ok(fs.readdirSync('public').every(name=>name==='index.html'),'Unexpected public files')
