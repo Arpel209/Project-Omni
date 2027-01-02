@@ -750,6 +750,20 @@
           "dwell": 60
         },
         "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://cadillacfairview.com/retail/properties/cf-fairview-pointe-claire",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 837327,
+          "cruArea": 357336,
+          "stores": 170,
+          "productivity": 1042,
+          "foodProductivity": 2454
+        },
+        "note": "Property-specific leasing page; measurement period unstated. GLA scope may differ from historical directory figures or the operator portfolio index. Sales basis is not reconciled to Primaris."
       }
     ],
     "cf-rideau-centre-ottawa-on": [
@@ -1224,9 +1238,121 @@
         },
         "note": "Approximate 2025 interest costs and hypothetical cash flow after paying all interest per applicant. This is not property NOI. Applicant reported environmental remediation concerns; verify current receiver documents."
       }
+    ],
+    "cf-polo-park-winnipeg-mb": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://cadillacfairview.com/retail/properties/cf-polo-park",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 893639,
+          "cruArea": 400373,
+          "stores": 199,
+          "productivity": 1298,
+          "foodProductivity": 3536
+        },
+        "note": "Property-specific leasing page; measurement period unstated. GLA scope may differ from historical directory figures or the operator portfolio index. Sales basis is not reconciled to Primaris."
+      }
+    ],
+    "cf-markville-markham-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://cadillacfairview.com/retail/properties/cf-markville",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 853058,
+          "cruArea": 309817,
+          "stores": 181,
+          "productivity": 1094,
+          "foodProductivity": 2731
+        },
+        "note": "Property-specific leasing page; measurement period unstated. GLA scope may differ from historical directory figures or the operator portfolio index. Sales basis is not reconciled to Primaris."
+      }
+    ],
+    "place-rosemere-rosemere-qc": [
+      {
+        "provider": "Morguard",
+        "source": "https://morguardretailleasing.com/building/place-rosemere?search=",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 890105,
+          "cruArea": 329998,
+          "stores": 192,
+          "parking": 4149,
+          "visits": 8000000,
+          "primaryPopulation": 201502,
+          "primaryIncome": 143257,
+          "secondaryPopulation": 404398,
+          "secondaryIncome": 126462
+        },
+        "note": "Structured leasing profile; demographics attributed to Environics DemoStats Trends 2026. GLA, visits and store count period unstated. Prose income conflicts with structured demographic fields; only the explicitly scoped primary/secondary incomes are retained."
+      },
+      {
+        "provider": "Place Rosemère",
+        "source": "https://placerosemere.com/en/leasing",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 891763,
+          "storesMinimum": 195
+        },
+        "note": "Mall leasing page gives a different GLA and approximate minimum tenant count; retain both reported scopes, not an averaged value."
+      }
+    ],
+    "place-vertu-saint-laurent-qc": [
+      {
+        "provider": "McCOR Realties",
+        "source": "https://mccor.ca/project/place-vertu",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 735847,
+          "siteAcres": 56.8
+        },
+        "note": "Leasing profile; measurement period unstated. Leasing representative does not establish ownership."
+      },
+      {
+        "provider": "Bonjour Québec",
+        "source": "https://www.bonjourquebec.com/en-ca/listing/transportation-and-service/place-vertu/0rbo",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "visits": 11500000,
+          "storesMinimum": 130
+        },
+        "note": "Tourism directory reports approximately 11.5 million annual visitors and more than 130 stores and services; period and methodology unstated."
+      }
+    ],
+    "the-shops-at-pickering-city-centre-pickering-on": [
+      {
+        "provider": "Salthill Capital",
+        "source": "https://www.salthillcapital.com/portfolio/the-shops-at-pcc",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "gla": 700000,
+          "visitsMinimum": 3500000
+        },
+        "note": "Operator marketing profile, period unstated. GLA differs from historical directory; visit figure described as over 3.5 million annual customers. Redevelopment projections are not current population."
+      }
+    ],
+    "bayshore-shopping-centre-ottawa-on": [
+      {
+        "provider": "Bayshore Shopping Centre",
+        "source": "https://bayshoreshoppingcentre.com/about",
+        "period": null,
+        "reviewed": "2027-01-02",
+        "metrics": {
+          "storesMinimum": 170
+        },
+        "note": "Mall operator about page describes more than 170 retailers; date and count method unstated."
+      }
     ]
   },
-  "marketProfilesReviewed": "2027-01-01",
+  "marketProfilesReviewed": "2027-01-02",
   "populationRadius": {
     "checked": "2027-01-01",
     "source": "https://www150.statcan.gc.ca/n1/en/catalogue/92-151-X",
@@ -3216,6 +3342,50 @@
         "role": "Leasing representative; title unverified",
         "entity": "Morguard",
         "source": "https://www.morguardretailleasing.com/building/parkland-mall/"
+      }
+    ],
+    "cf-markville-markham-on": [
+      {
+        "date": "2026-10-30",
+        "role": "Announced 50% non-managing co-owner",
+        "entity": "KingSett Real Estate Growth LP No. 9",
+        "source": "https://www.kingsettcapital.com/post/cf-expands-strategic-partnership-with-kingsett"
+      },
+      {
+        "date": "2026-10-30",
+        "role": "Retained 50% managing co-owner",
+        "entity": "Cadillac Fairview",
+        "source": "https://cadillacfairview.com/news/Cadillac-Fairview-Expands-Strategic-Partnership-with-KingSett-Capital"
+      }
+    ],
+    "cf-fairview-pointe-claire-pointe-claire-qc": [
+      {
+        "date": "2026-10-30",
+        "role": "Announced 50% non-managing co-owner",
+        "entity": "KingSett Real Estate Growth LP No. 9",
+        "source": "https://www.kingsettcapital.com/post/cf-expands-strategic-partnership-with-kingsett"
+      },
+      {
+        "date": "2026-10-30",
+        "role": "Retained 50% managing co-owner",
+        "entity": "Cadillac Fairview",
+        "source": "https://cadillacfairview.com/news/Cadillac-Fairview-Expands-Strategic-Partnership-with-KingSett-Capital"
+      }
+    ],
+    "place-vertu-saint-laurent-qc": [
+      {
+        "date": null,
+        "role": "Leasing representative, not verified title owner",
+        "entity": "McCOR Realties (Quebec) Inc.",
+        "source": "https://mccor.ca/project/place-vertu"
+      }
+    ],
+    "the-shops-at-pickering-city-centre-pickering-on": [
+      {
+        "date": null,
+        "role": "Leasing representative, not verified title owner",
+        "entity": "Salthill Property Management Inc.",
+        "source": "https://theshopsatpcc.com/leasing"
       }
     ]
   },

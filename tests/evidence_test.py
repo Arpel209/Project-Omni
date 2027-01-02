@@ -15,7 +15,10 @@ for s in r['sites'].values():
         values=[x[key] for x in s['rings']]
         assert values==sorted(values) and min(values)>=0
 assert r['sites']['pmz-dufferin-mall']['rings'][0]['population']==244906
-assert len(d['marketProfiles'])==33
+assert len(d['marketProfiles'])>=39
+assert d['marketProfiles']['cf-polo-park-winnipeg-mb'][-1]['metrics']['productivity']==1298
+assert len({r['metrics']['gla'] for r in d['marketProfiles']['place-rosemere-rosemere-qc']})>=2
+assert {r['role'] for r in d['ownershipEvidence']['cf-markville-markham-on']} >= {'Announced 50% non-managing co-owner','Retained 50% managing co-owner'}
 for rows in d['marketProfiles'].values():
     for row in rows:
         assert row['source'].startswith('https://') and row['reviewed'] and row['note']
