@@ -8,7 +8,7 @@ function propertySources(){
   census:'2021 Census Profile downloads', censusPoints:'2021 Geographic Attribute File layout',
   torontoPlanning:'Toronto development applications', calgaryPlanning:'Calgary development permits',
   torontoParcels:'Toronto property boundaries', calgaryParcels:'Calgary parcel layer',
-  buildings:'Statistics Canada Open Database of Buildings'
+  buildings:'Statistics Canada Open Database of Buildings', censusGaf:'Statistics Canada Geographic Attribute File', calgaryAssessments:'Calgary property assessments'
  }
  return '<section><h2>Public market and property datasets</h2>'+
   Object.entries(labels).map(([key,label])=>line(publicLink(publicData.sources[key],label),'')).join('')+'</section>'
@@ -142,8 +142,72 @@ function leasingPlans(plans){
 function propertyEvidence(id){
  const p=publicData.properties[id]
  const demographics=localPopulation(id,p?.local)
- if(!p&&!demographics)return ''
+ const extra=populationEvidence(id)+marketProfileEvidence(id)+cityEvidence(id)
+ if(!p&&!demographics&&!extra)return ''
  return `<section class="site-evidence"><h2>Local property evidence</h2>${p?.planning?planningTimeline(p):''}
  ${demographics}${p?.map?`<details class="public-evidence"><summary>Site and parcel map</summary>${siteMap(p.map)}</details>`:''}
- ${p?.leases?leasingPlans(p.leases):''}</section>`
+ ${p?.leases?leasingPlans(p.leases):''}${extra}</section>`
+}
+
+const evidenceMetrics={
+ gla:['Reported GLA','ft²'],glaMinimum:['Reported minimum GLA','ft²'],totalSpace:['Reported total space','ft²'],cruArea:['CRU area','ft²'],
+ productivity:['Reported retail sales productivity','CAD/ft²'],foodProductivity:['Food sales productivity','CAD/ft²'],
+ visits:['Reported annual visits',''],visitsMinimum:['Reported minimum annual visits',''],stores:['Reported stores',''],storesMinimum:['Reported minimum stores',''],
+ commercialTenants:['Commercial tenants',''],parking:['Parking spaces',''],tradePopulation:['Operator trade-area population',''],tradePopulationMinimum:['Minimum trade-area population',''],
+ tradeIncome:['Trade-area household income','CAD'],shopperIncome:['Shopper household income','CAD'],primaryPopulation:['Primary trade-area population',''],primaryIncome:['Primary trade-area income','CAD'],
+ secondaryPopulation:['Secondary trade-area population',''],secondaryIncome:['Secondary trade-area income','CAD'],dwell:['Shopper dwell time','min'],dwellMinimum:['Minimum dwell time','min'],spend:['Shopper spend','CAD'],
+ siteAcres:['Site size','acres'],radius10Population:['Operator 10 km population',''],occupancy:['Reported occupancy','%'],debtCAD:['Applicant-reported obligations','CAD'],
+ interestCAD:['Applicant-reported interest','CAD'],cashAfterInterestCAD:['Applicant hypothetical cash after interest','CAD']
+}
+function evidenceFormat(key,value){
+ const unit=evidenceMetrics[key]?.[1]||''
+ return (unit.startsWith('CAD')?price(value):fmt(value))+(unit==='CAD'?' CAD':unit==='CAD/ft²'?' / ft²':unit==='%'?'%':unit?' '+unit:'')
+}
+function marketProfileEvidence(id){
+ const rows=publicData.marketProfiles?.[id]||[], ownership=publicData.ownershipEvidence?.[id]||[]
+ if(!rows.length&&!ownership.length)return ''
+ return '<details class="public-evidence" open><summary>Landlord and transaction evidence</summary><p>Reported figures: scope and periods can differ. Ownership and management roles are distinct; this is not a title search.</p>'+
+ ownership.map(r=>line(cleanHTML(r.role)+' · '+cleanHTML(r.date||'Undated'),cleanHTML(r.entity)+' · '+publicLink(r.source,'Source'))).join('')+
+ rows.map(r=>'<h3>'+cleanHTML(r.provider)+'</h3><p>'+cleanHTML(r.period||'Reporting period not stated')+' · reviewed '+cleanHTML(r.reviewed)+'</p>'+
+ Object.entries(r.metrics).map(([k,v])=>line(cleanHTML(evidenceMetrics[k]?.[0]||k),evidenceFormat(k,v))).join('')+
+ '<p>'+cleanHTML(r.note)+' '+publicLink(r.source,'Original source')+'</p>').join('')+'</details>'
+}
+function populationEvidence(id){
+ const s=publicData.populationRadius?.sites?.[id]
+ if(!s)return ''
+ return '<details class="public-evidence" open><summary>Comparable census catchment · 2021</summary><p>Estimated cumulative populations and occupied private dwellings within straight-line circles using dissemination-area representative points. Not drive-time, current population or shoppers.</p>'+
+ s.rings.map(r=>line(r.km+' km · '+fmt(r.dwellings)+' dwellings',fmt(r.population)+' people'+(r.missingBlocks?' · incomplete':''))).join('')+
+ (s.rings.some(r=>r.missingBlocks)?'<p>Some census blocks lacked counts. Treat affected circles as partial totals.</p>':'')+
+ '<p>'+publicLink(publicData.populationRadius.source,'Statistics Canada Geographic Attribute File')+' · '+publicLink(publicData.populationRadius.download,'Source archive')+'</p></details>'
+}
+function cityEvidence(id){
+ const m=publicData.municipal||{},a=m.assessments?.sites?.[id]||[],p=m.permits?.sites?.[id]||[]
+ if(!a.length&&!p.length)return ''
+ return '<details class="public-evidence" open><summary>Calgary municipal records</summary><p>Exact-address records only. Other parcels, addresses and permits may exist.</p>'+
+ a.map(r=>line(cleanHTML(r.year+' assessment · roll '+r.roll),price(r.value)+' CAD')+line('Land size',fmt(r.landM2)+' m²')+'<p>'+cleanHTML(r.address)+' · '+cleanHTML(r.class)+' · '+cleanHTML(r.type)+'</p>').join('')+
+ (a.length?'<p>Tax assessment, not a sale price, appraisal or ownership-share value. '+publicLink(publicData.sources.calgaryAssessments,'Assessment dataset')+' · checked '+cleanHTML(m.assessments.checked.ok)+'</p>':'')+
+ (p.length?'<h3>'+p.length+' permit records since 2020</h3><p>Statuses as of '+cleanHTML(m.permits.checked.ok)+'; application does not prove construction.</p><ol class="planning-timeline">'+p.map(r=>'<li><strong>'+cleanHTML(r.status)+'</strong><small>'+cleanHTML(r.permit+' · applied '+r.applied+(r.decision?' · decided '+r.decision:''))+'</small><p>'+cleanHTML(r.category+' · '+r.description)+'</p></li>').join('')+'</ol><p>'+publicLink(publicData.sources.calgaryPlanning,'Permit dataset')+'</p>':'')+'</details>'
+}
+let evidenceRadius=5,evidenceSearch=''
+function marketEvidenceDesk(){
+ const rows=Object.entries(publicData.populationRadius?.sites||{}).map(([id,s])=>{
+  const a=assets.find(x=>x.id===id),r=rivals.find(x=>x.id===id)
+  return {id,a,r,name:a?.name||r?.name||id,ring:s.rings.find(x=>x.km===evidenceRadius)}
+ }).filter(x=>x.ring&&x.name.toLowerCase().includes(evidenceSearch.toLowerCase())).sort((a,b)=>b.ring.population-a.ring.population)
+ const max=Math.max(1,...rows.map(x=>x.ring.population))
+ return '<section><h2>Comparable catchments</h2><p>2021 Census · estimated population within a straight-line radius. Incomplete totals flagged; selection covers located centres only.</p><div class="filters"><label>Radius <select aria-label="Census radius" onchange="evidenceRadius=+this.value;launch(5)">'+[3,5,10].map(k=>'<option value="'+k+'" '+(k===evidenceRadius?'selected':'')+'>'+k+' km</option>').join('')+'</select></label><label>Centre <input aria-label="Evidence centre filter" value="'+cleanHTML(evidenceSearch)+'" onchange="evidenceSearch=this.value;launch(5)"></label></div>'+
+ rows.map(x=>'<div class="line"><div>'+(x.a?'<button onclick="openAsset(\''+x.id+'\')">'+cleanHTML(x.name)+'</button>':x.r?linkRival(x.r):cleanHTML(x.name))+'<small>'+fmt(x.ring.dwellings)+' dwellings'+(x.ring.missingBlocks?' · partial coverage':'')+'</small><i class="intelBar" style="width:'+100*x.ring.population/max+'%"></i></div><span>'+fmt(x.ring.population)+'</span></div>').join('')+(rows.length?'':'<p>No matching centres.</p>')+'<p>'+publicLink(publicData.populationRadius.source,'Census source and methodology')+'</p></section>'+
+ '<section><h2>Reviewed market dossiers</h2><p>Source-dated leasing, sales, visitor and ownership evidence. Open a property to see its observations and limitations.</p>'+
+ rivals.filter(r=>publicData.marketProfiles?.[r.id]||publicData.ownershipEvidence?.[r.id]).sort((a,b)=>a.name.localeCompare(b.name)).map(r=>line(linkRival(r),(publicData.marketProfiles?.[r.id]?.length||0)+' profiles · '+(publicData.ownershipEvidence?.[r.id]?.length||0)+' ownership records')).join('')+'</section>'
+}
+function dataAuditPanel(){
+ const profiles=publicData.marketProfiles||{},rings=publicData.populationRadius?.sites||{},owners=publicData.ownershipEvidence||{},m=publicData.municipal||{}
+ return '<section><h2>Evidence coverage audit</h2>'+
+ line('Comparable census catchments',Object.keys(rings).length+' centres')+
+ line('Reviewed market profiles',Object.keys(profiles).length+' / '+rivals.length+' external centres')+
+ line('Reviewed ownership / management evidence',Object.keys(owners).length+' external centres')+
+ line('Municipal assessed parcels',Object.values(m.assessments?.sites||{}).flat().length)+
+ line('Municipal permit records',Object.values(m.permits?.sites||{}).flat().length)+
+ line('External centre coordinates',rivals.filter(r=>r.geo).length+' / '+rivals.length)+
+ '<h3>Highest-priority missing data</h3><p>Verified asset locations, detailed census age and income, dated leasing brochures, ownership interests and parcel-specific applications. Public-source coverage is not exhaustive; missing entries are not zero.</p><p>See the repository data audit for acquisition priorities and import methods.</p></section>'
 }

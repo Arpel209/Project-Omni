@@ -124,7 +124,7 @@ def refresh(data, today):
     readers = {'bonds': bonds}
     check = data['retail'].get('checked') or {}
     # Allow recovery on the next run after an error. Normal refresh is monthly.
-    if data['retail']['end'] != RETAIL_END or check.get('ok','')[:7] != today[:7]:
+    if data['retail']['end'] != RETAIL_END or (check.get('ok') or '')[:7] != today[:7]:
         readers['retail'] = read_retail
     for key, reader in readers.items():
         snapshot = data[key]
@@ -233,7 +233,10 @@ def main():
             raise SystemExit('Incomplete census coverage. No snapshot was replaced.')
         data['radius'] = result
     else:
-        refresh(data, datetime.now(ZoneInfo('America/Toronto')).date().isoformat())
+        today = datetime.now(ZoneInfo('America/Toronto')).date().isoformat()
+        refresh(data, today)
+        from municipal import refresh_municipal
+        refresh_municipal(data, today, fetch)
     if data != json.loads(DATA.read_text()):
         save(data)
 

@@ -9,7 +9,9 @@
     "calgaryPlanning": "https://data.calgary.ca/Business-and-Economic-Activity/Development-Permits/6933-unw5",
     "torontoParcels": "https://open.toronto.ca/dataset/property-boundaries/",
     "calgaryParcels": "https://data.calgary.ca/d/s8b3-j88p",
-    "buildings": "https://open.canada.ca/data/dataset/40e37a0f-1393-4e91-bd00-334dceb26e34"
+    "buildings": "https://open.canada.ca/data/dataset/40e37a0f-1393-4e91-bd00-334dceb26e34",
+    "censusGaf": "https://www12.statcan.gc.ca/census-recensement/2021/geo/aip-pia/attribute-attribs/index2021-eng.cfm?year=2021",
+    "calgaryAssessments": "https://data.calgary.ca/Government/Current-Year-Property-Assessments-Parcel-/4bsw-nn7w"
   },
   "bonds": {
     "checked": {
@@ -492,6 +494,3143 @@
           ]
         }
       ]
+    }
+  },
+  "marketProfiles": {
+    "southcentre-mall-calgary-ab": [
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/lease/retail/southcentre-retail",
+        "period": "2026-06-30",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1100000,
+          "visits": 6000000,
+          "stores": 169,
+          "parking": 4193,
+          "tradePopulation": 818000,
+          "tradeIncome": 181000,
+          "dwell": 62,
+          "spend": 195
+        },
+        "note": "Oxford leasing figures; rounded as published. Trade area is operator-defined; measurement periods for annual visits and shopper figures may differ."
+      }
+    ],
+    "hillcrest-mall-richmond-hill-on": [
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/lease/retail/hillcrest-mall",
+        "period": "2026-06-30",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 650000,
+          "visits": 6000000,
+          "stores": 127,
+          "parking": 2640,
+          "tradePopulation": 1330000,
+          "tradeIncome": 171000,
+          "dwell": 73,
+          "spend": 226
+        },
+        "note": "Oxford leasing figures; rounded as published. Trade area is operator-defined; measurement periods for annual visits and shopper figures may differ."
+      }
+    ],
+    "scarborough-town-centre-scarborough-on": [
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/lease/retail/scarborough-town-centre",
+        "period": "2026-06-30",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1600000,
+          "visits": 18000000,
+          "stores": 250,
+          "parking": 5796,
+          "tradePopulation": 2580000,
+          "tradeIncome": 162000,
+          "dwell": 69,
+          "spend": 240
+        },
+        "note": "Oxford leasing figures; rounded as published. Trade area is operator-defined; measurement periods for annual visits and shopper figures may differ."
+      },
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/news/oxford-properties-gta-shopping-centres-achieve-record-breaking-sales-in-2025",
+        "period": "2025",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "productivity": 1073
+        },
+        "note": "2025 ICSC results reported by Oxford on April 16, 2026. Reporting basis may differ from PMZ same-store productivity."
+      }
+    ],
+    "square-one-shopping-centre-mississauga-on": [
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/lease/retail/square-one-shopping-centre",
+        "period": "2026-06-30",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 2000000,
+          "visits": 22000000,
+          "stores": 330,
+          "parking": 8700,
+          "tradePopulation": 3980000,
+          "tradeIncome": 163000,
+          "dwell": 76,
+          "spend": 284
+        },
+        "note": "Oxford leasing figures; rounded as published. Trade area is operator-defined; measurement periods for annual visits and shopper figures may differ."
+      },
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/news/oxford-properties-gta-shopping-centres-achieve-record-breaking-sales-in-2025",
+        "period": "2025",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "productivity": 1396
+        },
+        "note": "2025 ICSC results reported by Oxford on April 16, 2026. Reporting basis may differ from PMZ same-store productivity."
+      }
+    ],
+    "yorkdale-shopping-centre-toronto-on": [
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/lease/retail/yorkdale-shopping-centre",
+        "period": "2026-06-30",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 2000000,
+          "visits": 18000000,
+          "stores": 270,
+          "parking": 8100,
+          "tradePopulation": 4950000,
+          "tradeIncome": 156000,
+          "dwell": 89,
+          "spend": 626
+        },
+        "note": "Oxford leasing figures; rounded as published. Trade area is operator-defined; measurement periods for annual visits and shopper figures may differ."
+      },
+      {
+        "provider": "Oxford Properties",
+        "source": "https://www.oxfordproperties.com/news/oxford-properties-gta-shopping-centres-achieve-record-breaking-sales-in-2025",
+        "period": "2025",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "productivity": 2368
+        },
+        "note": "2025 ICSC results reported by Oxford on April 16, 2026. Reporting basis may differ from PMZ same-store productivity."
+      }
+    ],
+    "cf-fairview-mall-toronto-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/5c260690c3987ac9/original/CF_1P_Fairview_Apr25.pdf#page=1",
+        "period": "2025-04",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 851662,
+          "cruArea": 400088,
+          "stores": 167,
+          "productivity": 1092,
+          "foodProductivity": 3293
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/202839e3-cd11-4dc4-938c-c1fed68bf29b/CF_1P_Fairview_Apr26.pdf#page=1",
+        "period": "2026-04",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 704414,
+          "cruArea": 367551,
+          "stores": 178,
+          "productivity": 1158,
+          "foodProductivity": 3375
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/3eab6b6e-a7d2-4a2f-b6d2-dec49224d438/Property-Materials-CF-Fairview-Mall-Oct-2026.pdf#page=2",
+        "period": "2026-10",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 704000,
+          "cruArea": 368000,
+          "stores": 178,
+          "productivity": 1184,
+          "foodProductivity": 3416,
+          "tradePopulation": 2500000,
+          "tradeIncome": 157000
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-masonville-place-london-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/8deb9e6d-c83a-4feb-a08e-b1595519dc9d/Property-Materials-CF-Masonville-Place-Oct-2026.pdf#page=2",
+        "period": "2026-10",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 579000,
+          "cruArea": 318000,
+          "stores": 153,
+          "productivity": 1240,
+          "foodProductivity": 3155,
+          "tradePopulation": 723000,
+          "tradeIncome": 122000
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-carrefour-laval-laval-qc": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/3b7d38f78ff8da8e/original/CF_1P_Carrefour_Jan26.pdf#page=1",
+        "period": "2026-01",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1012756,
+          "cruArea": 543548,
+          "stores": 236,
+          "productivity": 1197,
+          "foodProductivity": 3636
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/eee07cc6-3a5c-4ddc-90f7-36261913a452/CF_1P_Carrefour_Sept26.pdf#page=1",
+        "period": "2026-09",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1012649,
+          "cruArea": 543441,
+          "stores": 236,
+          "productivity": 1228,
+          "foodProductivity": 3542
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-sherway-gardens-etobicoke-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/f7604ce0-77fe-4e95-986b-da46237eecc5/CF_1P_Sherway_Mar26.pdf#page=1",
+        "period": "2026-03",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 852709,
+          "cruArea": 464421,
+          "stores": 202,
+          "productivity": 1339,
+          "foodProductivity": 3510,
+          "shopperIncome": 131358,
+          "dwell": 61
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-fairview-pointe-claire-pointe-claire-qc": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/afde79b2-9a20-43d0-823e-0c92f9c04220/CF_1P_FairviewPointeClaire_Apr26.pdf#page=1",
+        "period": "2026-04",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 837327,
+          "cruArea": 357336,
+          "stores": 170,
+          "productivity": 1008,
+          "foodProductivity": 2426,
+          "shopperIncome": 133199,
+          "dwell": 60
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-rideau-centre-ottawa-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/ca8a68e7-7b9f-4de0-a078-ee9b32756dcd/Property-Materials-CF-Rideau-Centre-Sept-2026-Spreads.pdf#page=2",
+        "period": "2026-09",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 897000,
+          "cruArea": 376000,
+          "stores": 174,
+          "productivity": 1174,
+          "foodProductivity": 3293
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-toronto-eaton-centre-toronto-on": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/58561e80-ffb9-4a63-b0bc-2dcc8cd802e0/CF_1P_TEC_Mar26.pdf#page=1",
+        "period": "2026-03",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1059189,
+          "cruArea": 529766,
+          "stores": 250,
+          "productivity": 1677,
+          "foodProductivity": 4160,
+          "shopperIncome": 123969,
+          "dwell": 58
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-richmond-centre-richmond-bc": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/asset/95ee26ee-0679-4bdf-9a10-e124178f8e5f/CF_1P_Richmond_Mar26.pdf#page=1",
+        "period": "2026-03",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "cruArea": 325674,
+          "stores": 191,
+          "productivity": 1485,
+          "foodProductivity": 3237
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-pacific-centre-vancouver-bc": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/2da60c10448bf9e/original/CF_1P_PacificCentre_Feb26.pdf#page=1",
+        "period": "2026-02",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 506459,
+          "cruArea": 201196,
+          "stores": 103,
+          "productivity": 1613,
+          "foodProductivity": 3718,
+          "shopperIncome": 127004,
+          "dwell": 36
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-market-mall-calgary-ab": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/37b628a4de0380a/original/CF_1P_MarketMall_Mar25.pdf#page=1",
+        "period": "2025-03",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 919430,
+          "cruArea": 383693,
+          "stores": 209,
+          "productivity": 1122,
+          "foodProductivity": 2504,
+          "shopperIncome": 147012,
+          "dwell": 56
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/635a5277452450cc/original/CF_1P_MarketMall_June25.pdf#page=1",
+        "period": "2025-06",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 919430,
+          "cruArea": 383693,
+          "stores": 209,
+          "productivity": 1157,
+          "foodProductivity": 2557,
+          "shopperIncome": 158615,
+          "dwell": 56
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "cf-chinook-centre-calgary-ab": [
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/7d4b40ce98719ac2/original/CF_1P_Chinook_Feb25.pdf#page=1",
+        "period": "2025-02",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1247472,
+          "cruArea": 563608,
+          "stores": 252,
+          "productivity": 1351,
+          "foodProductivity": 4289
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      },
+      {
+        "provider": "Cadillac Fairview",
+        "source": "https://assets.cadillacfairview.com/m/2c9143bd0a20311b/original/CF_1P_Chinook_Oct25.pdf#page=1",
+        "period": "2025-10",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1260843,
+          "cruArea": 563608,
+          "stores": 252,
+          "productivity": 1446,
+          "foodProductivity": 4030,
+          "shopperIncome": 158506,
+          "dwell": 65
+        },
+        "note": "Marketing snapshot as dated; sales reporting basis not reconciled to Primaris. CRU area is not necessarily the reporting-store denominator."
+      }
+    ],
+    "bramalea-city-centre-brampton-on": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/bramalea-shopping-centre/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 1490000,
+          "cruArea": 616966,
+          "stores": 306,
+          "parking": 6109,
+          "visits": 17000000,
+          "primaryPopulation": 606262,
+          "primaryIncome": 127805,
+          "secondaryPopulation": 393663,
+          "secondaryIncome": 183860
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      }
+    ],
+    "coquitlam-centre-coquitlam-bc": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/coquitlam-centre/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 940173,
+          "cruArea": 351888,
+          "stores": 187,
+          "parking": 4410,
+          "visits": 12420000,
+          "primaryPopulation": 186559,
+          "primaryIncome": 155102,
+          "secondaryPopulation": 884090,
+          "secondaryIncome": 141054
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      }
+    ],
+    "st-laurent-shopping-centre-ottawa-on": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/st-laurent-shopping-centre/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 793795,
+          "cruArea": 335108,
+          "stores": 171,
+          "parking": 3942,
+          "visits": 7500000,
+          "primaryPopulation": 412882,
+          "primaryIncome": 141017,
+          "secondaryPopulation": 505088,
+          "secondaryIncome": 140641
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      }
+    ],
+    "cambridge-centre-cambridge-on": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/cambridge-centre/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 723978,
+          "cruArea": 205963,
+          "parking": 3536,
+          "visits": 4000000,
+          "primaryPopulation": 155310,
+          "primaryIncome": 128415,
+          "secondaryPopulation": 500079,
+          "secondaryIncome": 130102
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      },
+      {
+        "provider": "Cambridge Centre",
+        "source": "https://www.cambridge-centre.com/leasing/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 720000,
+          "storesMinimum": 120
+        },
+        "note": "Mall site rounds building size and describes more than 120 stores/services; leasing listing reports 723,978 square feet."
+      }
+    ],
+    "bonnie-doon-shopping-centre-edmonton-ab": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/bonnie-doon-shopping-centre/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 490046,
+          "cruArea": 167559,
+          "stores": 99,
+          "parking": 2120,
+          "visits": 3200000,
+          "primaryPopulation": 95343,
+          "primaryIncome": 117796,
+          "secondaryPopulation": 336207,
+          "secondaryIncome": 148391
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      }
+    ],
+    "parkland-mall-red-deer-ab": [
+      {
+        "provider": "Morguard leasing",
+        "source": "https://www.morguardretailleasing.com/building/parkland-mall/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 479621,
+          "parking": 2586,
+          "visits": 3560000,
+          "primaryPopulation": 145138,
+          "primaryIncome": 136820,
+          "secondaryPopulation": 154900,
+          "secondaryIncome": 136451
+        },
+        "note": "Demographic source: Environics Analytics DemoStats Trends 2026, as published in this individual leasing listing. Other measurement dates unspecified. Total space may include office; primary and secondary boundaries not reconciled and must not be summed."
+      }
+    ],
+    "bower-place-red-deer-ab": [
+      {
+        "provider": "Bower Place",
+        "source": "https://bowerplace.com/leasing/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "glaMinimum": 532000,
+          "visitsMinimum": 4600000,
+          "storesMinimum": 100,
+          "dwellMinimum": 40
+        },
+        "note": "Published minimums, not precise observations. The mall identifies QuadReal as manager on its FAQ, not a title search."
+      }
+    ],
+    "niagara-pen-centre-st-catharines-on": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/pen-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 1100000,
+          "stores": 154,
+          "visitsMinimum": 7000000,
+          "radius10Population": 215945,
+          "tradePopulationMinimum": 450000
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "londonderry-mall-edmonton-ab": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/londonderry-mall",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 776749,
+          "stores": 163
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "st-albert-centre-st-albert-ab": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/st-albert-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 352661,
+          "stores": 79
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "intercity-shopping-centre-thunder-bay-on": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/intercity-shopping-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 456430,
+          "stores": 89,
+          "visits": 4600000,
+          "tradePopulationMinimum": 200000
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "northgate-shopping-centre-north-bay-on": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/northgate-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 514743,
+          "stores": 103,
+          "visits": 4000000,
+          "tradePopulationMinimum": 187300
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "st-vital-centre-winnipeg-mb": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/st-vital-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 897066,
+          "stores": 160
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "the-bay-centre-victoria-bc": [
+      {
+        "provider": "Leyad",
+        "source": "https://www.leyad.ca/projects/bay-centre",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 440411,
+          "stores": 75
+        },
+        "note": "Public owner portfolio listing; figures undated. Store/visitor definitions and measurement dates unconfirmed; excludes ambiguous traffic counts and unspecified population boundaries."
+      }
+    ],
+    "fairview-park-kitchener-on": [
+      {
+        "provider": "Westcliff",
+        "source": "https://westcliff.ca/wp-content/uploads/2025/07/FAIRVIEW-PARK-ENG.pdf#page=1",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 647877,
+          "cruArea": 203344,
+          "stores": 124,
+          "productivity": 734,
+          "foodProductivity": 2412,
+          "visits": 6000000,
+          "tradePopulationMinimum": 600000
+        },
+        "note": "Undated brochure, July 2025 URL path; 6M annual traffic. Separate February 2026 brochure reports 7.5M; measurement windows unknown."
+      },
+      {
+        "provider": "Westcliff",
+        "source": "https://westcliff.ca/wp-content/uploads/2026/02/Brochure_Fairview-Park_EN.pdf#page=1",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "gla": 647877,
+          "cruArea": 203344,
+          "stores": 124,
+          "productivity": 735,
+          "foodProductivity": 2412,
+          "visits": 7500000,
+          "tradePopulationMinimum": 600000
+        },
+        "note": "Undated brochure, February 2026 URL path; retain older published version separately. Do not compute growth from unspecified periods."
+      }
+    ],
+    "kingsway-mall-edmonton-ab": [
+      {
+        "provider": "Westcliff",
+        "source": "https://westcliff.ca/en/press-release/westcliff-continues-to-strengthen-its-national-presence-with-the-acquisition-of-kingsway-mall/",
+        "period": "2026-08-24",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 880049,
+          "storesMinimum": 160,
+          "visits": 7000000,
+          "productivity": 715,
+          "siteAcres": 41.8
+        },
+        "note": "Acquisition announcement; visitor count approximate. Westcliff acquisition confirmed by seller-side public statement."
+      },
+      {
+        "provider": "Westcliff",
+        "source": "https://westcliff.ca/en/building/kingsway-mall/",
+        "period": null,
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "totalSpace": 1000000,
+          "stores": 174,
+          "visits": 6600000,
+          "productivity": 715,
+          "parking": 3770
+        },
+        "note": "Website rounded surface area differs from acquisition release; not a GLA correction. Period unconfirmed."
+      }
+    ],
+    "dixie-outlet-mall-mississauga-on": [
+      {
+        "provider": "Applicant factum (National Bank of Canada)",
+        "source": "https://www.alvarezandmarsal.com/sites/default/files/canada/Factum%20of%20the%20Applicant%20-%2025-FEB-2026.pdf#page=5",
+        "period": "2025-Q3",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "occupancy": 91,
+          "siteAcres": 35,
+          "commercialTenants": 120
+        },
+        "note": "Applicant described approximately 120 commercial tenants, 91% net rentable area and approximately 35 acres. Not an audited rent roll or a current vacancy finding."
+      },
+      {
+        "provider": "Applicant factum (National Bank of Canada)",
+        "source": "https://www.alvarezandmarsal.com/sites/default/files/canada/Factum%20of%20the%20Applicant%20-%2025-FEB-2026.pdf#page=7",
+        "period": "2026-02-12",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "debtCAD": 156908879
+        },
+        "note": "Applicant stated outstanding obligations inclusive of accrued fees and interest, excluding enforcement costs. Historical claim, not current loan balance or independent valuation; maturity stated as September 13, 2023."
+      },
+      {
+        "provider": "Applicant factum (National Bank of Canada)",
+        "source": "https://www.alvarezandmarsal.com/sites/default/files/canada/Factum%20of%20the%20Applicant%20-%2025-FEB-2026.pdf#page=6",
+        "period": "2025",
+        "reviewed": "2027-01-01",
+        "metrics": {
+          "interestCAD": 11700000,
+          "cashAfterInterestCAD": -7800000
+        },
+        "note": "Approximate 2025 interest costs and hypothetical cash flow after paying all interest per applicant. This is not property NOI. Applicant reported environmental remediation concerns; verify current receiver documents."
+      }
+    ]
+  },
+  "marketProfilesReviewed": "2027-01-01",
+  "populationRadius": {
+    "checked": "2027-01-01",
+    "source": "https://www150.statcan.gc.ca/n1/en/catalogue/92-151-X",
+    "download": "https://data.source.coop/dataforcanada/d4c-datapkg-statistical/archive/statcan/geographic_attribute_file/2021_92-151_X.zip",
+    "sha256": "918aa8502d9d95b1ae5ce437ed9674e0977ec55977c08b8d01822a9dab6fe5da",
+    "censusYear": 2021,
+    "nationalControl": {
+      "blocks": 498786,
+      "areas": 57936,
+      "population": 36991981,
+      "dwellings": 14978941
+    },
+    "sites": {
+      "pmz-conestoga-mall": {
+        "centre": [
+          43.5,
+          -80.52
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 44812,
+            "dwellings": 18041,
+            "areas": 60,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 96640,
+            "dwellings": 40209,
+            "areas": 135,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 292444,
+            "dwellings": 117598,
+            "areas": 416,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-devonshire-mall": {
+        "centre": [
+          42.28,
+          -83
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 43579,
+            "dwellings": 17067,
+            "areas": 75,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 140364,
+            "dwellings": 55368,
+            "areas": 242,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 267120,
+            "dwellings": 107791,
+            "areas": 438,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-dufferin-mall": {
+        "centre": [
+          43.65601,
+          -79.43524
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 244906,
+            "dwellings": 115298,
+            "areas": 413,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 610485,
+            "dwellings": 309212,
+            "areas": 818,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 1347964,
+            "dwellings": 627266,
+            "areas": 1824,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-halifax-shopping": {
+        "centre": [
+          44.65,
+          -63.62
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 82164,
+            "dwellings": 38796,
+            "areas": 127,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 151963,
+            "dwellings": 74437,
+            "areas": 219,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 263879,
+            "dwellings": 121949,
+            "areas": 365,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-highstreet-shopping": {
+        "centre": [
+          49.05,
+          -122.38
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 32414,
+            "dwellings": 9615,
+            "areas": 46,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 66101,
+            "dwellings": 21525,
+            "areas": 95,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 147501,
+            "dwellings": 51769,
+            "areas": 221,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-kildonan-place": {
+        "centre": [
+          49.9,
+          -97.06
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 52107,
+            "dwellings": 19301,
+            "areas": 63,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 137753,
+            "dwellings": 56282,
+            "areas": 217,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 487317,
+            "dwellings": 201414,
+            "areas": 756,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-lansdowne-place": {
+        "centre": [
+          44.28,
+          -78.34
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 39521,
+            "dwellings": 17018,
+            "areas": 68,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 70524,
+            "dwellings": 30427,
+            "areas": 118,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 93106,
+            "dwellings": 39488,
+            "areas": 147,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-les-galeries": {
+        "centre": [
+          46.83,
+          -71.28
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 66111,
+            "dwellings": 33543,
+            "areas": 98,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 215913,
+            "dwellings": 113980,
+            "areas": 355,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 545019,
+            "dwellings": 266679,
+            "areas": 898,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-lime-ridge": {
+        "centre": [
+          43.22,
+          -79.86
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 100143,
+            "dwellings": 38345,
+            "areas": 174,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 246071,
+            "dwellings": 101896,
+            "areas": 428,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 452411,
+            "dwellings": 182187,
+            "areas": 728,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-medicine-hat": {
+        "centre": [
+          50.01,
+          -110.65
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 32172,
+            "dwellings": 13493,
+            "areas": 51,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 47814,
+            "dwellings": 20524,
+            "areas": 77,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 65439,
+            "dwellings": 27987,
+            "areas": 102,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-new-sudbury": {
+        "centre": [
+          46.52,
+          -80.95
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 26178,
+            "dwellings": 11253,
+            "areas": 46,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 51113,
+            "dwellings": 23227,
+            "areas": 88,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 98007,
+            "dwellings": 44243,
+            "areas": 162,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-orchard-park": {
+        "centre": [
+          49.88,
+          -119.44
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 36571,
+            "dwellings": 16914,
+            "areas": 50,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 96076,
+            "dwellings": 43962,
+            "areas": 122,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 152263,
+            "dwellings": 65252,
+            "areas": 182,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-oshawa-centre": {
+        "centre": [
+          43.89,
+          -78.88
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 64310,
+            "dwellings": 27079,
+            "areas": 112,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 157528,
+            "dwellings": 62761,
+            "areas": 273,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 327038,
+            "dwellings": 118200,
+            "areas": 480,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-park-place": {
+        "centre": [
+          49.7,
+          -112.84
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 28748,
+            "dwellings": 13093,
+            "areas": 54,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 73455,
+            "dwellings": 30959,
+            "areas": 124,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 103352,
+            "dwellings": 41927,
+            "areas": 154,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-peter-pond": {
+        "centre": [
+          56.73,
+          -111.38
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 15465,
+            "dwellings": 6005,
+            "areas": 31,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 34758,
+            "dwellings": 13196,
+            "areas": 60,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 68911,
+            "dwellings": 24782,
+            "areas": 108,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-place-dorleans": {
+        "centre": [
+          45.48,
+          -75.52
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 52334,
+            "dwellings": 20180,
+            "areas": 88,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 110644,
+            "dwellings": 40786,
+            "areas": 156,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 229270,
+            "dwellings": 86446,
+            "areas": 311,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-place-du": {
+        "centre": [
+          48.4,
+          -71.06
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 26718,
+            "dwellings": 13464,
+            "areas": 53,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 43294,
+            "dwellings": 21671,
+            "areas": 88,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 78204,
+            "dwellings": 36819,
+            "areas": 150,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-promenades-st-bruno": {
+        "centre": [
+          45.51,
+          -73.38
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 22810,
+            "dwellings": 9693,
+            "areas": 37,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 85114,
+            "dwellings": 34775,
+            "areas": 136,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 414853,
+            "dwellings": 173303,
+            "areas": 655,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-quinte-mall": {
+        "centre": [
+          44.18,
+          -77.4
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 34885,
+            "dwellings": 15293,
+            "areas": 57,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 47612,
+            "dwellings": 20681,
+            "areas": 74,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 59336,
+            "dwellings": 25447,
+            "areas": 92,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-regent-mall": {
+        "centre": [
+          45.94,
+          -66.66
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 25355,
+            "dwellings": 12221,
+            "areas": 37,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 44697,
+            "dwellings": 20632,
+            "areas": 75,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 76958,
+            "dwellings": 33682,
+            "areas": 123,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-southgate-shopping": {
+        "centre": [
+          53.49,
+          -113.51
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 49168,
+            "dwellings": 21094,
+            "areas": 88,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 134319,
+            "dwellings": 59499,
+            "areas": 231,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 631075,
+            "dwellings": 260753,
+            "areas": 900,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-stone-road": {
+        "centre": [
+          43.52,
+          -80.24
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 42013,
+            "dwellings": 17341,
+            "areas": 71,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 108446,
+            "dwellings": 43280,
+            "areas": 163,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 156786,
+            "dwellings": 60673,
+            "areas": 216,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-sunridge-mall": {
+        "centre": [
+          51.07,
+          -113.98
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 67597,
+            "dwellings": 23496,
+            "areas": 131,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 162792,
+            "dwellings": 58645,
+            "areas": 285,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 451773,
+            "dwellings": 184699,
+            "areas": 672,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-upper-canada": {
+        "centre": [
+          44.06,
+          -79.48
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 50401,
+            "dwellings": 17922,
+            "areas": 66,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 95059,
+            "dwellings": 32813,
+            "areas": 113,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 197319,
+            "dwellings": 67538,
+            "areas": 223,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-cataraqui": {
+        "centre": [
+          44.26,
+          -76.56
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 36308,
+            "dwellings": 15157,
+            "areas": 43,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 77130,
+            "dwellings": 33221,
+            "areas": 106,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 134483,
+            "dwellings": 58905,
+            "areas": 198,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "pmz-grant": {
+        "centre": [
+          49.85,
+          -97.17
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 64932,
+            "dwellings": 28743,
+            "areas": 112,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 180203,
+            "dwellings": 82921,
+            "areas": 312,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 536403,
+            "dwellings": 221766,
+            "areas": 835,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "west-edmonton-mall-edmonton-ab": {
+        "centre": [
+          53.52278,
+          -113.62306
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 68459,
+            "dwellings": 27922,
+            "areas": 109,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 139775,
+            "dwellings": 55074,
+            "areas": 205,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 400704,
+            "dwellings": 171812,
+            "areas": 584,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "metropolis-at-metrotown-burnaby-bc": {
+        "centre": [
+          49.226496,
+          -122.999904
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 119720,
+            "dwellings": 49108,
+            "areas": 166,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 281733,
+            "dwellings": 112993,
+            "areas": 376,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 848360,
+            "dwellings": 350925,
+            "areas": 1198,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "square-one-shopping-centre-mississauga-on": {
+        "centre": [
+          43.59306,
+          -79.64278
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 166737,
+            "dwellings": 62634,
+            "areas": 180,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 302925,
+            "dwellings": 108162,
+            "areas": 382,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 743791,
+            "dwellings": 261290,
+            "areas": 1000,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "bramalea-city-centre-brampton-on": {
+        "centre": [
+          43.716589,
+          -79.723921
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 93165,
+            "dwellings": 30673,
+            "areas": 134,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 203666,
+            "dwellings": 64563,
+            "areas": 289,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 728734,
+            "dwellings": 203895,
+            "areas": 781,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "yorkdale-shopping-centre-toronto-on": {
+        "centre": [
+          43.725599,
+          -79.452696
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 112538,
+            "dwellings": 43348,
+            "areas": 162,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 353649,
+            "dwellings": 140441,
+            "areas": 528,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 1518342,
+            "dwellings": 653604,
+            "areas": 2081,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "vaughan-mills-vaughan-on": {
+        "centre": [
+          43.8254861,
+          -79.5389778
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 50898,
+            "dwellings": 16895,
+            "areas": 51,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 148517,
+            "dwellings": 46297,
+            "areas": 127,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 577977,
+            "dwellings": 194728,
+            "areas": 605,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-chinook-centre-calgary-ab": {
+        "centre": [
+          50.99833,
+          -114.07389
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 41609,
+            "dwellings": 18481,
+            "areas": 65,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 149853,
+            "dwellings": 73916,
+            "areas": 242,
+            "missingBlocks": 2
+          },
+          {
+            "km": 10,
+            "population": 515644,
+            "dwellings": 230586,
+            "areas": 812,
+            "missingBlocks": 31
+          }
+        ]
+      },
+      "cf-market-mall-calgary-ab": {
+        "centre": [
+          51.08472,
+          -114.1561
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 49818,
+            "dwellings": 21332,
+            "areas": 84,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 150712,
+            "dwellings": 61982,
+            "areas": 247,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 588010,
+            "dwellings": 246918,
+            "areas": 829,
+            "missingBlocks": 20
+          }
+        ]
+      },
+      "quartier-dix30-brossard-qc": {
+        "centre": [
+          45.443031,
+          -73.43575
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 43377,
+            "dwellings": 17035,
+            "areas": 51,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 122881,
+            "dwellings": 48029,
+            "areas": 179,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 384426,
+            "dwellings": 160149,
+            "areas": 554,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-carrefour-laval-laval-qc": {
+        "centre": [
+          45.57,
+          -73.751
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 63491,
+            "dwellings": 26872,
+            "areas": 71,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 228611,
+            "dwellings": 91518,
+            "areas": 328,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 838101,
+            "dwellings": 337682,
+            "areas": 1277,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-toronto-eaton-centre-toronto-on": {
+        "centre": [
+          43.65389,
+          -79.38028
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 325691,
+            "dwellings": 185493,
+            "areas": 301,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 561181,
+            "dwellings": 297442,
+            "areas": 687,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 1275376,
+            "dwellings": 600424,
+            "areas": 1715,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "crossiron-mills-rocky-view-county-ab": {
+        "centre": [
+          51.205,
+          -113.99
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 457,
+            "dwellings": 146,
+            "areas": 2,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 2128,
+            "dwellings": 723,
+            "areas": 5,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 214345,
+            "dwellings": 67984,
+            "areas": 159,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "scarborough-town-centre-scarborough-on": {
+        "centre": [
+          43.776354,
+          -79.258279
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 108096,
+            "dwellings": 39512,
+            "areas": 126,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 316170,
+            "dwellings": 109600,
+            "areas": 421,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 956988,
+            "dwellings": 340265,
+            "areas": 1238,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "heartland-town-centre-mississauga-on": {
+        "centre": [
+          43.6144,
+          -79.694
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 77367,
+            "dwellings": 22455,
+            "areas": 106,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 192530,
+            "dwellings": 60576,
+            "areas": 245,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 739594,
+            "dwellings": 245239,
+            "areas": 930,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-fairview-mall-toronto-on": {
+        "centre": [
+          43.77778,
+          -79.34444
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 135042,
+            "dwellings": 52827,
+            "areas": 168,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 320136,
+            "dwellings": 122053,
+            "areas": 435,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 1250468,
+            "dwellings": 482242,
+            "areas": 1609,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "erin-mills-town-centre-mississauga-on": {
+        "centre": [
+          43.558509,
+          -79.712452
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 111797,
+            "dwellings": 35154,
+            "areas": 126,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 246502,
+            "dwellings": 77772,
+            "areas": 326,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 676043,
+            "dwellings": 225168,
+            "areas": 874,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "bayshore-shopping-centre-ottawa-on": {
+        "centre": [
+          45.34722,
+          -75.80694
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 53371,
+            "dwellings": 22511,
+            "areas": 76,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 113394,
+            "dwellings": 47225,
+            "areas": 171,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 421550,
+            "dwellings": 170178,
+            "areas": 602,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "coquitlam-centre-coquitlam-bc": {
+        "centre": [
+          49.279647,
+          -122.798544
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 96006,
+            "dwellings": 38125,
+            "areas": 119,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 176992,
+            "dwellings": 65386,
+            "areas": 224,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 351283,
+            "dwellings": 132157,
+            "areas": 444,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "southcentre-mall-calgary-ab": {
+        "centre": [
+          50.95278,
+          -114.06556
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 53240,
+            "dwellings": 22908,
+            "areas": 96,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 149327,
+            "dwellings": 61311,
+            "areas": 256,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 429587,
+            "dwellings": 177570,
+            "areas": 618,
+            "missingBlocks": 31
+          }
+        ]
+      },
+      "place-rosemere-rosemere-qc": {
+        "centre": [
+          45.63,
+          -73.82
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 53277,
+            "dwellings": 24303,
+            "areas": 90,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 129907,
+            "dwellings": 51166,
+            "areas": 193,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 392839,
+            "dwellings": 152455,
+            "areas": 583,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-richmond-centre-richmond-bc": {
+        "centre": [
+          49.167086,
+          -123.138328
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 115726,
+            "dwellings": 47883,
+            "areas": 120,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 203181,
+            "dwellings": 79939,
+            "areas": 255,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 465960,
+            "dwellings": 180511,
+            "areas": 680,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-masonville-place-london-on": {
+        "centre": [
+          43.02548,
+          -81.27874
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 58022,
+            "dwellings": 21360,
+            "areas": 52,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 153763,
+            "dwellings": 62296,
+            "areas": 165,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 346141,
+            "dwellings": 147353,
+            "areas": 478,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "st-vital-centre-winnipeg-mb": {
+        "centre": [
+          49.8286,
+          -97.1101
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 68872,
+            "dwellings": 28376,
+            "areas": 105,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 147391,
+            "dwellings": 59798,
+            "areas": 223,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 432886,
+            "dwellings": 180217,
+            "areas": 640,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "edmonton-city-centre-edmonton-ab": {
+        "centre": [
+          53.54361,
+          -113.49167
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 90951,
+            "dwellings": 51658,
+            "areas": 148,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 191337,
+            "dwellings": 97859,
+            "areas": 332,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 571455,
+            "dwellings": 245049,
+            "areas": 952,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "the-shops-at-pickering-city-centre-pickering-on": {
+        "centre": [
+          43.83552,
+          -79.0862
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 57202,
+            "dwellings": 20277,
+            "areas": 90,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 123371,
+            "dwellings": 41109,
+            "areas": 180,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 286746,
+            "dwellings": 92048,
+            "areas": 408,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "londonderry-mall-edmonton-ab": {
+        "centre": [
+          53.60194,
+          -113.44556
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 79110,
+            "dwellings": 28887,
+            "areas": 129,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 210826,
+            "dwellings": 79570,
+            "areas": 310,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 437030,
+            "dwellings": 183294,
+            "areas": 667,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "toronto-premium-outlets-halton-hills-on": {
+        "centre": [
+          43.57553,
+          -79.82996
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 1758,
+            "dwellings": 495,
+            "areas": 3,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 29762,
+            "dwellings": 8633,
+            "areas": 43,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 343676,
+            "dwellings": 103793,
+            "areas": 375,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "core-shopping-centre-calgary-ab": {
+        "centre": [
+          51.04667,
+          -114.06861
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 119281,
+            "dwellings": 67072,
+            "areas": 172,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 207895,
+            "dwellings": 106602,
+            "areas": 305,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 579995,
+            "dwellings": 253740,
+            "areas": 946,
+            "missingBlocks": 20
+          }
+        ]
+      },
+      "dixie-outlet-mall-mississauga-on": {
+        "centre": [
+          43.59306,
+          -79.57
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 64167,
+            "dwellings": 25529,
+            "areas": 105,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 197678,
+            "dwellings": 77865,
+            "areas": 293,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 650025,
+            "dwellings": 254801,
+            "areas": 868,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "outlet-collection-at-niagara-niagara-on-the-lake-on": {
+        "centre": [
+          43.1576,
+          -79.1724
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 7679,
+            "dwellings": 2859,
+            "areas": 9,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 43505,
+            "dwellings": 18842,
+            "areas": 70,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 227158,
+            "dwellings": 94565,
+            "areas": 366,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "place-vertu-saint-laurent-qc": {
+        "centre": [
+          45.498767,
+          -73.706631
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 70607,
+            "dwellings": 26980,
+            "areas": 95,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 211360,
+            "dwellings": 84763,
+            "areas": 292,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 1132522,
+            "dwellings": 497196,
+            "areas": 1779,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-pacific-centre-vancouver-bc": {
+        "centre": [
+          49.28339,
+          -123.117911
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 193506,
+            "dwellings": 113127,
+            "areas": 234,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 366556,
+            "dwellings": 194724,
+            "areas": 527,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 912115,
+            "dwellings": 409315,
+            "areas": 1399,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "st-albert-centre-st-albert-ab": {
+        "centre": [
+          53.6426,
+          -113.6237
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 54656,
+            "dwellings": 20874,
+            "areas": 81,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 74530,
+            "dwellings": 27975,
+            "areas": 103,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 197101,
+            "dwellings": 72156,
+            "areas": 267,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "the-bay-centre-victoria-bc": {
+        "centre": [
+          48.4251,
+          -123.3661
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 98831,
+            "dwellings": 53205,
+            "areas": 154,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 168883,
+            "dwellings": 84198,
+            "areas": 273,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 271643,
+            "dwellings": 124586,
+            "areas": 428,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-polo-park-winnipeg-mb": {
+        "centre": [
+          49.8838,
+          -97.199
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 67308,
+            "dwellings": 28042,
+            "areas": 132,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 177368,
+            "dwellings": 81262,
+            "areas": 310,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 546608,
+            "dwellings": 225195,
+            "areas": 886,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "hillcrest-mall-richmond-hill-on": {
+        "centre": [
+          43.85443,
+          -79.43463
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 92465,
+            "dwellings": 34691,
+            "areas": 127,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 222489,
+            "dwellings": 77730,
+            "areas": 243,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 654988,
+            "dwellings": 234375,
+            "areas": 723,
+            "missingBlocks": 0
+          }
+        ]
+      },
+      "cf-sherway-gardens-etobicoke-on": {
+        "centre": [
+          43.611294,
+          -79.558067
+        ],
+        "rings": [
+          {
+            "km": 3,
+            "population": 58230,
+            "dwellings": 23085,
+            "areas": 88,
+            "missingBlocks": 0
+          },
+          {
+            "km": 5,
+            "population": 218636,
+            "dwellings": 87883,
+            "areas": 317,
+            "missingBlocks": 0
+          },
+          {
+            "km": 10,
+            "population": 722036,
+            "dwellings": 290384,
+            "areas": 970,
+            "missingBlocks": 0
+          }
+        ]
+      }
+    }
+  },
+  "ownershipEvidence": {
+    "dixie-outlet-mall-mississauga-on": [
+      {
+        "date": "2026-03-02",
+        "role": "Registered owner at order date",
+        "entity": "SCREO I Dixie Outlet Mall Inc.",
+        "source": "https://www.alvarezandmarsal.com/sites/default/files/canada/Order%20%28Appointing%20Receiver%29%20of%20Justice%20Myers%2C%20dated%20March%202%2C%202026%2C%20as%20issued.pdf#page=1"
+      },
+      {
+        "date": "2026-03-02",
+        "role": "Beneficial owner at order date",
+        "entity": "SCREO I Dixie Outlet Mall L.P.",
+        "source": "https://www.alvarezandmarsal.com/sites/default/files/canada/Order%20%28Appointing%20Receiver%29%20of%20Justice%20Myers%2C%20dated%20March%202%2C%202026%2C%20as%20issued.pdf#page=1"
+      },
+      {
+        "date": "2026-03-02",
+        "role": "Court-appointed receiver",
+        "entity": "Alvarez & Marsal Canada Inc.",
+        "source": "https://www.alvarezandmarsal.com/DixieOutletMall"
+      }
+    ],
+    "bower-place-red-deer-ab": [
+      {
+        "date": null,
+        "role": "Manager, not title owner",
+        "entity": "QuadReal Property Group",
+        "source": "https://bowerplace.com/visit/"
+      }
+    ],
+    "fairview-park-kitchener-on": [
+      {
+        "date": "2024-12-02",
+        "role": "Announced acquirer",
+        "entity": "Westcliff",
+        "source": "https://westcliff.ca/en/press-release/westcliff-expands-canadian-portfolio-with-acquisition-of-fairview-park-in-kitchener/"
+      }
+    ],
+    "kingsway-mall-edmonton-ab": [
+      {
+        "date": "2026-08-24",
+        "role": "Announced acquirer",
+        "entity": "Westcliff",
+        "source": "https://westcliff.ca/en/press-release/westcliff-continues-to-strengthen-its-national-presence-with-the-acquisition-of-kingsway-mall/"
+      }
+    ],
+    "niagara-pen-centre-st-catharines-on": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "londonderry-mall-edmonton-ab": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "st-albert-centre-st-albert-ab": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "intercity-shopping-centre-thunder-bay-on": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "northgate-shopping-centre-north-bay-on": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "st-vital-centre-winnipeg-mb": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "the-bay-centre-victoria-bc": [
+      {
+        "date": null,
+        "role": "Listed in corporate portfolio; title unverified",
+        "entity": "Leyad",
+        "source": "https://www.leyad.ca/portfolio"
+      }
+    ],
+    "bramalea-city-centre-brampton-on": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/bramalea-shopping-centre/"
+      }
+    ],
+    "coquitlam-centre-coquitlam-bc": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/coquitlam-centre/"
+      }
+    ],
+    "st-laurent-shopping-centre-ottawa-on": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/st-laurent-shopping-centre/"
+      }
+    ],
+    "cambridge-centre-cambridge-on": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/cambridge-centre/"
+      }
+    ],
+    "bonnie-doon-shopping-centre-edmonton-ab": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/bonnie-doon-shopping-centre/"
+      }
+    ],
+    "parkland-mall-red-deer-ab": [
+      {
+        "date": null,
+        "role": "Leasing representative; title unverified",
+        "entity": "Morguard",
+        "source": "https://www.morguardretailleasing.com/building/parkland-mall/"
+      }
+    ]
+  },
+  "municipal": {
+    "assessments": {
+      "sites": {
+        "southcentre-mall-calgary-ab": [
+          {
+            "address": "100 ANDERSON RD SE",
+            "year": 2026,
+            "roll": "130152606",
+            "value": 283750000,
+            "landM2": 235520.7,
+            "class": "Non-Residential",
+            "type": "LI"
+          }
+        ],
+        "pmz-sunridge-mall": [
+          {
+            "address": "2525 36 ST NE",
+            "year": 2026,
+            "roll": "201517315",
+            "value": 163160000,
+            "landM2": 255000.0,
+            "class": "Non-Residential",
+            "type": "LI"
+          }
+        ],
+        "cf-market-mall-calgary-ab": [
+          {
+            "address": "3625 SHAGANAPPI TR NW",
+            "year": 2026,
+            "roll": "200151322",
+            "value": 503920000,
+            "landM2": 226900.0,
+            "class": "Non-Residential",
+            "type": "LI"
+          }
+        ],
+        "cf-chinook-centre-calgary-ab": [
+          {
+            "address": "6455 MACLEOD TR SW",
+            "year": 2026,
+            "roll": "202743258",
+            "value": 1038950000,
+            "landM2": 214923.6,
+            "class": "Non-Residential",
+            "type": "LI"
+          }
+        ]
+      },
+      "query": "https://data.calgary.ca/resource/4bsw-nn7w.json?%24select=roll_year%2Croll_number%2Caddress%2Cassessed_value%2Cassessment_class_description%2Cnr_assessed_value%2Cland_size_sm%2Cproperty_type&%24where=address+in+%28%273625+SHAGANAPPI+TR+NW%27%2C%27100+ANDERSON+RD+SE%27%2C%276455+MACLEOD+TR+SW%27%2C%272525+36+ST+NE%27%29&%24limit=1000",
+      "checked": {
+        "date": "2027-01-01",
+        "ok": "2027-01-01"
+      }
+    },
+    "permits": {
+      "sites": {
+        "cf-chinook-centre-calgary-ab": [
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2026-05107",
+            "applied": "2026-09-02",
+            "decision": "2026-10-09",
+            "category": "Signs - Discretionary Use",
+            "description": "NEW: SIGN - CLASS C & E (FREESTANDING SIGNS, DIGITAL MESSAGE SIGNS - 3, 3 YEARS)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2025-00877",
+            "applied": "2025-02-17",
+            "decision": "2025-09-04",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: RETAIL AND CONSUMER SERVICE (PARKING RECONFIGURATION, LAYBY AND CANOPY)",
+            "status": "Pending Release"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2024-05905",
+            "applied": "2024-08-13",
+            "decision": "2024-09-09",
+            "category": "Signs - Discretionary Use",
+            "description": "NEW: SIGN - CLASS A & E (DIRECTIONAL & DIGITAL MESSAGE SIGN - PARKADE SIGN)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2024-04391",
+            "applied": "2024-06-16",
+            "decision": "2024-07-23",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: RETAIL AND CONSUMER SERVICE (LANDSCAPING, SIDEWALK IMPROVEMENTS)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2024-01160",
+            "applied": "2024-02-20",
+            "decision": "2024-06-11",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: RETAIL AND CONSUMER SERVICE (PARKING & LANDSCAPE)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2023-03403",
+            "applied": "2023-05-25",
+            "decision": "2023-08-17",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: RETAIL AND CONSUMER SERVICE (PARKING, AND WALKWAY RECONFIGURATION, & REMOVAL OF BUILDING, LANDSCAPING AND WASTE AND RECYCLING ENCLOSURE)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2023-03102",
+            "applied": "2023-05-12",
+            "decision": "2023-06-09",
+            "category": "Signs - Discretionary Use",
+            "description": "NEW: SIGN - CLASS A & E (DIRECTIONAL & DIGITAL MESSAGE SIGN - PARKADE SIGN)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2022-02984",
+            "applied": "2022-05-02",
+            "decision": "2022-05-10",
+            "category": "Special Function Tents",
+            "description": "TEMPORARY USE: MARKET (GARDEN CENTRE) - MAY 21 TO AUGUST 19, 2022",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2022-02101",
+            "applied": "2022-03-28",
+            "decision": "2022-05-11",
+            "category": "Change of Use - Discretionary Use or Relaxations Required",
+            "description": "CHANGE OF USE: CAR WASH - MULTI-VEHICLE, AUTO SERVICE - MAJOR",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2021-2626",
+            "applied": "2021-04-19",
+            "decision": "2021-05-06",
+            "category": "Outdoor Cafe",
+            "description": "TEMPORARY USE: OUTDOOR CAFE (EXPIRES OCTOBER 31, 2021)",
+            "status": "Released"
+          },
+          {
+            "address": "6455 MACLEOD TR SW",
+            "permit": "DP2020-0792",
+            "applied": "2020-02-10",
+            "decision": "2020-02-24",
+            "category": "Change of Use - Discretionary Use or Relaxations Required",
+            "description": "CHANGE OF USE: RESTAURANT: FOOD SERVICE ONLY - SMALL, RETAIL AND CONSUMER SERVICE",
+            "status": "Released"
+          }
+        ],
+        "southcentre-mall-calgary-ab": [
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2026-02675",
+            "applied": "2026-05-07",
+            "decision": "2026-07-22",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: MULTI-USE COMMERCIAL (NEW ENTRANCE), NEW: SIGN - CLASS B (FASCIA SIGN)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2026-00933",
+            "applied": "2026-02-21",
+            "decision": "2026-03-31",
+            "category": "Temporary Structure",
+            "description": "TEMPORARY USE: RETAIL AND CONSUMER SERVICE (SEASONAL RETAIL OF PRODUCE), SIGN - CLASS B (FASCIA SIGN) - 5 YEARS",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2025-02441",
+            "applied": "2025-04-25",
+            "decision": null,
+            "category": "Temporary Structure",
+            "description": "TEMPORARY USE: RETAIL AND CONSUMER SERVICE (SEASONAL RETAIL OF PRODUCE), SIGN - CLASS B (FASCIA SIGN)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2023-03276",
+            "applied": "2023-05-19",
+            "decision": "2023-10-02",
+            "category": "Commercial - Other Areas",
+            "description": "ADDITION: INDOOR RECREATION FACILITY, CINEMA, DRINKING ESTABLISHMENT - LARGE, RESTAURANT: LICENSED (STAIR AND ELEVATOR)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2023-00339",
+            "applied": "2023-01-17",
+            "decision": null,
+            "category": "Change of Use - Permitted Use",
+            "description": "CHANGE OF USE: RETAIL AND CONSUMER SERVICE",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-05396",
+            "applied": "2022-07-29",
+            "decision": "2022-11-21",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "TEMPORARY USE: RETAIL AND CONSUMER SERVICE (OUTDOOR SKATING RINK ON EAST PARKADE FOR SHOPPING CENTRE - 2 YEARS)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-05017",
+            "applied": "2022-07-15",
+            "decision": null,
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: MULTI-USE COMMERCIAL (SKATING RINK & PARKING RECONFIGURATION)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-04761",
+            "applied": "2022-07-06",
+            "decision": null,
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: MULTI-USE COMMERCIAL (SKATING RINK & PARKING RECONFIGURATION)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-04156",
+            "applied": "2022-06-14",
+            "decision": null,
+            "category": "Special Function Tents",
+            "description": "TEMPORARY USE: SPECIAL FUNCTION - CLASS 1",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-03485",
+            "applied": "2022-05-18",
+            "decision": "2022-06-06",
+            "category": "Signs - Discretionary Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGNS - 6); SIGN - CLASS E (MESSAGE SIGNS - 4); EXTERIOR RENOVATIONS: MULTI-USE COMMERCIAL (REFURBISH BUILDING FACADE)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-03187",
+            "applied": "2022-05-09",
+            "decision": null,
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: PARKING LOT - STRUCTURE (TEMPORARY SKATING RINK & PARKING RECONFIGURATION)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2022-02554",
+            "applied": "2022-04-13",
+            "decision": "2022-06-03",
+            "category": "Signs - Discretionary Use",
+            "description": "NEW: SIGN - CLASS C & E (FREESTANDING SIGN, DIGITAL MESSAGE SIGN - MOTOR VEHICLE FUEL PRICE)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-6547",
+            "applied": "2021-09-14",
+            "decision": "2021-12-21",
+            "category": "Commercial - Other Areas",
+            "description": "NEW: LIQUOR STORE (1 BUILDING)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-4221",
+            "applied": "2021-06-10",
+            "decision": "2021-06-24",
+            "category": "Change of Use - Permitted Use",
+            "description": "CHANGE OF USE: TAKE OUT FOOD SERVICE",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-2989",
+            "applied": "2021-04-28",
+            "decision": "2021-06-01",
+            "category": "Temporary Structure",
+            "description": "TEMPORARY USE: RETAIL AND CONSUMER SERVICE (SEASONAL RETAIL OF PRODUCE), SIGN - CLASS B (FASCIA SIGN) - 5 YEARS",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-2838",
+            "applied": "2021-04-23",
+            "decision": null,
+            "category": "Temporary Structure",
+            "description": "TEMPORARY USE: RETAIL AND CONSUMER SERVICE (TEMPORARY STRUCTURE)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-1001",
+            "applied": "2021-02-17",
+            "decision": null,
+            "category": "Change of Use - Permitted Use",
+            "description": "CHANGE OF USE: RETAIL AND CONSUMER SERVICE",
+            "status": "Cancelled"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2021-0825",
+            "applied": "2021-02-09",
+            "decision": "2021-02-16",
+            "category": "Signs - Permitted Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGNS - 6)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2020-6304",
+            "applied": "2020-10-06",
+            "decision": "2020-10-13",
+            "category": "Signs - Permitted Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGNS - 5)",
+            "status": "Released"
+          },
+          {
+            "address": "100 ANDERSON RD SE",
+            "permit": "DP2020-5999",
+            "applied": "2020-09-24",
+            "decision": "2020-10-23",
+            "category": "Change of Use - With Change to Site Plan",
+            "description": "CHANGES TO SITE PLAN: MULTI-USE COMMERCIAL (CART STORAGE & PARKING)",
+            "status": "Released"
+          }
+        ],
+        "pmz-sunridge-mall": [
+          {
+            "address": "2525 36 ST NE",
+            "permit": "DP2025-06274",
+            "applied": "2025-11-06",
+            "decision": "2025-11-24",
+            "category": "Signs - Permitted Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGN)",
+            "status": "Released"
+          },
+          {
+            "address": "2525 36 ST NE",
+            "permit": "DP2023-01612",
+            "applied": "2023-03-15",
+            "decision": "2023-04-14",
+            "category": "Change of Use - Discretionary Use or Relaxations Required",
+            "description": "TEMPORARY USE: SEASONAL SALES AREA - 3 MONTHS",
+            "status": "Released"
+          },
+          {
+            "address": "2525 36 ST NE",
+            "permit": "DP2020-5228",
+            "applied": "2020-08-20",
+            "decision": "2020-09-11",
+            "category": "Signs - Permitted Use with Relaxation",
+            "description": "NEW: SIGN - CLASS D (CANOPY SIGN) - SIZE AND LOCATION",
+            "status": "Released"
+          }
+        ],
+        "cf-market-mall-calgary-ab": [
+          {
+            "address": "3625 SHAGANAPPI TR NW",
+            "permit": "DP2025-05995",
+            "applied": "2025-10-22",
+            "decision": null,
+            "category": "Signs - Permitted Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGN)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "3625 SHAGANAPPI TR NW",
+            "permit": "DP2025-04690",
+            "applied": "2025-08-13",
+            "decision": null,
+            "category": "Signs - Permitted Use",
+            "description": "NEW: SIGN - CLASS B (FASCIA SIGN)",
+            "status": "Cancelled"
+          },
+          {
+            "address": "3625 SHAGANAPPI TR NW",
+            "permit": "DP2022-01994",
+            "applied": "2022-03-22",
+            "decision": "2022-04-11",
+            "category": "Outdoor Cafe",
+            "description": "CHANGES TO SITE PLAN: OUTDOOR CAFE (SEASONAL EXPANSION OF FOOD COURT SEATING AREA)",
+            "status": "Released"
+          },
+          {
+            "address": "3625 SHAGANAPPI TR NW",
+            "permit": "DP2021-2561",
+            "applied": "2021-04-16",
+            "decision": "2021-04-30",
+            "category": "Outdoor Cafe",
+            "description": "TEMPORARY USE: OUTDOOR CAFE (TEMPORARY EXPANSION OF FOOD COURT SEATING AREA - EXPIRES OCTOBER 31, 2021)",
+            "status": "Released"
+          }
+        ]
+      },
+      "query": "https://data.calgary.ca/resource/6933-unw5.json?%24select=permitnum%2Caddress%2Ccategory%2Cdescription%2Cstatuscurrent%2Capplieddate%2Cdecisiondate&%24where=address+in+%28%273625+SHAGANAPPI+TR+NW%27%2C%27100+ANDERSON+RD+SE%27%2C%276455+MACLEOD+TR+SW%27%2C%272525+36+ST+NE%27%29+AND+applieddate+%3E%3D+%272020-01-01T00%3A00%3A00.000%27&%24order=applieddate+DESC&%24limit=1000",
+      "checked": {
+        "date": "2027-01-01",
+        "ok": "2027-01-01"
+      }
     }
   }
 }

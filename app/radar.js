@@ -43,8 +43,8 @@ const linkRival=r=>'<button onclick="openRival('+rivals.indexOf(r)+')">'+cleanHT
 function openRival(i){selectedRival=rivals[i].id;launch(0);$('dossier').scrollIntoView?.({block:'start'})}
 function launch(i){desk=i;show(14)}
 function radar(){
- const tabs=['Acquisitions','Leasing','Radius','Bay sites','Filings']
- return '<h1>Market radar</h1><div class="chips">'+tabs.map((n,i)=>'<button class="'+(desk===i?'chosen':'')+'" onclick="launch('+i+')">'+n+'</button>').join('')+'</div>'+[screenDeals,leasingDesk,nearby,bayDesk,filingDesk][desk]()
+ const tabs=['Acquisitions','Leasing','Radius','Bay sites','Filings','Evidence']
+ return '<h1>Market radar</h1><div class="chips">'+tabs.map((n,i)=>'<button class="'+(desk===i?'chosen':'')+'" onclick="launch('+i+')">'+n+'</button>').join('')+'</div>'+[screenDeals,leasingDesk,nearby,bayDesk,filingDesk,marketEvidenceDesk][desk]()
 }
 function rivalList(){
  const matches=rivals.filter(r=>(radarMode==='all'||(radarMode==='review'?leadSet.includes(r):radarMode==='closed'?r.signal<0:signals[r.id]?.[2].length))&&[r.name,r.province,r.record?.[0]||r.owner,r.id].join(' ').toLowerCase().includes(filterRadar.toLowerCase()))

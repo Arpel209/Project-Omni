@@ -191,3 +191,14 @@ for(let i=0;i<6;i++){
  assert.match(elements.view.innerHTML,/Executive workspaces/)
 }
 console.log('PASS six executive workspaces, mandate and property calculations, retailer footprint and role coverage')
+
+assert.equal(run('Object.keys(publicData.populationRadius.sites).length'),63)
+assert.equal(run('publicData.populationRadius.sites["pmz-dufferin-mall"].rings[1].population'),610485)
+assert.equal(run('publicData.municipal.assessments.sites["cf-chinook-centre-calgary-ab"][0].value'),1038950000)
+assert.match(run('propertyEvidence("dixie-outlet-mall-mississauga-on")'),/156,908,879/)
+assert.match(run('propertyEvidence("pmz-sunridge-mall")'),/163,160,000/)
+assert.equal(run('propertyEvidence("invalid-missing")'),'')
+assert.match(run('marketEvidenceDesk()'),/Comparable catchments/)
+assert.match(run('evidenceSearch="NO SUCH CENTRE";marketEvidenceDesk()'),/No matching centres/)
+assert.match(run('dataAuditPanel()'),/33 \/ 116/)
+console.log('PASS property evidence, public source coverage, missing data and comparable circles')
