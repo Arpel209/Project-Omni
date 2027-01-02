@@ -503,3 +503,11 @@ nav button.active:hover{color:var(--ink)}
 .execGenome{display:grid;grid-template-columns:1fr 1.3fr;gap:18px;align-items:start}.genomeRow{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}#genomeRows{max-height:650px;overflow:auto}#genomeDetail{min-width:0;border-left:1px solid var(--rule);padding-left:16px}
 .execNews{border-bottom:1px solid var(--rule);padding:10px 0}.execFooter{color:var(--muted);border-top:1px solid var(--rule);font-size:12px;margin-top:22px;padding-top:12px}
 @media(max-width:720px){.execTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.execSignals{grid-template-columns:1fr 1fr}.execSignal:last-child{grid-column:1/-1}.execSignal{padding:10px}.execSignal strong{font-size:14px}.execBrief{padding:10px}.execMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.execMetric{padding:10px}.execTiles{grid-template-columns:1fr}.execAsset{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));font-size:12px}.execAsset strong{font-size:13px}.execGenome{grid-template-columns:1fr}#genomeRows{max-height:340px}#genomeDetail{border-left:0;padding-left:0}.execTable td,.execTable th{padding:6px}.execRangeRow{gap:6px;font-size:13px}.execHeader h1{font-size:42px}.execRole{width:100%}#tabs>button{font-size:clamp(10px,3vw,14px)}}
+
+/* Prediction evidence: compact editorial ledger, shared semantic theme tokens. */
+.oracleAudit{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);margin:12px 0;font-variant-numeric:tabular-nums}
+.oracleAudit>div{padding:12px 14px;min-width:0}.oracleAudit>div+div{border-left:1px solid var(--rule)}
+.oracleAudit strong{display:block;font:700 clamp(19px,3vw,32px)/1.15 var(--body-type);margin:5px 0;overflow-wrap:anywhere}
+.oracleEmpty{border-left:3px solid var(--signal);padding:8px 12px;background:var(--surface)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+@media(max-width:380px){.oracleAudit{grid-template-columns:1fr}.oracleAudit>div+div{border-left:0;border-top:1px solid var(--rule)}}
