@@ -60,11 +60,18 @@ function newsSnapshot(issuerFeed=feeds.Primaris,propertyFeeds=signals,properties
 
 function newsPage(){
  return `<div class="newsMast"><h1>News</h1><p>Recent Primaris releases and Canadian retail property headlines.</p></div>
+ <details class="materialDesk" id="newsTimeline"><summary>Material event timeline</summary>${materialTimeline().events.map(materialEvidence).join('')||'<p>No recent material events in the saved sources.</p>'}</details>
  <div class="chips newsFilters" role="group" aria-label="Filter news">
  ${Object.entries(newsFilters).map(([key,label])=>`<button type="button" aria-pressed="${key===newsFilter}" onclick="filterNews('${key}')">${label}</button>`).join('')}
  </div>
- <details class="materialDesk" open><summary>Material event timeline</summary>${materialTimeline().events.map(materialEvidence).join('')||'<p>No recent material events in the saved sources.</p>'}</details>
  <small id="newsCoverage" role="status"></small><div id="newsStories"></div>${marketNews()}`
+}
+
+function openMaterialTimeline(){
+ show(15)
+ const timeline=$('newsTimeline')
+ timeline.open=true
+ timeline.querySelector('summary').focus()
 }
 
 function filterNews(topic){

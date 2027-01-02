@@ -15,10 +15,10 @@ function materialTimeline(ledger=materialEvents,issuerFeed=feeds.Primaris,now=ne
  return {events,checked:issuerFeed?.[0],lastSuccess:issuerFeed?.[1]}
 }
 
-function materialEvidence(event){
+function materialEvidence(event,className=''){
  const esc=cleanHTML
- return `<article class="materialItem"><div class="materialMeta"><time datetime="${esc(event.published)}">${esc(event.published)}</time>
- <span>${esc(event.category)}</span><span>${esc(event.status)}</span>
+ return `<article class="materialItem${className?' '+className:''}"><div class="materialMeta"><time datetime="${esc(event.published)}">${esc(event.published)}</time>
+ <span>${esc(event.category)}</span><span class="materialStatus">${esc(event.status)}</span>
  ${event.watchDate?`<span>Issuer expected by <time datetime="${esc(event.watchDate)}">${esc(event.watchDate)}</time></span>`: ''}</div>
  <h3>${esc(event.headline)}</h3>${event.detail?`<p>${esc(event.detail)}</p>`:''}
  <div class="materialSources">${event.sources.map(([label,url])=>publicLink(url,label)).join('')}</div></article>`
@@ -28,14 +28,20 @@ function materialBrief(){
  const {events,checked,lastSuccess}=materialTimeline()
  const upcoming=events.filter(event=>event.watchDate)
  const recent=events.filter(event=>!event.watchDate).slice(0,3)
- const latest=[...recent,...upcoming.sort((a,b)=>a.watchDate.localeCompare(b.watchDate)).slice(0,1)]
+ const [lead,...updates]=recent
+ const [watch]=upcoming.sort((a,b)=>a.watchDate.localeCompare(b.watchDate))
  const freshness=!lastSuccess?'No successful collection':checked!==lastSuccess?'Refresh failed · last success '+lastSuccess:
   (Date.now()-Date.parse(lastSuccess)>7*864e5?'Stale · last success ':'Last success ')+lastSuccess
  return `<section class="materialDesk" aria-labelledby="materialHeading">
  <div class="materialHeader"><div><h2 id="materialHeading">Material developments</h2>
  <small>Issuer feed · ${cleanHTML(freshness)} · evidence reviewed ${cleanHTML(materialEvents.reviewed)}</small></div>
- <button type="button" class="jump" onclick="show(15)">Full timeline →</button></div>
- <div class="materialGrid">${latest.length?latest.map(materialEvidence).join(''):'<p>No recent material events in the saved sources.</p>'}</div></section>`
+ <button type="button" class="jump" onclick="openMaterialTimeline()">Full timeline →</button></div>
+ <div class="materialGrid">
+ ${lead?materialEvidence(lead,'materialLead'):''}
+ ${watch?materialEvidence(watch,'materialWatch'):''}
+ ${!lead&&!watch?'<p>No recent material events in the saved sources.</p>':''}
+ </div>
+ ${updates.length?`<details class="materialMore"><summary>More reviewed developments</summary><div class="materialGrid">${updates.map(event=>materialEvidence(event)).join('')}</div></details>`:''}</section>`
 }
 
 function propertyMaterial(id){

@@ -9,7 +9,7 @@ function inspect(i){insightTab=i;show(13)}
 function insights(){
  return '<h1>Research desk</h1><div class="chips">'+sections.map((s,i)=>'<button class="'+(i===insightTab?'chosen':'')+'" onclick="inspect('+i+')">'+s+'</button>').join('')+'</div>'+[scoreboard,exposure,thesis,deals,peers][insightTab]()
 }
-const sourceLink=(url,label)=>'<a target="_blank" rel="noopener" href="'+cleanHTML(url)+'">'+cleanHTML(label)+' ↗</a>'
+const sourceLink=(url,label)=>'<a class="sourceLink" target="_blank" rel="noopener" href="'+cleanHTML(url)+'">'+cleanHTML(label)+'</a>'
 const pct=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(1)+'%':'—'
 const pp=n=>Number.isFinite(n)?(n>0?'+':'')+n.toFixed(1)+' pp':'—'
 const delta=(x,y)=>y&&Number.isFinite(x)?100*(x/y-1):null

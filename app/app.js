@@ -14,12 +14,12 @@ const current=()=>assets.find(a=>a.id===selected)
 function openAsset(id){selected=id;show(2)}
 const navNames=['Company','Portfolio','Asset','Sources','Notes','Map','NAV','Watch','People','Filings','Forecast','Health','Tenants','Insights','Radar','News','Floor plans','Executive']
 const mainTabs=[0,17,14,13]
-const navGroups=[['Properties',[1,2,16,12,5]],['Research',[15,7,9,8,3]],['Analysis',[6,10,4,11]]]
+const navGroups=[['Properties',[1,2,16,12,5]],['Markets',[15,9,6,10]],['Reference',[8,3,7,11,4]]]
 function renderNavigation(tab){
  const item=i=>`<button ${i===tab?'class="active" aria-current="page"':''} onclick="show(${i})">${navNames[i]}</button>`
  const secondary=!mainTabs.includes(tab)
  $('tabs').innerHTML=mainTabs.map(item).join('')+
- `<button id="moreTabs" class="${secondary?'active':''}" aria-label="More pages${secondary?', current page '+navNames[tab]:''}" aria-controls="extraTabs" aria-expanded="false" onclick="togglePages()">${secondary?navNames[tab]:'More'}<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
+ `<button id="moreTabs" class="${secondary?'active':''}" aria-label="More pages${secondary?', current page '+navNames[tab]:''}" aria-controls="extraTabs" aria-expanded="false" onclick="togglePages()">More<svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button>
  <div id="extraTabs">${navGroups.map(([name,ids])=>`<div role="group" aria-label="${name}"><small>${name}</small>${ids.map(item).join('')}</div>`).join('')}</div>`
 }
 function togglePages(open=$('moreTabs').getAttribute('aria-expanded')!=='true'){
@@ -38,10 +38,8 @@ function show(tab=0){
  const fromNav=document.activeElement&&$('tabs').contains(document.activeElement)
  renderNavigation(tab)
  let viewContent=[company,compare,profile,documents,research,atlas,valuationDesk,monitor,peoplePage,filings,forecast,health,tenants,insights,radar,newsPage,floorPlansPage,executivePage][tab]()
- if(tab===9)viewContent=viewContent.replace('<h1>Filing comparison</h1>','<h1>Filing comparison</h1>'+marketFilings())
  if(tab===11)viewContent=viewContent.replace('<h2>Automated sitemap coverage</h2>',line('TMX market feed',marketStatus())+'<h2>Automated sitemap coverage</h2>')
- $('view').innerHTML=(tab===0||tab===15||tab===17?'':'<em>PMZ.UN　/　Q3 2026 + transaction updates</em>')+viewContent
- $("tabs").setAttribute?.("aria-label","Research navigation")
+ $('view').innerHTML=viewContent
  if(tab===6)updateNAV()
  if(tab===7)feedRows()
  if(tab===9)positionFilingTrend()
@@ -50,7 +48,7 @@ function show(tab=0){
  if(tab===15)renderNews()
  if(fromNav){
   const currentTab=$('tabs').querySelector('[aria-current]')
-  ;(currentTab.offsetWidth?currentTab:$('moreTabs')).focus({preventScroll:true})
+  ;(currentTab?.offsetWidth?currentTab:$('moreTabs')).focus({preventScroll:true})
  }
  window.scrollTo(0,0)
 }

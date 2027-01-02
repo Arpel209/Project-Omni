@@ -78,11 +78,11 @@ function companyQuote(){
   symbol:'TSX:PMZ.UN',width:'100%',colorTheme:darkTheme()?'dark':'light',
   isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'
  }))
- return `<iframe title="PMZ.UN delayed TSX quote" referrerpolicy="no-referrer"
+ return `<div class="quoteSources">${close}
+ <a href="${companyQuotePage}" target="_blank" rel="noopener noreferrer">TradingView · Delayed TSX quote</a></div>
+ <iframe title="PMZ.UN delayed TSX quote" referrerpolicy="no-referrer"
  sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
- src="${companyQuoteOrigin}/embed-widget/single-quote/?locale=en#${config}" width="304" height="126"></iframe>
- <div class="quoteSources"><a href="${companyQuotePage}" target="_blank" rel="noopener noreferrer">TradingView · Delayed TSX quote</a>
- ${close}</div>`
+ src="${companyQuoteOrigin}/embed-widget/single-quote/?locale=en#${config}" width="304" height="126"></iframe>`
 }
 
 function refreshCompanyQuote(){
@@ -151,12 +151,12 @@ function investorOverview(){
  </form>
  <small>The quote widget updates separately. Yield annualizes the reviewed monthly declaration of $${declaredDistribution.monthlyCad.toFixed(4)} per unit. ${sourceLink(declaredDistribution.sources[0][1],'Issuer distribution declaration')}</small></details>
  </div>
+ <aside class="investorQuotePanel"><h3>PMZ.UN market quote</h3><div id="companyQuote">${companyQuote()}</div></aside>
  <div class="investorFundamentals">
  <button type="button" onclick="readMetric(3453)"><span>Q3 AFFO per unit</span><b>${display(3453,d.affo)}</b><small>${pct(delta(d.affo,series[3453][3]))} year over year · explore history →</small></button>
  <button type="button" onclick="readMetric(3451)"><span>Q3 distribution / AFFO</span><b>${d.payout.toFixed(1)}%</b><small>${series[3451].at(-1).toFixed(1)}% of FFO · explore FFO payout →</small></button>
  <button type="button" onclick="execSetTab(4);$('refinancingHeading').scrollIntoView({block:'start'})"><span>Debt due 2027–29</span><b>${moneyM(d.maturities)}</b><small>${series[3455].at(-1).toFixed(1)}× net debt / EBITDA · see maturities →</small></button>
  </div>
- <aside class="investorQuotePanel"><h3>PMZ.UN market quote</h3><div id="companyQuote">${companyQuote()}</div></aside>
  <div class="investorLinks"><button class="jump" onclick="show(9)">Historical price and filings →</button>
  <button class="jump" onclick="inspect(4)">Compare REIT peers →</button>
  ${sourceLink('https://finance.yahoo.com/quote/PMZ-UN.TO/','Yahoo Finance')}
@@ -172,44 +172,44 @@ function company(){
  return `<div class="mast companyMast"><h1>Primaris REIT</h1></div>
  ${materialBrief()}
  ${investorOverview()}
- ${marketPeers()}
  <div class="edition">
  <section class="leadStory">
- <small>01　/　EARNINGS　　Q3 2026 vs Q3 2025</small>
- <h2>FFO grew ${d.total.toFixed(1)}%.<br>What did each unit gain?</h2>
+ <small>Q3 2026 vs Q3 2025</small>
+ <h2>FFO per unit growth</h2>
  <div class="answer">${pct(d.unit)}</div>
  <p>The diluted unit count rose ${d.units.toFixed(1)}%, so each unit captured less of the growth in operating earnings.</p>
  ${chartRows.map(([label,v,n])=>`<div class="growthRow"><div>${label}<small>${n}</small></div><i><i style="width:${100*v/max}%"></i></i><strong>${pct(v)}</strong></div>`).join('')}
  <small>FFO = funds from operations. Units are weighted averages.</small>
  <a href="${reports['2026Q3']}#page=64" target="_blank" rel="noopener">Check the reported figures ↗</a>
  </section>
- <section class="reportSide"><em>02　/　Leasing</em><h2>The occupancy gap narrowed</h2>
+ <section class="reportSide"><h2>Occupancy and leasing</h2>
  <p>From ${d.prior.toFixed(1)} to ${d.gap.toFixed(1)} percentage points in one quarter. More space was occupied, while the committed share slipped.</p>
  ${occupancyPlot()}
  <div class="keyrow"><button onclick="readMetric(3437)">Committed <b>${series[3437][7]}%</b></button><button onclick="readMetric(3436)">In place <b>${series[3436][7]}%</b></button></div>
  <small>Next check · Does committed space convert to occupied space without further erosion in commitments?</small>
  <button class="jump" onclick="launch(3)">Track former Bay sites →</button></section></div>
  <div class="edition">
- <section><em>03　/　Next earnings test</em><h2>What Q4 needs to deliver</h2>
+ <section><h2>Q4 FFO needed to meet 2026 guidance</h2>
  <b>${dollars(d.low)} – ${dollars(d.high)}</b>
  <p>Approximate Q4 FFO per unit needed to reach 2026 guidance of $1.83–$1.88. The first three quarters add to ${dollars(d.ytd)}.</p>
  <div class="quarters">${[...series[3450].slice(5),d.low].map((v,i)=>`<div style="height:${v*150}px">Q${i+1}<small>${dollars(v)}</small></div>`).join('')}</div>
  <small>Striped bar shows the lower threshold. Rounded quarterly figures and changing unit counts limit precision.</small>
  <button class="jump" onclick="show(9)">Compare filings →</button></section>
- <section><em>04　/　Portfolio</em><h2>Which malls gained ground?</h2>
+ <section><h2>Mall sales productivity</h2>
  <p>Same-store sales productivity rose at ${rows.filter(r=>r[1]>0).length} of ${rows.length} comparable malls in the year to August 2026. The gap between the strongest and weakest was ${(best[1]-worst[1]).toFixed(1)} points.</p>
  ${rows.slice(0,3).concat(rows.slice(-3)).map(([a,n])=>`<button class="swing" onclick="openAsset('${a.id}')">${a.name}<i><i style="width:${Math.abs(n)*50/largest}%;${n<0?'right:50%;background:var(--down)':'left:50%'}"></i></i><strong>${pct(n)}</strong></button>`).join('')}
  <button class="jump" onclick="scoreBy='growth';inspect(0)">Rank every comparable mall →</button></section></div>
- <div class="edition"><section><em>05　/　Acquisition watch</em><h2>Which owners could sell?</h2><p>Ranked for seller research. Compare annual CRU sales with the $100M hurdle. No verified Primaris bids in this review.</p>
- ${leadSet.slice(0,3).map((r,i)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>0${i+1}　${r.name}<small>${r.record[0]}</small><small>${dealSummary(r)}</small></div>→</button>`).join('')}
+ <div class="edition"><section><h2>Acquisition watch</h2><p>Ranked for seller research. Compare annual CRU sales with the $100M hurdle. No verified Primaris bids in this review.</p>
+ ${leadSet.slice(0,3).map((r)=>`<button class="line" onclick="openRival(${rivals.indexOf(r)})"><div>${r.name}<small>${r.record[0]}</small><small>${dealSummary(r)}</small></div>→</button>`).join('')}
  <button class="jump" onclick="launch(0)">Open acquisition radar →</button></section>
- <section><em>06　/　Source updates</em><h2>What changed?</h2>
+ <section><h2>Source monitoring</h2>
  <button class="jump" onclick="show(15)">Browse recent news →</button>${dailyContext()}${signalInbox()}<button class="jump" onclick="show(11)">Check data freshness →</button></section></div>
- <div class="edition"><section id="chart">${historyPanel()}</section><section id="companyDebt"><em>07　/　Debt maturities · Sep 2026</em><h2>2030 is the largest single year shown</h2>
+ <div class="edition"><section id="chart">${historyPanel()}</section><section id="companyDebt"><h2>Debt maturities</h2><small>September 2026 schedule · largest bucket in 2030</small>
  ${companyMaturities.map(([year,v])=>`<div class="swing">${year}<i><i style="left:0;width:${v/5.5}%"></i></i><strong>$${v.toFixed(1)}M</strong></div>`).join('')}
  <p>Another $685M falls due after 2030. Remaining 2026 maturities were $0.97M at quarter-end.</p>
  ${line('Debt principal','$2.165B')+line('Liquidity','$873.2M')+line('Net debt / EBITDA','5.7×')+line('Weighted rate · term','5.10% · 3.3 yrs')}</section></div>
  ${peers()}
+ ${marketPeers()}
  ${footprint()}
  <details><summary>Company facts and guidance · Q3 2026</summary>
  ${line('Investment property','$5.24B')+line('NAV per unit','$21.52')+line('Unencumbered assets','$4.9B')+line('Same-property cash NOI growth','+3.1%')+line('Renewal rent spread','+12.7%')+line('CRU deals','130 · 274k ft²')+line('Operating cost recovery','81.5%')}

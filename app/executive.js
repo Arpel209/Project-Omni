@@ -75,7 +75,7 @@ function execValueRows(){
  }).sort((a,b)=>(b.upside??-1)-(a.upside??-1))
 }
 function execBriefItems(){
- const values=execValueRows(),worst=ranked('growth').filter(([a])=>!a.exit).at(-1),leader=oracleRows('review')[0],p=investorStats(execPrice()),yieldRow=execMarket()
+ const worst=ranked('growth').filter(([a])=>!a.exit).at(-1),leader=oracleRows('review')[0],p=investorStats(execPrice()),yieldRow=execMarket()
  const stories=newsSnapshot().stories
  return [
   ['Strategy','Occupancy needs '+(96-series[3436].at(-1)).toFixed(1)+' pp to reach the 96% outlook','Q3 baseline · target for 2027–29','execSetTab(1)'],
@@ -85,15 +85,15 @@ function execBriefItems(){
   ['Source update',stories[0]?.title||'No recent headline in captured sources',stories[0]?.date||'No recent data','show(15)']
  ]
 }
-function execBrief(compact=false){
+function execBrief(){
  const content=execBriefItems().map(([kind,title,note,action])=>'<button class="execSignal" onclick="'+action+'"><small>'+execEsc(kind)+'</small><strong>'+execEsc(title)+'</strong><span>'+execEsc(note)+' →</span></button>').join('')
- return '<div class="execBrief '+(compact?'execCompact':'')+'"><div class="row"><h2>Executive intelligence</h2><small>News snapshot '+execDate()+' · financials Q3 2026</small></div><div class="execSignals">'+content+'</div>'+(compact?execJump('Open executive command centre','execSetTab(0)'):'')+'</div>'
+ return '<div class="execBrief"><div class="row"><h2>Decision brief</h2><small>News snapshot '+execDate()+' · financials Q3 2026</small></div><div class="execSignals">'+content+'</div></div>'
 }
 function execCommand(){
- const p=investorStats(execPrice()),v=execValueRows(),portfolio=shopAssets.filter(a=>!a.exit)
+ const p=investorStats(execPrice()),portfolio=shopAssets.filter(a=>!a.exit)
  return execBrief()+ '<div class="execMetrics">'+execPill('FFO/unit YoY',pct(delta(series[3450].at(-1),series[3450][3])))+execPill('2027 P/FFO',p.forwardMultiple.toFixed(1)+'×')+execPill('Tracked malls',portfolio.length)+execPill('External universe',rivals.length)+'</div><small>'+execMarketBasis()+' · tracked malls excludes announced exits; not a confirmed current portfolio count.</small>'+
- execPanel('2030 trajectory',execTrajectory())+execPanel('2030 and 2035 operating scenarios',execScenarioComparison())+execPanel('Management outlook',execTargets())+
- '<div class="execTiles">'+execWorkspaces.slice(1).map((n,i)=>'<button onclick="execSetTab('+(i+1)+')"><strong>'+n+'</strong><span>'+['Operating performance and latent value','Owner research and transaction evidence','Retail footprint and expansion leads','Debt, capital allocation and valuation','Legal, governance and source health'][i]+' →</span></button>').join('')+'</div>'
+ execPanel('2030 and 2035 operating scenarios',execScenarioComparison())+
+ execPanel('Management outlook',execTargets()+'<details><summary>2030 FFO trajectory</summary>'+execTrajectory()+'</details>')
 }
 let execPortfolioSort='upside'
 function execPortfolioRows(){

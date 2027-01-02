@@ -24,7 +24,7 @@ with sync_playwright() as p:
         page.goto(os.getenv('OMNI_TEST_URL') or (root/'Omni.html').as_uri())
         assert page.locator("#view input:visible").count()==0
         assert page.get_by_role('heading', name='Material developments', exact=True).is_visible()
-        assert 'Closing to verify' in page.locator('.materialGrid').inner_text()
+        assert 'Closing to verify' in page.locator('.materialDesk > .materialGrid').inner_text()
         page.get_by_role('button',name='Full timeline →').focus()
         page.keyboard.press('Enter')
         assert page.get_by_text('Material event timeline',exact=True).is_visible()
@@ -352,5 +352,58 @@ with sync_playwright() as p:
                 page.select_option('[aria-label="Earlier filing"]','2022Q1')
                 assert '10,000' in page.inner_text('#view')
         assert not errors,errors
+    # Guard against clipped navigation and intersecting interactive targets across editions.
+    page=browser.new_page(reduced_motion='reduce')
+    page.route('https://**/*',lambda route: route.abort())
+    page.goto(os.getenv('OMNI_TEST_URL') or (root/'Omni.html').as_uri())
+    control_geometry = """
+        () => {
+          const controls = [...document.querySelectorAll('#tabs button, #view button, #view a[href]')]
+          const visible = controls.filter(control => {
+            for (let parent = control.parentElement; parent; parent = parent.parentElement) {
+              if (parent.matches('details:not([open])') &&
+                  !parent.querySelector(':scope > summary')?.contains(control)) return false
+            }
+            return getComputedStyle(control).visibility === 'visible'
+          })
+          const rectangles = visible.flatMap(control => [...control.getClientRects()]
+            .filter(rect => rect.width && rect.height).map(rect => ({control, rect})))
+          rectangles.sort((a, b) => a.rect.top - b.rect.top)
+          const label = control => control.textContent.trim().slice(0, 50)
+          for (let i = 0; i < rectangles.length; i++) {
+            const {control, rect} = rectangles[i]
+            const nav = control.closest('#tabs')
+            if (nav && control.scrollWidth > control.clientWidth + 1) return 'Clipped: ' + label(control)
+            for (let j = i + 1; j < rectangles.length && rectangles[j].rect.top < rect.bottom - 2; j++) {
+              const {control: other, rect: next} = rectangles[j]
+              if (control === other || control.contains(other) || other.contains(control) ||
+                  nav !== other.closest('#tabs')) continue
+              if (Math.min(rect.right, next.right) - Math.max(rect.left, next.left) > 2)
+                return 'Overlapping controls: ' + label(control) + ' / ' + label(other)
+            }
+          }
+          return ''
+        }
+    """
+    for width in (320, 360, 768, 1024, 1440):
+        page.set_viewport_size({'width':width,'height':850})
+        for edition in ('meridian','obsidian','blueprint','folio','copper'):
+            page.select_option('#themeChoice',edition)
+            for route in range(18):
+                page.evaluate('(route)=>show(route)',route)
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(edition,width,route)
+                collision=page.evaluate(control_geometry)
+                assert not collision,(edition,width,route,collision)
+            page.evaluate('show(0)')
+            for summary in ('More reviewed developments','Recalculate with a newer price'):
+                page.get_by_text(summary,exact=True).click()
+            assert not page.evaluate(control_geometry),(edition,width,'open Company disclosures')
+            if width < 1024:
+                page.locator('#moreTabs').click()
+                assert page.locator('#extraTabs').get_by_role('button',name='Floor plans',exact=True).is_visible()
+                assert not page.evaluate(control_geometry),(edition,width,'expanded navigation')
+                page.keyboard.press('Escape')
+                assert page.locator('#moreTabs').evaluate('el=>document.activeElement===el')
+    page.close()
     browser.close()
 print('PASS')
