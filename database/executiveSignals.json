@@ -3,8 +3,8 @@
   "corporate:primaris": {
    "name": "Primaris REIT",
    "category": "corporate",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-07",
@@ -17,6 +17,12 @@
      "2027-01-01",
      "CHL Top 5 Plays of the Week presented by Primaris REIT – Week 11 - Canadian Hockey League",
      "https://news.google.com/rss/articles/CBMijAFBVV95cUxPVVhmUUYwLW9MY2VBWm1NWnplZl96WEhnTzd5eDRyamhQa3F5REYzd1pBcDY3RnlQNm93aHpvQnVnQUxvakZvWnB0a2MtZ0prVjJJbVUxdkpmcVMtWXpOWUhpR2lPUWR3ZnNWZTR5Tk5mUWJBVVRwVXRDLTdudXFiUFVwSDljZjZ4X201dg?oc=5"
+    ],
+    [
+     "2026-11-10",
+     "2027-01-02",
+     "CHL Top 5 Plays of the Week presented by Primaris REIT – Week 8 - Canadian Hockey League",
+     "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPRUsyZHNveDllOVlfRHJEQk5jdkRhZnl4VkRRbWF6YXpmS1FQUDJCck5UV2d0OHF3NUVRVzJOQmNVVHdmdFNVa3RoV2trdlYyVXJ5bmNjU0RvLVp4U0F0SzA1TXhiSjNFVWxHcEpwWUVpZjBDT1h0MXgydHdCbHJiMml1QXpSTXVNWkNJ?oc=5"
     ],
     [
      "2026-10-19",
@@ -71,22 +77,22 @@
   "property:pmz-conestoga-mall": {
    "name": "Conestoga Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-devonshire-mall": {
    "name": "Devonshire Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-dufferin-mall": {
    "name": "Dufferin Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-07-29",
@@ -99,36 +105,36 @@
   "property:pmz-halifax-shopping": {
    "name": "Halifax Shopping Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-kildonan-place": {
    "name": "Kildonan Place",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-lansdowne-place": {
    "name": "Lansdowne Place",
    "category": "property",
-   "checked": "2027-01-01",
+   "checked": "2027-01-02",
    "ok": "2027-01-01",
    "items": []
   },
   "property:pmz-les-galeries": {
    "name": "Les Galeries de la Capitale",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-lime-ridge": {
    "name": "Lime Ridge Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-20",
@@ -153,71 +159,77 @@
   "property:pmz-medicine-hat": {
    "name": "Medicine Hat Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-new-sudbury": {
    "name": "New Sudbury Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-orchard-park": {
    "name": "Orchard Park Shopping Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-oshawa-centre": {
    "name": "Oshawa Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-27",
      "2027-01-01",
      "Uncle Tetsu Expanding to Oshawa Centre - Whatnow",
      "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWGdvd1VIdTRaa25oeUMwNWFISF93RnRRVm1RTl9fSVdtS3F6SzNrdEROTGROWnEtYlJDUVY5SjNiVUQyaG56cHpNUkRDSjNDWjBGN2FVYW1iN2J2bEk1UHFRWS1CQ0pEcEp6YVJIUkRLdDM5RnQ5YzdaVm1sbHlYanhKTjhwQQ?oc=5"
+    ],
+    [
+     "2026-09-29",
+     "2027-01-02",
+     "Why the Oshawa Centre closed yesterday (and it's reopened today) - DurhamRegion.com",
+     "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQZU45blRDc1V6c0ZpZ3dFY3RwM19kOFY1UTUzeUV6b3hUUjZLUGY3ZU4wUkFuX28yR3N2QmExQV9qZGk4bGpwT0ZKcjIzbjIwOXY4dXJIQ2UyZndldUROc2lmXy1wVnN3bzcyNVdka2gzY0w5bkJMakxVUDc3dzV3a1FmOElubjFDMlFycmMtYjVWVEozLWlyT1JhbDNtdnRNVzFzV3FsMmVBcG5UZjFsU1Y3bTI0STBxYmtKQVFJQ1VNZjFhQWswdF93cEFfdVMyV0E?oc=5"
     ]
    ]
   },
   "property:pmz-park-place": {
    "name": "Park Place Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-peter-pond": {
    "name": "Peter Pond Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-place-dorleans": {
    "name": "Place D'Orleans Shopping Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-place-du": {
    "name": "Place du Royaume",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-promenades-st-bruno": {
    "name": "Promenades St-Bruno",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-08-26",
@@ -236,65 +248,71 @@
   "property:pmz-quinte-mall": {
    "name": "Quinte Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-regent-mall": {
    "name": "Regent Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-southgate-shopping": {
    "name": "Southgate Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-stone-road": {
    "name": "Stone Road Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-sunridge-mall": {
    "name": "Sunridge Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-upper-canada": {
    "name": "Upper Canada Mall",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-cataraqui": {
    "name": "Cataraqui Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "property:pmz-grant": {
    "name": "Grant Park Shopping Centre",
    "category": "property",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "owner:oxfordproperties": {
    "name": "Oxford Properties",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
+    [
+     "2026-11-18",
+     "2027-01-02",
+     "News | Oxford Properties buys Vaughan industrial portfolio from Fengate - CoStar",
+     "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZWx2UllOcFFWRDlRT1o2d0kxX3VPVEpVby1aSFZSYldVQ0Z3b0gyLVMyUWVvZmQtcUV0SGVjdEVrRzVGN0UtVjlPU2FRRXdOVUxtX3hoNGE0aFNHcDd1VGl2Y05iN2hmYUZvS09ORktZNzd6V2I4U0UwdGxzNmtERmxONDJqQWF3aXA5RnltaWZKRVVXVmpSbGU2OG5vcDJfT1dFSlB5dw?oc=5"
+    ],
     [
      "2026-11-15",
      "2027-01-01",
@@ -312,8 +330,8 @@
   "owner:cadillacfairview": {
    "name": "Cadillac Fairview",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-03",
@@ -338,15 +356,15 @@
   "owner:kingsettcapital": {
    "name": "KingSett Capital",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "owner:aimco": {
    "name": "AIMCo",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-08",
@@ -383,21 +401,27 @@
   "owner:ivanhoecambridge": {
    "name": "Ivanhoé Cambridge",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "owner:westcliff": {
    "name": "Westcliff",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-08-31",
      "2027-01-01",
      "Westcliff Open to Further Acquisitions Following Kingsway Mall Deal - Retail Insider",
      "https://news.google.com/rss/articles/CBMiugFBVV95cUxOd3Q4dUNoX3paYm5DN3FYZkJVdFF0VElnMnhUNTF5Q2JuYUxLWUJxRE4xSlBWWjNSNVcwSlg1bE1JS1pVZU4tNHdNMFpYSXBDYmR0bzRDdnJKcjRMN0laUFhYNjlsejBKb1FpNnBkenlXYTk3VS02NEIwZHBseG43cmtoNW5oS2dXd2FmTTFOb1hfRnBmQ3RCSWRGTE9tOFFMLUdSTE5YTDRUV1MxQ00wQXVBVGQ5NDNfX0E?oc=5"
+    ],
+    [
+     "2026-08-24",
+     "2027-01-02",
+     "Westcliff continues to strengthen national presence with acquisition of Kingsway Mall - PR Newswire Canada",
+     "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNS3pyTlNDT0I0NUNmaENweTBHT3l5aVRfZElnZzJXaGV6UGdCSGdBY1JLYTJKdDk0Q3NMbnVBQVVyMS1ZRFpsYXZya3NiZFpJUHJTN1RUM0ZLeXFnOG9ObTMzRHY4ekx3cnN4b2NnOGU0SnFOdkFWbFJrMXRxTlFnaW04aGFjRElmX1B5bU54OWp3Ql81WUg2ZFl0bDVXdGpTcXg1VWxJSVNtVENET2V0OVM2QmNfdjJLWjdrX1h5UlgxeVdkZjNIZlkyX3VpY2FWaHZ2Yg?oc=5"
     ],
     [
      "2026-08-24",
@@ -428,15 +452,15 @@
   "owner:montezcorporation": {
    "name": "Montez Corporation",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "owner:ontariopensionboard": {
    "name": "Ontario Pension Board",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-08",
@@ -455,8 +479,8 @@
   "owner:omers": {
    "name": "OMERS",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-20",
@@ -511,14 +535,20 @@
   "owner:cppinvestments": {
    "name": "CPP Investments",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-22",
      "2027-01-01",
      "Canada’s place in our global portfolio - CPP Investments",
      "https://news.google.com/rss/articles/CBMiigFBVV95cUxNb0JMODUzMndlUVNzYnlVU1gxYTdNZGlBY2FRTERLOHdXTEM5V0ZTbUVud2hPY3FFYUJmdGc0NEo5X3FOQVRXV3hkb0Y5UE0ycHdObW53Y19peUlXYnhPYUZxVXdfNndMbVVIeVFBbWQ5c1VISzhDZHJnWTBKMlN5aVRJQnJ5MGJQR1E?oc=5"
+    ],
+    [
+     "2026-12-07",
+     "2027-01-02",
+     "CPP Investments plugs $5 billion into Capital Power’s $14 billion takeover - Benefits and Pensions Monitor",
+     "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPc0JUdjcxbjlfZ3FLaGdCVG1YVXlaR1FsVy1sX3F4NHNVMzIyNWFGcjljT0l3OTJnd2dFMFZQSmZQemI3Rmk3Mzk0V1hVV2pCckc4SG51dzBsWlJLSWRock1MZFNfWU93YU5QY0tLMkZiYjNxT0x6SE8tN1JzdUpYa1VLTGdVR0xGRjh6WmxTcGt6ZU1iXzVOUzQyVG9QWFUxUXNQcDVWMXF2SzRUOUxrd0VIVjVFOGRCeVFtamdiVXNVUE5YQXE3XzM4em5xVnIwUThqTTZkOA?oc=5"
     ],
     [
      "2026-12-03",
@@ -567,22 +597,22 @@
   "owner:brookfieldproperties": {
    "name": "Brookfield Properties",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "owner:quadrealpropertygroup": {
    "name": "QuadReal Property Group",
    "category": "owner",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "retail:sephora": {
    "name": "Sephora",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-01",
@@ -637,8 +667,8 @@
   "retail:aritzia": {
    "name": "Aritzia",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-24",
@@ -693,8 +723,8 @@
   "retail:roots": {
    "name": "Roots",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-10",
@@ -703,10 +733,22 @@
      "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPOUVJbm1qcVNOOEMxd2lLZGlCT3RfYnRscHY2QllWd2RVcEp3bkNzV2hlRVNHYWtRRWw2VXRiWGlfUkJmbWttbjRMUmJYSXZ6Qk96T0ZWU3N6Z3hlcXhXQ0VCU0N6ZEE0ZjlSbmkybHlVdzRXR2gyYmlFM2RBRkRtbnN3Zk9wdG5PcnBVbXFaS0JLQ04teTdsZTlXR3BPcVd6ZUtYcnN1SWJVZ1RFWFBtbU0tNklILU1uQzBxMGJBNURXOEs3ckNsbl8xTVVGWExHLUwwUE4xTk1taTdtaW5DS0lhUy05SS1IRlFzR2NOTkJNSkIwMkJCd1pHd9IB_wFBVV95cUxOWUI4Q2ZoTGxGVDhFc3BUWHhLSmlRRV8xamdIX1F3Sm02SkIxc2FrOE83eFhOZWZZc1ZTYUVWbTlSVU10dXBIX3FnSHJlVHVFNmtQcXRyc2prU1FhUGNYX0xKeEhhdkxIc1NvZE9KMUZGOVd0LTk0SEhVWFpSQmlwcmNjdjVmZFl3bDVwaGwyNWd5OTJ6VVR2dzZvb21CcENLVVZNVmg1blRiODlFYXNCbW5MMlVaVFBFVnVzbEd5RXVtaWZTdkRtUElyX3RjT0JKUUV0S1plSDdoWHRwbmlSZ1Noalp1TnZvRzY5WlBKMFFPZkRtX2FOVDRiWlk4Zk0?oc=5"
     ],
     [
+     "2026-12-07",
+     "2027-01-02",
+     "Uber Partners with Leap and Roots to Expand On-Demand Retail - scanx.trade",
+     "https://news.google.com/rss/articles/CBMitwFBVV95cUxQbGVaT1hNdXlUR1ZYTEF2NzFlQmhZQllOMUhRazFWR1pEUWdmenBGRkNuSFAxbTJ3eUJQUWJwbzQtSExVdDVHSjVkUnVfbkRGZzdRcXBQLXBjdTN1UzlqclRCNzNiLVljeE1FcWo2U2NfNjdURGJiMVAyOVNvd2sweWg5NFZEbTA4aGtnR2ZmRnpDYlZXQmRmLUZ0UGxNcDUyWnVzUk5JcVBWa2xJZGRoeTdzV3MzZlk?oc=5"
+    ],
+    [
      "2026-12-02",
      "2027-01-01",
      "Nearly 70 years after opening, iconic Mississauga restaurant site returns to Mexican roots - insauga.com",
      "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUnI0UzZCTzlNcXl5M2lYMV9TNnkzZEltNVJhU3JxRHZXX0ZudWVwcnVrQ3dReWVLWXNiamhNTkc3MzZfZ3NKZlNyWmVid3Vjbm9ybEFQMGktUnBFcmg4aTR3Zks5czNNYkF5M3NGS3VwNmRFYmtDRFI2NmtOdmw5YW9OV0t4NjlrckVWM08zTThSM2NkcWRTa2RZdk5zOWVOWGx0aVNIaFdRdkJic3lXckpDdEg?oc=5"
+    ],
+    [
+     "2026-10-26",
+     "2027-01-02",
+     "Meghan Roach steps down as Roots CEO after go-private deal closes - Yahoo! Finance Canada",
+     "https://news.google.com/rss/articles/CBMihwFBVV95cUxQa1FNNXB1YmFhc1BEYjlnclpZY2x2eVY0UWN3QXFtMHhoVnFLM29ldWRweDNrSDRfVUNsN1ZKVWg5QThScUZjbU9VU3dBVEZFRmlfdVFEVW1DdE5ENEhNazZwNXpfZUxOUFYwaEViV09PNnBCeWk0MjBNWDFYVWs3ckJoODZHTGs?oc=5"
     ],
     [
      "2026-10-19",
@@ -749,8 +791,8 @@
   "retail:walmartcanada": {
    "name": "Walmart Canada",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-26",
@@ -799,8 +841,8 @@
   "retail:canadiantire": {
    "name": "Canadian Tire",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-25",
@@ -813,6 +855,12 @@
      "2027-01-01",
      "Canadian Tire expands Hudson’s Bay Stripes collection with KitchenAid, Owala partnerships - Retail Insider",
      "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVVdGc2ZBVVpnZDNJVTg3OVZQczVzTWtRQ3Z5NFpFakpRUlZ4T0tNVU9nUzJ1LWljSzJjMGxVQWI2Z0hHd1gzOEd0ckRaRUFhRkVlOWJHbzl4MUVocS1hSG9NaXFhVlR1VERFa2E3cC1XUVpSQmVleVBDa2d6bHEzNUxvV0hObnVyUTVtcElQMU9nTTYyaVY3U1gwR2g1anljZXp2WndyX0ppZVlfZFNHcDBFX1Rha2p0SnlROFpRcGQxaUMtLTJ5cEt0SjA?oc=5"
+    ],
+    [
+     "2026-11-04",
+     "2027-01-02",
+     "Canadian Tire putting $200 million into opening, revamping Mark's stores - BNN Bloomberg",
+     "https://news.google.com/rss/articles/CBMiywFBVV95cUxPMzEyMjZNY19uc0dqLVctTW5BbXVKVmtPbUNnWGxON0VhZXdGMnZKN1hCa19pUDg3YnM2SjRfT0VFZkt6TEh0SkZ5ckw2bjh1Y25iNS1LOVYzYTdVWGRieWlMMFhBUFUxTjFRZEgtaEwyclI4aGY5dnRQXzc3VkczWGdzeVA2dVp6QkRxQ3dLZHhyX2ZJUW1PWmtZZWg0S0R0WWF6Z3RkMVVfMWMtTnVIeDZ2Y1JydnhKT3JGZjFrLXdTSnJ2UXVlSEF4VQ?oc=5"
     ],
     [
      "2026-11-04",
@@ -849,8 +897,8 @@
   "retail:lululemon": {
    "name": "Lululemon",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-09",
@@ -905,8 +953,8 @@
   "retail:uniqlo": {
    "name": "Uniqlo",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-02",
@@ -961,8 +1009,8 @@
   "retail:hm": {
    "name": "H&M",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-15",
@@ -977,6 +1025,12 @@
      "https://news.google.com/rss/articles/CBMie0FVX3lxTFBRbUI3NmpjUDVzbjdtb3NPbEVGVFA1UWZrd2VuMTQxU01nMGJDbjFBVjVrS3BVR1RLLUlhY3Mtb0FVZG5SWjFQYTdrOUYtNThpTXhJMWVMTUg4UU5iNjBzZFI2TVpWVkxZb3IzQWVMeG96bFRGTUZRMHBvUQ?oc=5"
     ],
     [
+     "2026-07-26",
+     "2027-01-02",
+     "H&M, Decathlon, Morrisons and British Heart Foundation announce store closures - Daily Express",
+     "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUzRDd3BuUlp6ajJWb196ajlZamR3VFhvNGpLZ0p5VnJDZjdYRkFuVkNHeU1RdnFMT0xVRTZDX1J3VnpSYVVLZVB1WERIdHdLZGhSbG1rRUJiaXBrUEh0eXVJQmF1YV80VzR0V25UeVFVSFpoTjNfQlJ4QUU2eGVjWUYyakFCZmdzVzBYVjhpUGl6bVHSAZgBQVVfeXFMTUl0LWxEUFZpa2lidkJ3MzBVVG9ETGZrelIzNmVwQ3VJSjhRbG1xNmJVUGw2Z1QxYUtjUU41SVgzRS1DMVpNUzZodjVOWnBDOVZaTkZLWkV2dGI4Y1RWeVhNVjMzQUplOVJhcVhfbFc4UV9zcTZIWWJUQkFKajFsTlFXVWM3MUZBZENHSzdJNGowRkdmOGdhYko?oc=5"
+    ],
+    [
      "2026-07-24",
      "2027-01-01",
      "H&M Sets the Stage for Cos Expansion in USA and Mexico with Bold Opening Strategy - Modaes",
@@ -987,8 +1041,8 @@
   "retail:indigo": {
    "name": "Indigo",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-15",
@@ -1001,6 +1055,12 @@
      "2027-01-01",
      "Accenture Acquires Indigo Consulting to Expand Identity Cybersecurity Capabilities in Canada - Business Wire",
      "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQQ3BteUN1c2FtSUs4dGMwU2QtRFdQckZlbUV6RlhEaDgzcHRlQzlOb0xIbktxZ2NQZDFJdnNncmF0S3FQWVRfamU5dXh0cVFXYjc1d21FdFV5QXd5Tk1NY0J0cXZuREJhTy1OXzFqdVhvd285UVhQYWZXUm9fa05TTWdyMXVhaUgzOWxkdHpmWnVmWDJDU1pQRGJaSXAyZ0hrWjdsaXhEaHRBSUQtTU16YkhlaTVqQ2ttQjFWM3ZZVEhUNkFiR2s0X1I1eGpuRDFYUjcwX3VSOVIzcXB0NHNUNWRKYw?oc=5"
+    ],
+    [
+     "2026-11-02",
+     "2027-01-02",
+     "IndiGo plans three-class A350 cabins for long-haul expansion - Traders Union",
+     "https://news.google.com/rss/articles/CBMikAFBVV95cUxOb3BKVzA1OHhxY1BMX1daY3ZXTmZCWHdId3ZqMGNXVURweElYUjhodC1jcERkQnVJTFBlWDFXV2lwS0c2a3VzSFZ3bUIxS1k4V0hxVnB3d3BwNDdoS293TnNKM20tSzIydmpSeGtOUGlkS1hnU25qQS1mWjlPbzN6VkFlbGlhbnowaV9Pc3ZfTUk?oc=5"
     ],
     [
      "2026-09-23",
@@ -1043,8 +1103,8 @@
   "retail:dollarama": {
    "name": "Dollarama",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-28",
@@ -1087,8 +1147,8 @@
   "retail:sportchek": {
    "name": "Sport Chek",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-05",
@@ -1113,8 +1173,8 @@
   "retail:toysrus": {
    "name": "Toys R Us",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-17",
@@ -1169,8 +1229,8 @@
   "retail:hudsonsbay": {
    "name": "Hudson’s Bay",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-19",
@@ -1225,8 +1285,8 @@
   "retail:simons": {
    "name": "Simons",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-30",
@@ -1239,8 +1299,8 @@
   "retail:winners": {
    "name": "Winners",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-09",
@@ -1271,8 +1331,8 @@
   "retail:bathbodyworks": {
    "name": "Bath & Body Works",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-23",
@@ -1291,15 +1351,15 @@
   "retail:reitmans": {
    "name": "Reitmans",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "retail:goodlifefitness": {
    "name": "GoodLife Fitness",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-10",
@@ -1312,8 +1372,8 @@
   "retail:boathouse": {
    "name": "Boathouse",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-03",
@@ -1332,8 +1392,8 @@
   "retail:bestbuycanada": {
    "name": "Best Buy Canada",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-08-28",
@@ -1346,8 +1406,8 @@
   "retail:foodbasics": {
    "name": "Food Basics",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-08",
@@ -1360,8 +1420,8 @@
   "retail:nofrills": {
    "name": "No Frills",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-07",
@@ -1410,8 +1470,8 @@
   "retail:gianttiger": {
    "name": "Giant Tiger",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-10-13",
@@ -1466,8 +1526,8 @@
   "retail:decathlon": {
    "name": "Decathlon",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-11-10",
@@ -1486,8 +1546,8 @@
   "retail:miniso": {
    "name": "Miniso",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-09",
@@ -1530,15 +1590,15 @@
   "retail:skechers": {
    "name": "Skechers",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   },
   "retail:sleepcountry": {
    "name": "Sleep Country",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-08-05",
@@ -1575,8 +1635,8 @@
   "retail:oldnavy": {
    "name": "Old Navy",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-08-13",
@@ -1589,8 +1649,8 @@
   "retail:ardene": {
    "name": "Ardene",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-14",
@@ -1603,8 +1663,8 @@
   "retail:shoppersdrugmart": {
    "name": "Shoppers Drug Mart",
    "category": "retail",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-17",
@@ -1653,8 +1713,8 @@
   "corporate:retail": {
    "name": "Canadian retail",
    "category": "corporate",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-23",
@@ -1673,6 +1733,12 @@
      "2027-01-01",
      "Canadian retail sales rose in September, but early estimates for October point to slowdown - Yahoo! Finance Canada",
      "https://news.google.com/rss/articles/CBMijgFBVV95cUxPNDA5cTV4V0Rhc2lFcnpyR05pb005MmxjV0NWX0FCTjhjbmtoMG9Ld1YzRjNmaWVzTTZXVkRZRWxNaUQtMHctX0paVkExM0ZsRmxaY1E4MG0yNnlyWEZETmhmbUc2M3VGaUVWWnV4R3RjSkpHeEVPV2hWeVhDdGFWUzJyRUtONTRqY3kzZ3FR?oc=5"
+    ],
+    [
+     "2026-11-12",
+     "2027-01-02",
+     "Crombie REIT Expands Grocery-Anchored Portfolio with $350 Million in Canadian Retail Acquisitions - Retail Insider",
+     "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOeGlnMFZ1QndhXzJvYmVXdm5vS0QtVk1kU3ZYaDRjVEc3enF4TEYycWNNNFl0c3I3Zm1mcGNvajdGeXk3SUY3azd4Z0lQcWR2d3ZzZThXRXh6MjI5V2IxUC10NzAyLXFudXdyel9qRDM1YlB6MGk5bkhpdDJxSlVRRWVrZGxYTlg4RnZ4Z2s1M3kyRHpkMXBLaVNYNWZJUjJSd3lYNzRTRHNqX1ZmdXJENy1fUmxrNVBMVmlKUlZWWnJMSVF0RUJSMjlrcnkyNnoxU2tNaEVIcHF2d0RrYXdfNg?oc=5"
     ],
     [
      "2026-09-24",
@@ -1709,8 +1775,8 @@
   "corporate:ccaa": {
    "name": "CCAA",
    "category": "corporate",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": [
     [
      "2026-12-21",
@@ -1759,8 +1825,8 @@
   "corporate:commercial": {
    "name": "Canadian commercial real estate",
    "category": "corporate",
-   "checked": "2027-01-01",
-   "ok": "2027-01-01",
+   "checked": "2027-01-02",
+   "ok": "2027-01-02",
    "items": []
   }
  }

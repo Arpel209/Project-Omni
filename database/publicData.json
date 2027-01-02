@@ -57,7 +57,7 @@
   },
   "retail": {
     "checked": {
-      "date": "2027-01-01",
+      "date": "2027-01-02",
       "ok": null
     },
     "end": "2026-08",
@@ -3458,8 +3458,8 @@
       },
       "query": "https://data.calgary.ca/resource/4bsw-nn7w.json?%24select=roll_year%2Croll_number%2Caddress%2Cassessed_value%2Cassessment_class_description%2Cnr_assessed_value%2Cland_size_sm%2Cproperty_type&%24where=address+in+%28%273625+SHAGANAPPI+TR+NW%27%2C%27100+ANDERSON+RD+SE%27%2C%276455+MACLEOD+TR+SW%27%2C%272525+36+ST+NE%27%29&%24limit=1000",
       "checked": {
-        "date": "2027-01-01",
-        "ok": "2027-01-01"
+        "date": "2027-01-02",
+        "ok": "2027-01-02"
       }
     },
     "permits": {
@@ -3817,8 +3817,8 @@
       },
       "query": "https://data.calgary.ca/resource/6933-unw5.json?%24select=permitnum%2Caddress%2Ccategory%2Cdescription%2Cstatuscurrent%2Capplieddate%2Cdecisiondate&%24where=address+in+%28%273625+SHAGANAPPI+TR+NW%27%2C%27100+ANDERSON+RD+SE%27%2C%276455+MACLEOD+TR+SW%27%2C%272525+36+ST+NE%27%29+AND+applieddate+%3E%3D+%272020-01-01T00%3A00%3A00.000%27&%24order=applieddate+DESC&%24limit=1000",
       "checked": {
-        "date": "2027-01-01",
-        "ok": "2027-01-01"
+        "date": "2027-01-02",
+        "ok": "2027-01-02"
       }
     }
   }

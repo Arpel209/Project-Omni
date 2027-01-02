@@ -55,6 +55,47 @@
           "seller": 6
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "model": "Evidence separated v1",
+      "rows": [
+        {
+          "id": "southcentre-mall-calgary-ab",
+          "name": "Southcentre Mall",
+          "fit": 4,
+          "coverage": 4,
+          "seller": 25
+        },
+        {
+          "id": "hillcrest-mall-richmond-hill-on",
+          "name": "Hillcrest Mall",
+          "fit": 3,
+          "coverage": 4,
+          "seller": 19
+        },
+        {
+          "id": "scarborough-town-centre-scarborough-on",
+          "name": "Scarborough Town Centre",
+          "fit": 3,
+          "coverage": 4,
+          "seller": 18
+        },
+        {
+          "id": "cf-polo-park-winnipeg-mb",
+          "name": "CF Polo Park",
+          "fit": 3,
+          "coverage": 3,
+          "seller": 12
+        },
+        {
+          "id": "bayshore-shopping-centre-ottawa-on",
+          "name": "Bayshore Shopping Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": 6
+        }
+      ]
     }
   ],
   "outcomes": []
