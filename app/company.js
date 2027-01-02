@@ -97,7 +97,6 @@ window.addEventListener?.('offline',refreshCompanyQuote)
 const declaredDistribution=materialEvents.events.filter(event=>event.monthlyCad).sort((a,b)=>b.published.localeCompare(a.published))[0]
 const indicatedDistribution=+(declaredDistribution.monthlyCad*12).toFixed(2)
 const forwardFfoGuidance=[1.93,1.99]
-const companyMaturities=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
 let investorPrice=null
 
 function investorStats(price){
@@ -155,7 +154,7 @@ function investorOverview(){
  <div class="investorFundamentals">
  <button type="button" onclick="readMetric(3453)"><span>Q3 AFFO per unit</span><b>${display(3453,d.affo)}</b><small>${pct(delta(d.affo,series[3453][3]))} year over year · explore history →</small></button>
  <button type="button" onclick="readMetric(3451)"><span>Q3 distribution / AFFO</span><b>${d.payout.toFixed(1)}%</b><small>${series[3451].at(-1).toFixed(1)}% of FFO · explore FFO payout →</small></button>
- <button type="button" onclick="$('companyDebt').scrollIntoView({block:'start'})"><span>Debt due 2027–29</span><b>${moneyM(d.maturities)}</b><small>${series[3455].at(-1).toFixed(1)}× net debt / EBITDA · see maturities →</small></button>
+ <button type="button" onclick="execSetTab(4);$('refinancingHeading').scrollIntoView({block:'start'})"><span>Debt due 2027–29</span><b>${moneyM(d.maturities)}</b><small>${series[3455].at(-1).toFixed(1)}× net debt / EBITDA · see maturities →</small></button>
  </div>
  <aside class="investorQuotePanel"><h3>PMZ.UN market quote</h3><div id="companyQuote">${companyQuote()}</div></aside>
  <div class="investorLinks"><button class="jump" onclick="show(9)">Historical price and filings →</button>

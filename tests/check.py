@@ -21,7 +21,7 @@ with sync_playwright() as p:
             assert page.locator('nav [aria-current]').inner_text()==name
             assert page.locator('#tabs').evaluate('el=>el.scrollWidth<=el.clientWidth')
             assert page.get_attribute('#moreTabs','aria-expanded')=='false'
-        page.goto((root/'Omni.html').as_uri())
+        page.goto(os.getenv('OMNI_TEST_URL') or (root/'Omni.html').as_uri())
         assert page.locator("#view input:visible").count()==0
         assert page.get_by_role('heading', name='Material developments', exact=True).is_visible()
         assert 'Closing to verify' in page.locator('.materialGrid').inner_text()
@@ -99,6 +99,12 @@ with sync_playwright() as p:
             page.get_by_role('group',name='Executive workspaces').get_by_role('button',name=workspace,exact=True).click()
             assert page.get_by_role('heading',name=workspace,exact=True).is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),workspace
+            if workspace=='Capital Markets':
+                assert page.get_by_role('heading',name='Refinancing ladder',exact=True).is_visible()
+                assert '$9.3M' in page.locator('.refiRows').inner_text()
+            if workspace=='Leasing':
+                assert page.get_by_role('heading',name='Retailer distress leads',exact=True).is_visible()
+
         page.get_by_role('group',name='Executive workspaces').get_by_role('button',name='Investments',exact=True).click()
         assert page.locator('.oracleAudit').is_visible()
         assert 'Top-five event recall' in page.inner_text('.oracleAudit')

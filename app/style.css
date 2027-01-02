@@ -566,3 +566,10 @@ button,input,select,textarea{border-radius:min(12px,var(--radius));}
 .materialSources a{text-decoration:underline;text-underline-offset:.17em}
 .materialDesk>summary{font-weight:700;margin-bottom:8px}
 @media(max-width:600px){.materialGrid{grid-template-columns:minmax(0,1fr)}}
+.refiRow{display:grid;grid-template-columns:55px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);align-items:start;gap:12px;border-top:1px solid var(--rule);padding:13px 0}
+.refiRow strong{font:650 16px system-ui}
+.refiRow .intelBar{max-width:100%}
+@media(max-width:600px){
+ .refiRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 14px}
+ .refiRow>div:first-of-type{grid-column:1/-1}
+}

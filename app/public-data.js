@@ -39,7 +39,8 @@ function refinanceBenchmark(){
  <p>${publicLink(publicData.sources.bond,'Bank of Canada benchmark series')}</p></section>`
 }
 function refinanceSpreads(){
- const benchmark=publicData.bonds.rows.at(-1)[refinanceTerm]
+ const benchmark=publicData.bonds.rows.at(-1)?.[refinanceTerm]
+ if(!Number.isFinite(benchmark))return '<p>Benchmark unavailable.</p>'
  const spread=rate=>{
   const bp=Math.round((rate-benchmark)*100)
   return rate.toFixed(2)+'% · '+(bp>0?'+':'')+bp+' bps'

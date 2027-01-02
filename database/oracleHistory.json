@@ -96,7 +96,766 @@
           "seller": 6
         }
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "model": "Evidence tiers v2",
+      "rows": [
+        {
+          "id": "southcentre-mall-calgary-ab",
+          "name": "Southcentre Mall",
+          "fit": 4,
+          "coverage": 4,
+          "seller": "Owner context"
+        },
+        {
+          "id": "hillcrest-mall-richmond-hill-on",
+          "name": "Hillcrest Mall",
+          "fit": 3,
+          "coverage": 4,
+          "seller": "Owner context"
+        },
+        {
+          "id": "scarborough-town-centre-scarborough-on",
+          "name": "Scarborough Town Centre",
+          "fit": 3,
+          "coverage": 4,
+          "seller": "Owner context"
+        },
+        {
+          "id": "cf-polo-park-winnipeg-mb",
+          "name": "CF Polo Park",
+          "fit": 3,
+          "coverage": 3,
+          "seller": "Owner context"
+        },
+        {
+          "id": "bayshore-shopping-centre-ottawa-on",
+          "name": "Bayshore Shopping Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Owner context"
+        },
+        {
+          "id": "erin-mills-town-centre-mississauga-on",
+          "name": "Erin Mills Town Centre",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Owner context"
+        },
+        {
+          "id": "square-one-shopping-centre-mississauga-on",
+          "name": "Square One Shopping Centre",
+          "fit": 2,
+          "coverage": 3,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "yorkdale-shopping-centre-toronto-on",
+          "name": "Yorkdale Shopping Centre",
+          "fit": 2,
+          "coverage": 3,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-carrefour-laval-laval-qc",
+          "name": "CF Carrefour Laval",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-chinook-centre-calgary-ab",
+          "name": "CF Chinook Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-pacific-centre-vancouver-bc",
+          "name": "CF Pacific Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-richmond-centre-richmond-bc",
+          "name": "CF Richmond Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-rideau-centre-ottawa-on",
+          "name": "CF Rideau Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "coquitlam-centre-coquitlam-bc",
+          "name": "Coquitlam Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "core-shopping-centre-calgary-ab",
+          "name": "Core Shopping Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "londonderry-mall-edmonton-ab",
+          "name": "Londonderry Mall",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "metropolis-at-metrotown-burnaby-bc",
+          "name": "Metropolis At Metrotown",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "niagara-pen-centre-st-catharines-on",
+          "name": "Niagara Pen Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "place-rosemere-rosemere-qc",
+          "name": "Place Rosemere",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "place-vertu-saint-laurent-qc",
+          "name": "Place Vertu",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "st-albert-centre-st-albert-ab",
+          "name": "St Albert Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "st-laurent-shopping-centre-ottawa-on",
+          "name": "St Laurent Shopping Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "the-bay-centre-victoria-bc",
+          "name": "The Bay Centre",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "west-edmonton-mall-edmonton-ab",
+          "name": "West Edmonton Mall",
+          "fit": 2,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "bramalea-city-centre-brampton-on",
+          "name": "Bramalea City Centre",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-fairview-mall-toronto-on",
+          "name": "CF Fairview Mall",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-sherway-gardens-etobicoke-on",
+          "name": "CF Sherway Gardens",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cf-toronto-eaton-centre-toronto-on",
+          "name": "CF Toronto Eaton Centre",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "the-shops-at-pickering-city-centre-pickering-on",
+          "name": "The Shops At Pickering City Centre",
+          "fit": 1,
+          "coverage": 2,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "alpine-centre-kitchener-on",
+          "name": "Alpine Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "billings-bridge-shopping-centre-ottawa-on",
+          "name": "Billings Bridge Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "bonnie-doon-shopping-centre-edmonton-ab",
+          "name": "Bonnie Doon Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "bower-place-red-deer-ab",
+          "name": "Bower Place",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cambridge-centre-cambridge-on",
+          "name": "Cambridge Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "carlingwood-shopping-centre-ottawa-on",
+          "name": "Carlingwood Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "carrefour-du-nord-saint-jerome-qc",
+          "name": "Carrefour Du Nord",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "central-city-surrey-bc",
+          "name": "Central City",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "champlain-square-vancouver-bc",
+          "name": "Champlain Square",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cornwall-centre-regina-sk",
+          "name": "Cornwall Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "currents-of-windermere-edmonton-ab",
+          "name": "Currents Of Windermere",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "dalhousie-station-shopping-centre-calgary-ab",
+          "name": "Dalhousie Station Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "elgin-centre-st-thomas-on",
+          "name": "Elgin Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "galeries-le-gardeur-1981-repentigny-qc",
+          "name": "Galeries Le Gardeur 1981",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "grasslands-regina-sk",
+          "name": "Grasslands",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "hazeldean-mall-kanata-on",
+          "name": "Hazeldean Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "hylands-centre-london-on",
+          "name": "Hylands Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "intercity-shopping-centre-thunder-bay-on",
+          "name": "Intercity Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "kingfisher-square-hamilton-on",
+          "name": "Kingfisher Square",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "lambton-mall-sarnia-on",
+          "name": "Lambton Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "lynden-park-mall-brantford-on",
+          "name": "Lynden Park Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "marlborough-mall-calgary-ab",
+          "name": "Marlborough Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "meadow-vale-shopping-centre-pitt-meadows-bc",
+          "name": "Meadow Vale Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "merivale-mall-nepean-on",
+          "name": "Merivale Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "mic-mac-mall-dartmouth-ns",
+          "name": "Mic Mac Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "north-hill-centre-calgary-ab",
+          "name": "North Hill Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "northgate-shopping-centre-north-bay-on",
+          "name": "Northgate Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "northland-calgary-ab",
+          "name": "Northland",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "parkland-mall-red-deer-ab",
+          "name": "Parkland Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "parkway-centre-peterborough-on",
+          "name": "Parkway Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "prairie-mall-shopping-centre-grande-prairie-ab",
+          "name": "Prairie Mall Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "royal-city-centre-new-westminster-bc",
+          "name": "Royal City Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "shepard-regional-centre-calgary-ab",
+          "name": "Shepard Regional Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "sherwood-park-mall-sherwood-park-ab",
+          "name": "Sherwood Park Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "sierra-springs-airdrie-ab",
+          "name": "Sierra Springs",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "southland-mall-regina-sk",
+          "name": "Southland Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "squamish-station-squamish-bc",
+          "name": "Squamish Station",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "tecumseh-mall-windsor-on",
+          "name": "Tecumseh Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "terra-losa-shopping-centre-edmonton-ab",
+          "name": "Terra Losa Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "totem-mall-fort-st-john-bc",
+          "name": "Totem Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "unity-square-centre-edmonton-ab",
+          "name": "Unity Square Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "westbrook-mall-calgary-ab",
+          "name": "Westbrook Mall",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "westgate-shopping-centre-maple-ridge-bc",
+          "name": "Westgate Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "westmount-shopping-centre-london-on",
+          "name": "Westmount Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "westside-marketplace-waterloo-on",
+          "name": "Westside Marketplace",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "willowbrook-shopping-centre-langley-bc",
+          "name": "Willowbrook Shopping Centre",
+          "fit": 1,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "cloverdale-mall-toronto-on",
+          "name": "Cloverdale Mall",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "dorval-crossing-oakville-on",
+          "name": "Dorval Crossing",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "eglinton-square-shopping-centre-toronto-on",
+          "name": "Eglinton Square Shopping Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "georgetown-market-place-georgetown-on",
+          "name": "Georgetown Market Place",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "gerrard-square-shopping-centre-toronto-on",
+          "name": "Gerrard Square Shopping Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "holt-renfrew-centre-toronto-on",
+          "name": "Holt Renfrew Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "jane-finch-mall-toronto-on",
+          "name": "Jane Finch Mall",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "manulife-centre-toronto-on",
+          "name": "Manulife Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "milton-mall-milton-on",
+          "name": "Milton Mall",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "oakville-place-oakville-on",
+          "name": "Oakville Place",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "pembroke-mall-pembroke-on",
+          "name": "Pembroke Mall",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "promenade-shopping-centre-thornhill-on",
+          "name": "Promenade Shopping Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "sheridan-centre-mississauga-on",
+          "name": "Sheridan Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "south-oakville-centre-oakville-on",
+          "name": "South Oakville Centre",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        },
+        {
+          "id": "station-mall-sault-ste-marie-on",
+          "name": "Station Mall",
+          "fit": 0,
+          "coverage": 1,
+          "seller": "Unreviewed"
+        }
+      ],
+      "baseline": [
+        "southcentre-mall-calgary-ab",
+        "hillcrest-mall-richmond-hill-on",
+        "scarborough-town-centre-scarborough-on",
+        "cf-polo-park-winnipeg-mb",
+        "square-one-shopping-centre-mississauga-on",
+        "yorkdale-shopping-centre-toronto-on",
+        "bayshore-shopping-centre-ottawa-on",
+        "cf-carrefour-laval-laval-qc",
+        "cf-chinook-centre-calgary-ab",
+        "cf-pacific-centre-vancouver-bc",
+        "cf-richmond-centre-richmond-bc",
+        "cf-rideau-centre-ottawa-on",
+        "coquitlam-centre-coquitlam-bc",
+        "core-shopping-centre-calgary-ab",
+        "londonderry-mall-edmonton-ab",
+        "metropolis-at-metrotown-burnaby-bc",
+        "niagara-pen-centre-st-catharines-on",
+        "place-rosemere-rosemere-qc",
+        "place-vertu-saint-laurent-qc",
+        "st-albert-centre-st-albert-ab",
+        "st-laurent-shopping-centre-ottawa-on",
+        "the-bay-centre-victoria-bc",
+        "west-edmonton-mall-edmonton-ab",
+        "bramalea-city-centre-brampton-on",
+        "cf-fairview-mall-toronto-on",
+        "cf-sherway-gardens-etobicoke-on",
+        "cf-toronto-eaton-centre-toronto-on",
+        "erin-mills-town-centre-mississauga-on",
+        "the-shops-at-pickering-city-centre-pickering-on",
+        "alpine-centre-kitchener-on",
+        "billings-bridge-shopping-centre-ottawa-on",
+        "bonnie-doon-shopping-centre-edmonton-ab",
+        "bower-place-red-deer-ab",
+        "cambridge-centre-cambridge-on",
+        "carlingwood-shopping-centre-ottawa-on",
+        "carrefour-du-nord-saint-jerome-qc",
+        "central-city-surrey-bc",
+        "champlain-square-vancouver-bc",
+        "cornwall-centre-regina-sk",
+        "currents-of-windermere-edmonton-ab",
+        "dalhousie-station-shopping-centre-calgary-ab",
+        "elgin-centre-st-thomas-on",
+        "galeries-le-gardeur-1981-repentigny-qc",
+        "grasslands-regina-sk",
+        "hazeldean-mall-kanata-on",
+        "hylands-centre-london-on",
+        "intercity-shopping-centre-thunder-bay-on",
+        "kingfisher-square-hamilton-on",
+        "lambton-mall-sarnia-on",
+        "lynden-park-mall-brantford-on",
+        "marlborough-mall-calgary-ab",
+        "meadow-vale-shopping-centre-pitt-meadows-bc",
+        "merivale-mall-nepean-on",
+        "mic-mac-mall-dartmouth-ns",
+        "north-hill-centre-calgary-ab",
+        "northgate-shopping-centre-north-bay-on",
+        "northland-calgary-ab",
+        "parkland-mall-red-deer-ab",
+        "parkway-centre-peterborough-on",
+        "prairie-mall-shopping-centre-grande-prairie-ab",
+        "royal-city-centre-new-westminster-bc",
+        "shepard-regional-centre-calgary-ab",
+        "sherwood-park-mall-sherwood-park-ab",
+        "sierra-springs-airdrie-ab",
+        "southland-mall-regina-sk",
+        "squamish-station-squamish-bc",
+        "tecumseh-mall-windsor-on",
+        "terra-losa-shopping-centre-edmonton-ab",
+        "totem-mall-fort-st-john-bc",
+        "unity-square-centre-edmonton-ab",
+        "westbrook-mall-calgary-ab",
+        "westgate-shopping-centre-maple-ridge-bc",
+        "westmount-shopping-centre-london-on",
+        "westside-marketplace-waterloo-on",
+        "willowbrook-shopping-centre-langley-bc",
+        "cloverdale-mall-toronto-on",
+        "dorval-crossing-oakville-on",
+        "eglinton-square-shopping-centre-toronto-on",
+        "georgetown-market-place-georgetown-on",
+        "gerrard-square-shopping-centre-toronto-on",
+        "holt-renfrew-centre-toronto-on",
+        "jane-finch-mall-toronto-on",
+        "manulife-centre-toronto-on",
+        "milton-mall-milton-on",
+        "oakville-place-oakville-on",
+        "pembroke-mall-pembroke-on",
+        "promenade-shopping-centre-thornhill-on",
+        "sheridan-centre-mississauga-on",
+        "south-oakville-centre-oakville-on",
+        "station-mall-sault-ste-marie-on"
+      ]
     }
   ],
-  "outcomes": []
+  "outcomes": [
+    {
+      "id": "pmz-lime-ridge",
+      "name": "Lime Ridge Mall",
+      "announced": "2025-06-16",
+      "source": "https://investors.primarisreit.com/French/presse-et-evenements/details-de-communiques-de-presse/2025/Primaris-REIT-Announces-416-Million-Acquisition-of-Lime-Ridge-Mall-and-Concurrent-Secondary-Offering-of-REIT-Units-06-16-2025/default.aspx"
+    },
+    {
+      "id": "pmz-promenades-st-bruno",
+      "name": "Promenades St-Bruno",
+      "announced": "2025-10-06",
+      "source": "https://investors.primarisreit.com/English/news/news-details/2025/Primaris-REIT-Announces-565-Million-Acquisition-of-Promenades-St-Bruno-Raises-Guidance-and-Launches-REIT-Unit-Offering/default.aspx"
+    },
+    {
+      "id": "pmz-regent-mall",
+      "name": "Regent Mall · remaining 50%",
+      "announced": "2026-06-29",
+      "source": "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Provides-HBC-Leasing-Update-and-Visibility-to-52-Million-of-Incremental-Annual-Cash-NOI-Announces-168-Million-in-Transactions-and-Identifies-275-to-375-Million-of-Excess-Land/default.aspx"
+    },
+    {
+      "id": "pmz-devonshire-hbc-box",
+      "name": "Devonshire Mall · adjoining former Bay box",
+      "announced": "2026-06-29",
+      "source": "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Provides-HBC-Leasing-Update-and-Visibility-to-52-Million-of-Incremental-Annual-Cash-NOI-Announces-168-Million-in-Transactions-and-Identifies-275-to-375-Million-of-Excess-Land/default.aspx"
+    },
+    {
+      "id": "pmz-upper-canada",
+      "name": "Upper Canada Mall",
+      "announced": "2026-09-30",
+      "source": "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-411-Million-Acquisition-of-Leading-GTA-Shopping-Centre-Upper-Canada-Mall/default.aspx"
+    }
+  ]
 }

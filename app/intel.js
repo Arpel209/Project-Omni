@@ -57,7 +57,9 @@ function projection([start,growth,bay,rate,dilution]){
  let units=150.285,noi=430,earn=start*units
  return Array.from({length:9},(_,i)=>{
   const old=earn/units
-  const [debt,coupon]=[[0,0],[282.587,5.79],[300,6.37],[550,4.47]][i]||[0,0]
+  const maturity=i>=1&&i<=3?maturitySchedule[i+1]:null
+  const debt=maturity?maturity.debentures+maturity.mortgages:0
+  const coupon=maturity?.rate??0
   const rent=i?noi*growth/100:0, recovery=i&&i<=4?bay/4:0, financing=debt*(coupon-rate)/100
   const effects=[rent/units,recovery/units,financing/units]
   noi+=rent
