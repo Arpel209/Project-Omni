@@ -75,7 +75,7 @@ function companyQuote(){
  <strong>CAD $${saved.price.toFixed(2)}</strong> <small>Saved close · <time datetime="${saved.date}">${saved.label}</time></small></a>`
  if(!online)return close
  const config=encodeURIComponent(JSON.stringify({
-  symbol:'TSX:PMZ.UN',width:'100%',colorTheme:activeTheme==='dark'?'dark':'light',
+  symbol:'TSX:PMZ.UN',width:'100%',colorTheme:darkTheme()?'dark':'light',
   isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'
  }))
  return `<iframe title="PMZ.UN delayed TSX quote" referrerpolicy="no-referrer"

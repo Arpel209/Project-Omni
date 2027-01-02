@@ -73,19 +73,21 @@ with sync_playwright() as p:
         assert page.locator('#filingComparisonBody a').first.inner_text()=='2022Q1 ↗'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         theme=page.get_by_role('combobox',name='Theme',exact=True)
-        assert theme.locator('option').count()==4
+        assert theme.locator('option').count()==5
         market=page.locator('body').evaluate('el=>getComputedStyle(el).backgroundColor')
         palettes={market}
-        for choice in ('dark','retro','newsprint'):
+        for choice in ('obsidian','blueprint','folio','copper'):
             theme.select_option(choice)
-            assert page.locator('html').get_attribute('data-theme')==choice
+            page.wait_for_function('(choice)=>document.documentElement.dataset.theme===choice',arg=choice)
+            page.wait_for_timeout(500)
             palettes.add(page.locator('body').evaluate('el=>getComputedStyle(el).backgroundColor'))
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        assert len(palettes)==4
-        theme.select_option('retro')
+        assert len(palettes)==5
+        theme.select_option('blueprint')
+        page.wait_for_function("document.documentElement.dataset.theme==='blueprint'")
         page.reload()
-        assert theme.input_value()=='retro'
-        assert page.locator('html').get_attribute('data-theme')=='retro'
+        assert theme.input_value()=='blueprint'
+        assert page.locator('html').get_attribute('data-theme')=='blueprint'
         navigate('Executive')
         for workspace in ('Command Centre','Portfolio','Investments','Leasing','Capital Markets','Research'):
             page.get_by_role('group',name='Executive workspaces').get_by_role('button',name=workspace,exact=True).click()
@@ -118,7 +120,9 @@ with sync_playwright() as p:
         news.get_by_role('button',name='Deals',exact=True).click()
         assert page.locator('.headlineLead').count()==1
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-        theme.select_option('market')
+        theme.select_option('meridian')
+        page.wait_for_function("document.documentElement.dataset.theme==='meridian'")
+        page.wait_for_timeout(500)
         navigate('Asset')
         assert page.inner_text('#value')=='$318.3M'
         observed=page.get_by_text('In-place occupancy ·',exact=False).first

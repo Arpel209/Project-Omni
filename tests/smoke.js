@@ -157,7 +157,7 @@ assert.equal(halfDeal.noi,12.5)
 assert.ok(Math.abs(halfDeal.loan-12.5/0.07*0.6)<1e-9)
 assert.ok(Math.abs(halfDeal.ffo-((1.96*150.285+12.5-halfDeal.loan*0.05)/(150.285+(halfDeal.price-halfDeal.loan)/run('savedCompanyClose.price'))))<1e-9)
 
-assert.equal(run("applyTheme('invalid')"),'market')
+assert.equal(run("applyTheme('invalid')"),'meridian')
 assert.equal(run("newsUrl('javascript:alert(1)',true)"),'')
 assert.equal(run("newsUrl('https://news.google.com.evil.example/rss/articles/a',false)"),'')
 assert.equal(run("newsUrl('https://news.google.com/rss/articles/a',false)"),'https://news.google.com/rss/articles/a')
