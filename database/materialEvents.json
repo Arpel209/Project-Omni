@@ -1,0 +1,95 @@
+{
+  "reviewed": "2027-01-02",
+  "events": [
+    {
+      "id": "grant-park-buyer-announcement",
+      "published": "2026-12-22",
+      "category": "Transactions",
+      "status": "Corroborated reporting",
+      "property": "pmz-grant",
+      "headline": "Grant Park buyers announced",
+      "detail": "Osmington and Crofton Moore announced the purchase, as reported by two Winnipeg outlets. Primaris previously disclosed C$44.4M for its 50% managing interest. The exact closing date and realized proceeds await issuer confirmation.",
+      "sources": [
+        ["Winnipeg Free Press", "https://www.winnipegfreepress.com/business/2026/12/22/grant-park-shopping-centre-changes-hands"],
+        ["ChrisD.ca", "https://www.chrisd.ca/2026/12/24/grant-park-shopping-centre-winnipeg-sale"],
+        ["Primaris Q3 results", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx"]
+      ]
+    },
+    {
+      "id": "sustainability-2026",
+      "published": "2026-12-18",
+      "category": "Governance",
+      "status": "Issuer reported",
+      "headline": "Reported emissions reduction reaches 22%",
+      "detail": "Gross like-for-like emissions fell 22% versus the 2022 baseline, against the 25% reduction target for 2035. The target covers scopes 1 and 2 and selected scope 3 emissions. Tenant satisfaction was 84% against an 85% target.",
+      "sources": [["Primaris sustainability release", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Publishes-Annual-Sustainability-Report/default.aspx"]]
+    },
+    {
+      "id": "december-2026-distribution",
+      "published": "2026-12-07",
+      "category": "Distributions",
+      "status": "Declared",
+      "headline": "December distribution set at C$0.0775 per unit",
+      "detail": "The new monthly rate annualizes to C$0.93. The December 31 record date has passed and payment is scheduled for January 15, 2027.",
+      "monthlyCad": 0.0775,
+      "sources": [["Primaris distribution release", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Distribution-for-December-2026/default.aspx"]]
+    },
+    {
+      "id": "preferred-exchange-november",
+      "published": "2026-11-19",
+      "category": "Capital markets",
+      "status": "Issuer reported",
+      "headline": "C$187.9M of preferred LP units exchanged",
+      "detail": "Primaris issued 8.728M trust units, including units for accrued distributions. C$264.1M in preferred face value remained at November 19. The September debt maturity schedule is a separate reporting basis.",
+      "sources": [["Primaris capital structure update", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Provides-Capital-Structure-Update-Reflecting-Preferred-Unit-Conversions/default.aspx"]]
+    },
+    {
+      "id": "q3-2026-ffo-guidance",
+      "published": "2026-10-28",
+      "category": "Earnings",
+      "status": "Management guidance",
+      "headline": "2027 diluted FFO guidance starts at C$1.93–1.99",
+      "detail": "Use the full-year range to anchor 2027 assumptions. Q3 diluted FFO was C$0.468 per unit, up 5.6% year over year.",
+      "sources": [["Primaris Q3 results", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx"]]
+    },
+    {
+      "id": "former-bay-releasing-q3",
+      "published": "2026-10-28",
+      "category": "Leasing",
+      "status": "Management outlook",
+      "headline": "882,000 ft² of former Bay space in leasing pipeline",
+      "detail": "The issuer combined signed leases with advanced negotiations and expected approximately C$15.1M in annual rent from that group. Track signed area, rent commencement and actual rent separately.",
+      "sources": [["Primaris Q3 results", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx"]]
+    },
+    {
+      "id": "upper-canada-closing",
+      "published": "2026-10-16",
+      "category": "Transactions",
+      "status": "Issuer confirmed closed",
+      "property": "pmz-upper-canada",
+      "headline": "Upper Canada Mall acquired for C$411M",
+      "detail": "Primaris closed the cash acquisition on October 15, 2026. The purchase sits outside the September 30 reporting perimeter.",
+      "sources": [["Primaris closing announcement", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Closing-of-Upper-Canada-Mall-41-8-Million-Disposition/default.aspx"]]
+    },
+    {
+      "id": "cataraqui-sale-agreement",
+      "published": "2026-10-16",
+      "category": "Transactions",
+      "status": "Closing to verify",
+      "property": "pmz-cataraqui",
+      "watchDate": "2027-01-06",
+      "headline": "Cataraqui closing confirmation due",
+      "detail": "Primaris agreed to sell its 50% managing interest for C$41.8M and expected to close by January 6, 2027. Monitor the next issuer filing for closing and proceeds.",
+      "sources": [["Primaris sale announcement", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Closing-of-Upper-Canada-Mall-41-8-Million-Disposition/default.aspx"]]
+    },
+    {
+      "id": "credit-facility-extension",
+      "published": "2026-10-28",
+      "category": "Capital markets",
+      "status": "Issuer reported",
+      "headline": "C$600M revolving facility extended to 2030",
+      "detail": "Primaris exercised its extension option October 13, moving the facility maturity to January 4, 2030. Facility size refers to the commitment. Drawn debt and undrawn capacity require separate reconciliation.",
+      "sources": [["Primaris Q3 results", "https://investors.primarisreit.com/English/news/news-details/2026/Primaris-REIT-Announces-Strong-Q3-2026-Results-5-7-Distribution-Increase-Introduces-2027-Guidance/default.aspx"]]
+    }
+  ]
+}

@@ -18,6 +18,22 @@ assert.doesNotMatch(elements.view.innerHTML,/embed-widget\/single-quote/)
 assert.doesNotMatch(elements.view.innerHTML,/Model returns/)
 assert.ok(elements.view.innerHTML.includes('Indicated distribution yield</span><b>'+run('investorStats(savedCompanyClose.price).yield.toFixed(2)')+'%'))
 assert.equal(run('indicatedDistribution'),.93)
+assert.match(elements.view.innerHTML,/Material developments/)
+assert.match(run("propertyMaterial('pmz-grant')"),/Corroborated reporting/)
+assert.match(run("propertyMaterial('pmz-cataraqui')"),/Closing to verify/)
+assert.equal(run("propertyMaterial('pmz-dufferin-mall')"),'')
+assert.equal(run(`materialTimeline(materialEvents,feeds.Primaris,new Date('2027-01-02')).events
+ .filter(e=>e.headline.includes('Sustainability Report')).length`),0)
+assert.equal(run(`materialTimeline({events:[]},['2027-01-02','2027-01-02',[
+ ['https://investors.primarisreit.com/English/test','2027-01-01','Acquisition announced']
+ ]],new Date('2027-01-02')).events[0].status`),'Review pending')
+assert.equal(run(`materialTimeline({events:[]},null,new Date('2027-01-02')).events.length`),0)
+const material=require('../database/materialEvents.json')
+const {validateMaterialEvents}=require('../scripts/validate-material-events.js')
+const assetSnapshot=require('../database/snapshots/2026-Q3.json').assets
+assert.throws(()=>validateMaterialEvents({...material,events:[material.events[0],...material.events]},assetSnapshot),/duplicate/)
+assert.throws(()=>validateMaterialEvents({...material,events:[{...material.events[0],sources:[['Bad source','javascript:void(0)']]}]},assetSnapshot),/sources/)
+
 assert.equal(run("chooseCompanyClose({history:[{date:'2027-01-04',close:25}],quotes:[{symbol:'PMZ.UN',price:25,url:'https://money.tmx.com/en/quote/PMZ.UN'}]}).price"),25)
 assert.equal(run("chooseCompanyClose({history:[{date:'2027-01-04',close:25}],quotes:[{symbol:'PMZ.UN',price:26,url:'https://money.tmx.com/en/quote/PMZ.UN'}]}).price"),run('reviewedCompanyClose.price'))
 assert.match(run('marketPeers()'),/REIT market monitor/)

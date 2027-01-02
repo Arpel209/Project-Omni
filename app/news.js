@@ -63,6 +63,7 @@ function newsPage(){
  <div class="chips newsFilters" role="group" aria-label="Filter news">
  ${Object.entries(newsFilters).map(([key,label])=>`<button type="button" aria-pressed="${key===newsFilter}" onclick="filterNews('${key}')">${label}</button>`).join('')}
  </div>
+ <details class="materialDesk" open><summary>Material event timeline</summary>${materialTimeline().events.map(materialEvidence).join('')||'<p>No recent material events in the saved sources.</p>'}</details>
  <small id="newsCoverage" role="status"></small><div id="newsStories"></div>${marketNews()}`
 }
 

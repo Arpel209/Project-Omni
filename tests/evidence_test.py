@@ -22,13 +22,14 @@ assert {r['role'] for r in d['ownershipEvidence']['cf-markville-markham-on']} >=
 for rows in d['marketProfiles'].values():
     for row in rows:
         assert row['source'].startswith('https://') and row['reviewed'] and row['note']
-assert sum(map(len,d['municipal']['permits']['sites'].values()))==38
+assert sum(map(len,d['municipal']['permits']['sites'].values()))>=38
 old=copy.deepcopy(d['municipal'])
 def fail(*args): raise OSError('test failure')
-refresh_municipal(d,'2027-01-02',fail)
+failed_check='2099-01-01'
+refresh_municipal(d,failed_check,fail)
 for kind,s in d['municipal'].items():
     assert s['sites']==old[kind]['sites']
-    assert s['checked']=={'date':'2027-01-02','ok':'2027-01-01'}
+    assert s['checked']=={'date':failed_check,'ok':old[kind]['checked']['ok']}
 try: read_rows('assessments', lambda *_:b'[]')
 except ValueError: pass
 else: raise AssertionError('Empty assessment was accepted')

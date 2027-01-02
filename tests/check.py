@@ -23,6 +23,12 @@ with sync_playwright() as p:
             assert page.get_attribute('#moreTabs','aria-expanded')=='false'
         page.goto((root/'Omni.html').as_uri())
         assert page.locator("#view input:visible").count()==0
+        assert page.get_by_role('heading', name='Material developments', exact=True).is_visible()
+        assert 'Closing to verify' in page.locator('.materialGrid').inner_text()
+        page.get_by_role('button',name='Full timeline →').focus()
+        page.keyboard.press('Enter')
+        assert page.get_by_text('Material event timeline',exact=True).is_visible()
+        navigate('Company')
         assert 'CAD $'+format(page.evaluate('savedCompanyClose.price'),'.2f') in page.inner_text('#companyQuote')
         assert page.locator('#companyQuote time').get_attribute('datetime')==page.evaluate('savedCompanyClose.date')
         frame=page.get_by_title('PMZ.UN delayed TSX quote')

@@ -93,9 +93,9 @@ function refreshCompanyQuote(){
 window.addEventListener?.('online',refreshCompanyQuote)
 window.addEventListener?.('offline',refreshCompanyQuote)
 
-// Annualized from the last reported quarterly distribution and the Q3 release's announced increase.
-const distributionIncrease=5.7
-const indicatedDistribution=+(series[3446].at(-1)*4*(1+distributionIncrease/100)).toFixed(2)
+// The most recent reviewed declaration supplies the dated run rate.
+const declaredDistribution=materialEvents.events.filter(event=>event.monthlyCad).sort((a,b)=>b.published.localeCompare(a.published))[0]
+const indicatedDistribution=+(declaredDistribution.monthlyCad*12).toFixed(2)
 const forwardFfoGuidance=[1.93,1.99]
 const companyMaturities=[['2027',346.756],['2028',282.587],['2029',300],['2030',550]]
 let investorPrice=null
@@ -150,7 +150,7 @@ function investorOverview(){
  <label>Unit price (CAD) <input name="unitPrice" type="number" min="0.01" max="100000" step="any" placeholder="${savedCompanyClose.price.toFixed(2)}" value="${investorPrice??''}"></label>
  <button type="submit">Calculate</button> <button type="button" onclick="resetInvestorPrice(this.form)">Use saved close</button>
  </form>
- <small>The quote widget updates separately. Yield annualizes the Q3 distribution with the announced ${distributionIncrease}% increase, rounded to $${indicatedDistribution.toFixed(2)}. ${sourceLink(sources[2][0],'Issuer guidance and distribution update')}</small></details>
+ <small>The quote widget updates separately. Yield annualizes the reviewed monthly declaration of $${declaredDistribution.monthlyCad.toFixed(4)} per unit. ${sourceLink(declaredDistribution.sources[0][1],'Issuer distribution declaration')}</small></details>
  </div>
  <div class="investorFundamentals">
  <button type="button" onclick="readMetric(3453)"><span>Q3 AFFO per unit</span><b>${display(3453,d.affo)}</b><small>${pct(delta(d.affo,series[3453][3]))} year over year · explore history →</small></button>
@@ -167,14 +167,13 @@ function investorOverview(){
 
 function company(){
  const d=operatingReadout(),rows=ranked('growth'),best=rows[0],worst=rows.at(-1)
- const latest=feeds.Primaris[2][0],max=Math.max(d.total,d.units,d.unit,1)
+ const max=Math.max(d.total,d.units,d.unit,1)
  const chartRows=[['Total FFO',d.total,'$56.8M → $66.2M'],['Diluted units',d.units,'128.2M → 141.5M'],['FFO per unit',d.unit,'$0.443 → $0.468']]
  const largest=Math.max(...rows.map(r=>Math.abs(r[1])))
  return `<div class="mast companyMast"><h1>Primaris REIT</h1></div>
- ${execBrief(true)}
+ ${materialBrief()}
  ${investorOverview()}
  ${marketPeers()}
- ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">
  <section class="leadStory">
  <small>01　/　EARNINGS　　Q3 2026 vs Q3 2025</small>
@@ -218,7 +217,6 @@ function company(){
  <h2>Management guidance</h2><small>FY 2026 → FY 2027</small>
  ${line('Diluted FFO / unit','$1.83–1.88 → $1.93–1.99')+line('Cash NOI','$397–402M → $427–433M')+line('Same-property growth','1–3% → 3–5%')+line('Occupancy','86–88% → 88–90%')}
  <p>2027 assumes the Cataraqui sale and no other acquisitions or dispositions.</p>
- ${assets.filter(a=>events[a.id]).map(a=>`<button class="line" onclick="openAsset('${a.id}')"><div>${a.name}<small>${events[a.id]}</small></div>›</button>`).join('')}
  <button onclick="show(8)">Management directory →</button> <button onclick="show(3)">Source register →</button></details>`
 }
 // Align closing price and NAV on one dollar scale.

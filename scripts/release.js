@@ -8,6 +8,9 @@ const html = read('app/index.html').replace(assetTag, (_, name) =>
 )
 assert.equal(html,read('Omni.html'),'Offline file stale. Run python build.py')
 require('./validate-oracle.js').validateOracleHistory(require('../database/oracleHistory.json'))
+require('./validate-material-events.js').validateMaterialEvents(
+  require('../database/materialEvents.json'),require('../database/snapshots/2026-Q3.json').assets
+)
 require('../tests/smoke.js')
 fs.mkdirSync('public',{recursive:true})
 assert.ok(fs.readdirSync('public').every(name=>name==='index.html'),'Unexpected public files')

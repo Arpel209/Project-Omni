@@ -552,3 +552,17 @@ button,input,select,textarea{border-radius:min(12px,var(--radius));}
 @keyframes omni-in{from{opacity:0;transform:scale(1.015) translateX(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
 @media(max-width:720px){#tabs{padding:3px;gap:2px}#tabs button{padding:9px 4px;font-size:13px}body>header{padding-block:12px}header strong{font-size:23px}main{padding-inline:12px}.stats section{padding:12px}#view{padding-top:0}}
+
+.materialDesk{margin:0 0 22px;padding:clamp(14px,2.1vw,24px);border-radius:0;border:1px solid var(--rule);border-top:3px solid var(--signal);background:var(--sheet);min-width:0}
+.materialHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:12px}
+.materialHeader h2{margin:0 0 3px}
+.materialGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.materialItem{border-top:1px solid var(--rule);padding:12px 0;overflow-wrap:anywhere}
+.materialItem h3{font:600 18px/1.24 Georgia;margin:5px 0}
+.materialItem p{margin:5px 0 7px}
+.materialMeta,.materialSources{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;font-size:12px}
+.materialMeta{color:var(--muted)}
+.materialMeta span:last-child{color:var(--accent-text);font-weight:700}
+.materialSources a{text-decoration:underline;text-underline-offset:.17em}
+.materialDesk>summary{font-weight:700;margin-bottom:8px}
+@media(max-width:600px){.materialGrid{grid-template-columns:minmax(0,1fr)}}

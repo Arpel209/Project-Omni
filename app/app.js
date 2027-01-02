@@ -4,11 +4,6 @@ const price=n=>'$'+fmt(n)
 const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b!==0?((a/b-1)*100).toFixed(2)+'%':'Unavailable'
 const line=(key,v)=>`<div class="line"><div>${key}</div><span>${v}</span></div>`
 const card=(key,v,note)=>`<section><small>${key}</small><b>${v}</b><small>${note}</small></section>`
-const events={
- 'pmz-upper-canada':'Closed October 15, 2026 · $411M before costs. Outside the Q3 balance sheet.',
- 'pmz-cataraqui':'$41.8M sale of 50% expected by January 6, 2027. Closing unverified.',
- 'pmz-grant':'$44.4M sale of 50% expected by December 15, 2026. Closing unverified.'
-}
 const notes={
  'pmz-promenades-st-bruno':'Primaris used a forecast for cash NOI because a full year of operating history was unavailable.',
  'pmz-southgate-shopping':'NOI and implied value use 100% of the property. Primaris owns 50%. Area reflects its share.',
@@ -94,7 +89,8 @@ function profile(){
  const a=current(),[sales,psf,prior,old]=a.sales
  return `<div class="row"><h1>${a.name}</h1><select aria-label="Choose property" onchange="openAsset(this.value)">${options(Object.fromEntries(assets.map(p=>[p.id,p.name])),selected)}</select></div>
  <p>${a.city} · ${a.type} · ${a.share}% interest</p>
- ${[notes[selected],events[selected]].filter(Boolean).map(n=>'<p class="notice">'+n+'</p>').join('')}
+ ${notes[selected]?'<p class="notice">'+notes[selected]+'</p>':''}
+ ${propertyMaterial(a.id)}
  <div class="stats">${card('In-place occupancy',a.occ+'%',a.id==='pmz-upper-canada'?'Presentation snapshot':'Sep 30, 2026')+card('GLA at share',a.area?fmt(a.area):'—','Square feet')+card('Cash NOI',a.noi?'$'+a.noi.toFixed(1)+'M':'—',a.name.startsWith('Promenades')?'Forecast':'Trailing year · gross')+card('CRU sales',sales?'$'+(sales/1000).toFixed(2)+'M':'—',prior?diff(sales,prior)+' YoY':'No comparison')}</div>
  <div class="grid"><section><h2>Site details</h2>${line('Store count',a.stores??'—')+line('Acres at share',a.acres??'—')+line('Site coverage',a.cover?a.cover+'%':'—')}
  ${a.loan?line('Mortgage',price(a.loan*1000))+line('Rate · maturity',a.rate+' · '+a.due):''}
