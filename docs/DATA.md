@@ -89,3 +89,6 @@ Acquisition screen counts four independent known fields: annual CRU >$100M, trad
 ## Expanded public evidence (2027-01-01)
 
 See [public evidence audit](DATA-AUDIT.md) for coverage, collection priorities and conditions. `populationRadius` stores 2021 cumulative census circles, independent of the richer pilot `radius` profiles; `marketProfiles` and `ownershipEvidence` retain independent source-dated observations. `municipal` stores exact-address assessments and permits with refresh status. These fields do not modify acquisition scores or issuer financials.
+
+## Optional licensed market feed
+`database/marketFeed.json` contains authorized TMX quotes for five explicitly named retail REITs, adjusted PMZ historical closing prices, filing metadata and announcement headlines. Each capability retains its own observation timestamp; dates and source URLs are validated. In the default public distribution the feed is empty until a publication right is confirmed. No private data, full articles, insider records or keys belong in this file. `publicData.bonds.twoYear` contains date/value pairs from the Bank of Canada (unmodified percentages). The existing date/5-year/10-year row format is retained for compatibility.

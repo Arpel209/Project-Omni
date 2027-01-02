@@ -63,7 +63,7 @@ function newsPage(){
  <div class="chips newsFilters" role="group" aria-label="Filter news">
  ${Object.entries(newsFilters).map(([key,label])=>`<button type="button" aria-pressed="${key===newsFilter}" onclick="filterNews('${key}')">${label}</button>`).join('')}
  </div>
- <small id="newsCoverage" role="status"></small><div id="newsStories"></div>`
+ <small id="newsCoverage" role="status"></small><div id="newsStories"></div>${marketNews()}`
 }
 
 function filterNews(topic){

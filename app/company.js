@@ -47,12 +47,24 @@ function readMetric(k){
  $('chart').innerHTML=historyPanel()
  $('chart').scrollIntoView({block:'start'})
 }
-const savedCompanyClose={
+const reviewedCompanyClose={
  price:24.28,
  date:'2026-12-31',
  label:'Dec 31, 2026',
  source:'https://stockanalysis.com/quote/tsx/PMZ.UN/history/'
 }
+function chooseCompanyClose(feed=marketFeed, fallback=reviewedCompanyClose){
+ const bar=feed.history?.at(-1),quote=feed.quotes?.find(q=>q.symbol==='PMZ.UN')
+ // The quote has a retrieval timestamp, not a trade date. Use a dated history bar
+ // only when the latest quote corroborates its closing price.
+ if(!bar||!quote||!Number.isFinite(bar.close)||bar.close<=0||!Number.isFinite(quote.price)||Math.abs(bar.close-quote.price)>.005||!/^\d{4}-\d{2}-\d{2}$/.test(bar.date)||bar.date<fallback.date)return fallback
+ try{
+  const u=new URL(quote.url)
+  if(u.protocol!=='https:'||u.hostname!=='money.tmx.com'||u.username||u.password)return fallback
+  return {price:bar.close,date:bar.date,label:new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(bar.date+'T12:00:00Z')),source:u.href}
+ }catch{return fallback}
+}
+const savedCompanyClose=chooseCompanyClose()
 const companyQuotePage='https://www.tradingview.com/symbols/TSX-PMZ.UN/'
 const companyQuoteOrigin='https://www.tradingview-widget.com'
 
@@ -161,6 +173,7 @@ function company(){
  return `<div class="mast companyMast"><h1>Primaris REIT</h1></div>
  ${execBrief(true)}
  ${investorOverview()}
+ ${marketPeers()}
  ${latest?`<button class="newsline" onclick="watch('Primaris')"><small>Latest release · ${cleanHTML(latest[1])}</small><span>${cleanHTML(latest[2])} →</span></button>`:''}
  <div class="edition">
  <section class="leadStory">
