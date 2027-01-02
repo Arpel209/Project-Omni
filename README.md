@@ -43,3 +43,6 @@ Select **Explore all quarters** on the Company chart to open the full filing tre
 
 ## Executive intelligence
 Open Executive or the Company intelligence briefing to switch across six role-oriented workspaces. Search the acquisition oracle, explore retailer footprints by region, compare financing proxies, see the 2027–29 issuer targets and 2030 trajectory, and investigate operational recovery, development and legal leads. The daily collector expands news coverage and freezes dated acquisition research rankings. See the data contract for interpretation and unresolved source gaps.
+
+### Visual editions
+The theme selector offers Meridian (calm portfolio workstation), Obsidian (dark market terminal), Blueprint (technical grid), Folio (print-inspired editorial) and Copper (warm architectural finance). Selection persists locally; theme switches use a short native View Transition or a transform/opacity fallback, and respect reduced-motion preferences. Older stored theme names migrate automatically. No design dependencies or external fonts were added.

@@ -28,7 +28,7 @@ function marketPeerWidgets(details){
   frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox')
   frame.referrerPolicy='no-referrer'
   frame.width='304';frame.height='126';frame.style.maxWidth='100%'
-  const config={symbol:'TSX:'+symbol,width:'100%',colorTheme:activeTheme==='dark'?'dark':'light',isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'}
+  const config={symbol:'TSX:'+symbol,width:'100%',colorTheme:darkTheme()?'dark':'light',isTransparent:true,locale:'en',utm_medium:'widget',utm_campaign:'single-quote'}
   frame.src=companyQuoteOrigin+'/embed-widget/single-quote/?locale=en#'+encodeURIComponent(JSON.stringify(config))
   container.append(frame)
  }
